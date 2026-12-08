@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Name_Tags_360</fullName>
+    <availability>online</availability>
+    <description>360 InstantDocs version of the Conga Workshop button (demo, runs in parallel with Conga).</description>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <height>600</height>
+    <linkType>url</linkType>
+    <masterLabel>360 Name Tags (InstantDocs)</masterLabel>
+    <openType>sidebar</openType>
+    <protected>false</protected>
+    <url>/lightning/cmp/c__gapIdocsLauncher?c__recordId={!Go_Au_Pair_Success_Workshop__c.Id}&amp;c__doc=WS_NAMETAGS</url>
+</WebLink>

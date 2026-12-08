@@ -1,0 +1,3263 @@
+{
+  "attributes": {
+    "describeUrl": "/services/data/v62.0/analytics/reports/00OP200000Kyix7MAB/describe",
+    "instancesUrl": "/services/data/v62.0/analytics/reports/00OP200000Kyix7MAB/instances",
+    "reportId": "00OP200000Kyix7MAB",
+    "reportName": "WhatsApp Opportunity-wise Report",
+    "type": "Report"
+  },
+  "reportExtendedMetadata": {
+    "aggregateColumnInfo": {
+      "B1#RowCount": {
+        "blockId": "B1",
+        "dataType": "int",
+        "fullLabel": "Read - Record Count",
+        "label": "Record Count"
+      },
+      "B0#RowCount": {
+        "blockId": "B0",
+        "dataType": "int",
+        "fullLabel": "Triggered - Record Count",
+        "label": "Record Count"
+      },
+      "B2#RowCount": {
+        "blockId": "B2",
+        "dataType": "int",
+        "fullLabel": "Responses - Record Count",
+        "label": "Record Count"
+      }
+    },
+    "availableDashboardSettings": null,
+    "blocks": [
+      {
+        "detailColumnInfo": {
+          "CUST_NAME": {
+            "dataType": "string",
+            "entityColumnName": "tdc_tsw__Message__c.Name",
+            "filterValues": [],
+            "filterable": true,
+            "fullyQualifiedName": "tdc_tsw__Message__c.Name",
+            "inactiveFilterValues": [],
+            "isLookup": true,
+            "label": "SMS History: SMS Type",
+            "uniqueCountable": true
+          }
+        }
+      },
+      {
+        "detailColumnInfo": {
+          "CUST_NAME": {
+            "dataType": "string",
+            "entityColumnName": "tdc_tsw__Message__c.Name",
+            "filterValues": [],
+            "filterable": true,
+            "fullyQualifiedName": "tdc_tsw__Message__c.Name",
+            "inactiveFilterValues": [],
+            "isLookup": true,
+            "label": "SMS History: SMS Type",
+            "uniqueCountable": true
+          }
+        }
+      },
+      {
+        "detailColumnInfo": {
+          "CUST_NAME": {
+            "dataType": "string",
+            "entityColumnName": "tdc_tsw__Message__c.Name",
+            "filterValues": [],
+            "filterable": true,
+            "fullyQualifiedName": "tdc_tsw__Message__c.Name",
+            "inactiveFilterValues": [],
+            "isLookup": true,
+            "label": "SMS History: SMS Type",
+            "uniqueCountable": true
+          }
+        }
+      }
+    ],
+    "detailColumnInfo": null,
+    "groupingColumnInfo": {
+      "tdc_tsw__Message__c.tdc_tsw__Related_Object_Id_URL__c": {
+        "dataType": "html",
+        "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Related_Object_Id_URL__c",
+        "filterValues": [],
+        "filterable": true,
+        "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Related_Object_Id_URL__c",
+        "groupingLevel": 0,
+        "inactiveFilterValues": [],
+        "isLookup": false,
+        "label": "Related Record",
+        "uniqueCountable": true
+      },
+      "tdc_tsw__Message__c.tdc_tsw__Channel__c": {
+        "dataType": "picklist",
+        "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Channel__c",
+        "filterValues": [
+          {
+            "apiName": "SMS",
+            "label": "SMS",
+            "name": "SMS"
+          },
+          {
+            "apiName": "MMS",
+            "label": "MMS",
+            "name": "MMS"
+          },
+          {
+            "apiName": "WhatsApp",
+            "label": "WhatsApp",
+            "name": "WhatsApp"
+          },
+          {
+            "apiName": "Facebook",
+            "label": "Facebook",
+            "name": "Facebook"
+          },
+          {
+            "apiName": "WeChat",
+            "label": "WeChat",
+            "name": "WeChat"
+          },
+          {
+            "apiName": "Instagram",
+            "label": "Instagram",
+            "name": "Instagram"
+          },
+          {
+            "apiName": "Viber",
+            "label": "Viber",
+            "name": "Viber"
+          },
+          {
+            "apiName": "LINE",
+            "label": "LINE",
+            "name": "LINE"
+          },
+          {
+            "apiName": "Voicemail",
+            "label": "Voicemail",
+            "name": "Voicemail"
+          },
+          {
+            "apiName": "KAKAOTALK",
+            "label": "KAKAOTALK",
+            "name": "KAKAOTALK"
+          },
+          {
+            "apiName": "WhatsApp: Personal",
+            "label": "WhatsApp: Personal",
+            "name": "WhatsApp: Personal"
+          },
+          {
+            "apiName": "WebChat",
+            "label": "WebChat",
+            "name": "WebChat"
+          },
+          {
+            "apiName": "LinkedIn",
+            "label": "LinkedIn",
+            "name": "LinkedIn"
+          }
+        ],
+        "filterable": true,
+        "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Channel__c",
+        "groupingLevel": 1,
+        "inactiveFilterValues": [],
+        "isLookup": false,
+        "label": "Channel",
+        "uniqueCountable": true
+      }
+    }
+  },
+  "reportMetadata": {
+    "aggregates": ["B0#RowCount", "B1#RowCount", "B2#RowCount"],
+    "blocks": [
+      {
+        "blockId": "B0",
+        "detailColumns": ["CUST_NAME"],
+        "division": null,
+        "hasRecordCount": true,
+        "name": "Triggered",
+        "reportBooleanFilter": null,
+        "reportFilters": [
+          {
+            "column": "tdc_tsw__Message__c.tdc_tsw__Related_Object__c",
+            "filterType": "fieldValue",
+            "isRunPageEditable": true,
+            "operator": "equals",
+            "value": "Opportunity"
+          },
+          {
+            "column": "CUST_NAME",
+            "filterType": "fieldValue",
+            "isRunPageEditable": true,
+            "operator": "equals",
+            "value": "Outgoing"
+          },
+          {
+            "column": "CUST_CREATED_DATE",
+            "filterType": "fieldValue",
+            "isRunPageEditable": true,
+            "operator": "equals",
+            "value": "LAST 30 DAYS"
+          }
+        ],
+        "reportType": {
+          "label": "SMS History",
+          "type": "CustomEntity$tdc_tsw__Message__c"
+        },
+        "scope": "organization",
+        "showGrandTotal": null,
+        "showSubtotals": null,
+        "sortBy": [],
+        "standardDateFilter": {
+          "column": "tdc_tsw__Message__c.tdc_tsw__Created_Date__c",
+          "durationValue": "CUSTOM",
+          "endDate": null,
+          "startDate": null
+        },
+        "standardFilters": null
+      },
+      {
+        "blockId": "B1",
+        "detailColumns": ["CUST_NAME"],
+        "division": null,
+        "hasRecordCount": true,
+        "name": "Read",
+        "reportBooleanFilter": null,
+        "reportFilters": [
+          {
+            "column": "tdc_tsw__Message__c.tdc_tsw__Related_Object__c",
+            "filterType": "fieldValue",
+            "isRunPageEditable": true,
+            "operator": "equals",
+            "value": "Opportunity"
+          },
+          {
+            "column": "CUST_NAME",
+            "filterType": "fieldValue",
+            "isRunPageEditable": true,
+            "operator": "equals",
+            "value": "Outgoing"
+          },
+          {
+            "column": "tdc_tsw__Message__c.tdc_tsw__Read_Status__c",
+            "filterType": "fieldValue",
+            "isRunPageEditable": true,
+            "operator": "equals",
+            "value": "Read"
+          },
+          {
+            "column": "CUST_CREATED_DATE",
+            "filterType": "fieldValue",
+            "isRunPageEditable": true,
+            "operator": "equals",
+            "value": "LAST 30 DAYS"
+          }
+        ],
+        "reportType": {
+          "label": "SMS History",
+          "type": "CustomEntity$tdc_tsw__Message__c"
+        },
+        "scope": "organization",
+        "showGrandTotal": null,
+        "showSubtotals": null,
+        "sortBy": [],
+        "standardDateFilter": {
+          "column": "tdc_tsw__Message__c.tdc_tsw__Created_Date__c",
+          "durationValue": "CUSTOM",
+          "endDate": null,
+          "startDate": null
+        },
+        "standardFilters": null
+      },
+      {
+        "blockId": "B2",
+        "detailColumns": ["CUST_NAME"],
+        "division": null,
+        "hasRecordCount": true,
+        "name": "Responses",
+        "reportBooleanFilter": null,
+        "reportFilters": [
+          {
+            "column": "tdc_tsw__Message__c.tdc_tsw__Related_Object__c",
+            "filterType": "fieldValue",
+            "isRunPageEditable": true,
+            "operator": "equals",
+            "value": "Opportunity"
+          },
+          {
+            "column": "CUST_NAME",
+            "filterType": "fieldValue",
+            "isRunPageEditable": true,
+            "operator": "equals",
+            "value": "Incoming"
+          },
+          {
+            "column": "CUST_CREATED_DATE",
+            "filterType": "fieldValue",
+            "isRunPageEditable": true,
+            "operator": "equals",
+            "value": "LAST 30 DAYS"
+          }
+        ],
+        "reportType": {
+          "label": "SMS History",
+          "type": "CustomEntity$tdc_tsw__Message__c"
+        },
+        "scope": "organization",
+        "showGrandTotal": null,
+        "showSubtotals": null,
+        "sortBy": [],
+        "standardDateFilter": {
+          "column": "tdc_tsw__Message__c.tdc_tsw__Created_Date__c",
+          "durationValue": "CUSTOM",
+          "endDate": null,
+          "startDate": null
+        },
+        "standardFilters": null
+      }
+    ],
+    "chart": null,
+    "crossFilters": null,
+    "currency": null,
+    "dashboardSetting": null,
+    "description": null,
+    "detailColumns": null,
+    "developerName": "WhatsApp_Opportunitywise_Report_bi5",
+    "division": null,
+    "folderId": "0058d000007EkTuAAK",
+    "groupingsAcross": [],
+    "groupingsDown": [
+      {
+        "dateGranularity": "None",
+        "name": "tdc_tsw__Message__c.tdc_tsw__Related_Object_Id_URL__c",
+        "sortAggregate": null,
+        "sortOrder": "Asc"
+      },
+      {
+        "dateGranularity": "None",
+        "name": "tdc_tsw__Message__c.tdc_tsw__Channel__c",
+        "sortAggregate": null,
+        "sortOrder": "Asc"
+      }
+    ],
+    "hasDetailRows": false,
+    "hasRecordCount": null,
+    "historicalSnapshotDates": null,
+    "id": "00OP200000Kyix7MAB",
+    "name": "WhatsApp Opportunity-wise Report",
+    "reportBooleanFilter": null,
+    "reportFilters": null,
+    "reportFormat": "MULTI_BLOCK",
+    "reportType": {
+      "label": "SMS History",
+      "type": "CustomEntity$tdc_tsw__Message__c"
+    },
+    "scope": null,
+    "showGrandTotal": true,
+    "showSubtotals": false,
+    "sortBy": null,
+    "standardDateFilter": null,
+    "standardFilters": null,
+    "supportsRoleHierarchy": false,
+    "userOrHierarchyFilterId": null
+  },
+  "reportTypeMetadata": {
+    "categories": null,
+    "columnAliasMap": {},
+    "commonCategories": [],
+    "dataTypeFilterOperatorMap": null,
+    "dateGranularityInfos": null,
+    "divisionInfo": null,
+    "hasOuterJoin": null,
+    "isExternalObjectReport": null,
+    "isHistorical": false,
+    "reportTypes": {
+      "CustomEntity$tdc_tsw__Message__c": {
+        "categories": [
+          {
+            "columns": {
+              "CUST_ID": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "id",
+                "entityColumnName": "tdc_tsw__Message__c.Id",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.Id",
+                "inactiveFilterValues": [],
+                "isCustom": false,
+                "isLookup": false,
+                "label": "SMS History: ID",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "CUST_NAME": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.Name",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.Name",
+                "inactiveFilterValues": [],
+                "isCustom": false,
+                "isLookup": true,
+                "label": "SMS History: SMS Type",
+                "maxLength": 80,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Account__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Account__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Account__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": true,
+                "label": "Account",
+                "maxLength": -1,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Agent_Session_Details__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Agent_Session_Details__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Agent_Session_Details__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Agent Session Details",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Attached_Files_c__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "html",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Attached_Files_c__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Attached_Files_c__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Attached Files",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Attachments_Ids__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": false,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Attachments_Ids__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Attachments_Ids__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Attachments Ids",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Batch_Job_ID__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Batch_Job_ID__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Batch_Job_ID__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Batch Job ID",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Campaign__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Campaign__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Campaign__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": true,
+                "label": "Campaign",
+                "maxLength": -1,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Case__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": false,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Case__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Case__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": true,
+                "label": "Case",
+                "maxLength": -1,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Channel__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "picklist",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Channel__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [
+                  {
+                    "apiName": "SMS",
+                    "label": "SMS",
+                    "name": "SMS"
+                  },
+                  {
+                    "apiName": "MMS",
+                    "label": "MMS",
+                    "name": "MMS"
+                  },
+                  {
+                    "apiName": "WhatsApp",
+                    "label": "WhatsApp",
+                    "name": "WhatsApp"
+                  },
+                  {
+                    "apiName": "Facebook",
+                    "label": "Facebook",
+                    "name": "Facebook"
+                  },
+                  {
+                    "apiName": "WeChat",
+                    "label": "WeChat",
+                    "name": "WeChat"
+                  },
+                  {
+                    "apiName": "Instagram",
+                    "label": "Instagram",
+                    "name": "Instagram"
+                  },
+                  {
+                    "apiName": "Viber",
+                    "label": "Viber",
+                    "name": "Viber"
+                  },
+                  {
+                    "apiName": "LINE",
+                    "label": "LINE",
+                    "name": "LINE"
+                  },
+                  {
+                    "apiName": "Voicemail",
+                    "label": "Voicemail",
+                    "name": "Voicemail"
+                  },
+                  {
+                    "apiName": "KAKAOTALK",
+                    "label": "KAKAOTALK",
+                    "name": "KAKAOTALK"
+                  },
+                  {
+                    "apiName": "WhatsApp: Personal",
+                    "label": "WhatsApp: Personal",
+                    "name": "WhatsApp: Personal"
+                  },
+                  {
+                    "apiName": "WebChat",
+                    "label": "WebChat",
+                    "name": "WebChat"
+                  },
+                  {
+                    "apiName": "LinkedIn",
+                    "label": "LinkedIn",
+                    "name": "LinkedIn"
+                  }
+                ],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Channel__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Channel",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Chat_Transcript__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": false,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Chat_Transcript__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Chat_Transcript__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": true,
+                "label": "Chat Transcript",
+                "maxLength": -1,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Clicks__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "double",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Clicks__c",
+                "fieldToFieldFilterable": true,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Clicks__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Clicks",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Community_Attached_Files_Primary__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "html",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Community_Attached_Files_Primary__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Community_Attached_Files_Primary__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Community Attached Files Primary",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Community_Attached_Files_Secondary__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "html",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Community_Attached_Files_Secondary__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Community_Attached_Files_Secondary__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Community Attached Files Secondary",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Contact__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Contact__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Contact__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": true,
+                "label": "Contact",
+                "maxLength": -1,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__ContextId__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__ContextId__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__ContextId__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "ContextId",
+                "maxLength": 100,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Created_Date__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": false,
+                "dataType": "datetime",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Created_Date__c",
+                "fieldToFieldFilterable": true,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Created_Date__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Created Date",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__DE_Enable__c": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "boolean",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__DE_Enable__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [
+                  {
+                    "apiName": "True",
+                    "label": "True",
+                    "name": "True"
+                  },
+                  {
+                    "apiName": "False",
+                    "label": "False",
+                    "name": "False"
+                  }
+                ],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__DE_Enable__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "DE Enable",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Delivered__c": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "boolean",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Delivered__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [
+                  {
+                    "apiName": "True",
+                    "label": "True",
+                    "name": "True"
+                  },
+                  {
+                    "apiName": "False",
+                    "label": "False",
+                    "name": "False"
+                  }
+                ],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Delivered__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Delivered",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Delivered_SMS__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "html",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Delivered_SMS__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Delivered_SMS__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Delivered SMS",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Delivery_Status__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Delivery_Status__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Delivery_Status__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Delivery Status",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Drip_Campaign__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Drip_Campaign__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Drip_Campaign__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": true,
+                "label": "Drip Campaign",
+                "maxLength": -1,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Drip_Execution__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Drip_Execution__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Drip_Execution__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": true,
+                "label": "Drip Execution",
+                "maxLength": -1,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Drip_Member__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Drip_Member__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Drip_Member__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": true,
+                "label": "Drip Member",
+                "maxLength": -1,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__End_User_Email__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__End_User_Email__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__End_User_Email__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "End User Email",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__End_User_Name__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__End_User_Name__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__End_User_Name__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "End User Name",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Error_Code__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Error_Code__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Error_Code__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Error Code",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Error_Message__c": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "textarea",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Error_Message__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Error_Message__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Error Message",
+                "maxLength": 32768,
+                "uniqueCountable": false
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Event_Created__c": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "boolean",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Event_Created__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [
+                  {
+                    "apiName": "True",
+                    "label": "True",
+                    "name": "True"
+                  },
+                  {
+                    "apiName": "False",
+                    "label": "False",
+                    "name": "False"
+                  }
+                ],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Event_Created__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Event Created",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Event_Id__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Event_Id__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Event_Id__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Event Id",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Messenger_User_ID__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Messenger_User_ID__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Messenger_User_ID__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "FB Messenger User ID",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__FeedElementId__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__FeedElementId__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__FeedElementId__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "FeedElementId",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__File_Ids__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": false,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__File_Ids__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__File_Ids__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "File_Ids",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__File_Attachments__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "html",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__File_Attachments__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__File_Attachments__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "File Attachments",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__File_Ids_All__c": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "textarea",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__File_Ids_All__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__File_Ids_All__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "File Ids All",
+                "maxLength": 1500,
+                "uniqueCountable": false
+              },
+              "tdc_tsw__Message__c.tdc_tsw__First_Click__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__First_Click__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__First_Click__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "First Click",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Group_Chat__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Group_Chat__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Group_Chat__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": true,
+                "label": "Group Chat",
+                "maxLength": -1,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Group_Chat_Participant__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Group_Chat_Participant__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Group_Chat_Participant__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": true,
+                "label": "Group Chat Participant",
+                "maxLength": -1,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__iAgent_Engagement__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__iAgent_Engagement__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__iAgent_Engagement__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": true,
+                "label": "iAgent Engagement",
+                "maxLength": -1,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Important__c": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "boolean",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Important__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [
+                  {
+                    "apiName": "True",
+                    "label": "True",
+                    "name": "True"
+                  },
+                  {
+                    "apiName": "False",
+                    "label": "False",
+                    "name": "False"
+                  }
+                ],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Important__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Important",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Instagram_Contact_Id__c": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "phone",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Instagram_Contact_Id__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Instagram_Contact_Id__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Instagram Contact Id",
+                "maxLength": 40,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__isCaseCreated__c": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "boolean",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__isCaseCreated__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [
+                  {
+                    "apiName": "True",
+                    "label": "True",
+                    "name": "True"
+                  },
+                  {
+                    "apiName": "False",
+                    "label": "False",
+                    "name": "False"
+                  }
+                ],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__isCaseCreated__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "isCaseCreated",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Is_Keyword_Based__c": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "boolean",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Is_Keyword_Based__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [
+                  {
+                    "apiName": "True",
+                    "label": "True",
+                    "name": "True"
+                  },
+                  {
+                    "apiName": "False",
+                    "label": "False",
+                    "name": "False"
+                  }
+                ],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Is_Keyword_Based__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Is Keyword Based",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__isLeadCreated__c": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "boolean",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__isLeadCreated__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [
+                  {
+                    "apiName": "True",
+                    "label": "True",
+                    "name": "True"
+                  },
+                  {
+                    "apiName": "False",
+                    "label": "False",
+                    "name": "False"
+                  }
+                ],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__isLeadCreated__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "isLeadCreated",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Language__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Language__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Language__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Language",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Last_Click__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Last_Click__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Last_Click__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Last Click",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Lead__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Lead__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Lead__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": true,
+                "label": "Lead",
+                "maxLength": -1,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.Lead_Id__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.Lead_Id__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.Lead_Id__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Lead Id",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.Lead_Owner__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.Lead_Owner__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.Lead_Owner__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Lead Owner",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__LinkedIn_message_type__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__LinkedIn_message_type__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__LinkedIn_message_type__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "LinkedIn Message Type",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Location__Latitude__s": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "double",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Location__Latitude__s",
+                "fieldToFieldFilterable": true,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Location__Latitude__s",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Location (Latitude)",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Location__Longitude__s": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "double",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Location__Longitude__s",
+                "fieldToFieldFilterable": true,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Location__Longitude__s",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Location (Longitude)",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Media_Payload__c": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "textarea",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Media_Payload__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Media_Payload__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Media Payload",
+                "maxLength": 32768,
+                "uniqueCountable": false
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Message_Text_New__c": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "textarea",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Message_Text_New__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Message_Text_New__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Message",
+                "maxLength": 2000,
+                "uniqueCountable": false
+              },
+              "tdc_tsw__Message__c.tdc_tsw__MessageId__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__MessageId__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__MessageId__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "MessageId",
+                "maxLength": 100,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Message_Segment__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "double",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Message_Segment__c",
+                "fieldToFieldFilterable": true,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Message_Segment__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Message Segment",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Message_Time__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": false,
+                "dataType": "datetime",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Message_Time__c",
+                "fieldToFieldFilterable": true,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Message_Time__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Message Time",
+                "maxLength": 0,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Message_Time_Stamp__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": false,
+                "dataType": "datetime",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Message_Time_Stamp__c",
+                "fieldToFieldFilterable": true,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Message_Time_Stamp__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Message Time Stamp",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Messaging_PlatformKey__c": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "phone",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Messaging_PlatformKey__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Messaging_PlatformKey__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Messaging Platform Key",
+                "maxLength": 40,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Number_Of_Attachments__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "double",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Number_Of_Attachments__c",
+                "fieldToFieldFilterable": true,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Number_Of_Attachments__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Number Of Attachments",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.Opp_Id__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.Opp_Id__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.Opp_Id__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Opp Id",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Opportunity__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Opportunity__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Opportunity__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": true,
+                "label": "Opportunity",
+                "maxLength": -1,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.Opportunity_Owner__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.Opportunity_Owner__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.Opportunity_Owner__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Opportunity Owner",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__OTP__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__OTP__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__OTP__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "OTP",
+                "maxLength": 25,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Provider_Response__c": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "textarea",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Provider_Response__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Provider_Response__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Provider Response",
+                "maxLength": 131072,
+                "uniqueCountable": false
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Question__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": false,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Question__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Question__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": true,
+                "label": "Question",
+                "maxLength": -1,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Read__c": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "boolean",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Read__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [
+                  {
+                    "apiName": "True",
+                    "label": "True",
+                    "name": "True"
+                  },
+                  {
+                    "apiName": "False",
+                    "label": "False",
+                    "name": "False"
+                  }
+                ],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Read__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Read ?",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Read_Status__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Read_Status__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Read_Status__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Read Status",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Related_Incoming_Owner__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "picklist",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Related_Incoming_Owner__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [
+                  {
+                    "apiName": "Outgoing Owner",
+                    "label": "Outgoing Owner",
+                    "name": "Outgoing Owner"
+                  },
+                  {
+                    "apiName": "Parent Record Owner",
+                    "label": "Parent Record Owner",
+                    "name": "Parent Record Owner"
+                  },
+                  {
+                    "apiName": "Last Message Owner",
+                    "label": "Last Message Owner",
+                    "name": "Last Message Owner"
+                  }
+                ],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Related_Incoming_Owner__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Related Incoming Owner",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Related_Object__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Related_Object__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Related_Object__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Related Object",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Related_Object_Id_URL__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "html",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Related_Object_Id_URL__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Related_Object_Id_URL__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Related Record",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Related_Object_Id__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Related_Object_Id__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Related_Object_Id__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Related Record Id",
+                "maxLength": 20,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Reply_Code__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Reply_Code__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Reply_Code__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Reply Code",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Reply_Time_in_Mins__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "double",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Reply_Time_in_Mins__c",
+                "fieldToFieldFilterable": true,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Reply_Time_in_Mins__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Reply Time (in Mins)",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Scheduled_Job_ID__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Scheduled_Job_ID__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Scheduled_Job_ID__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Scheduled Job ID",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Scheduled_SMS__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Scheduled_SMS__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Scheduled_SMS__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": true,
+                "label": "Scheduled SMS",
+                "maxLength": -1,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Sender_Name__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Sender_Name__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Sender_Name__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Sender Name",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Sender_Number__c": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "phone",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Sender_Number__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Sender_Number__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Sender Number",
+                "maxLength": 40,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Sender_Number_Formula__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Sender_Number_Formula__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Sender_Number_Formula__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Sender Number (Formula)",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Short_Text__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Short_Text__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Short_Text__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Short Text",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Message__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Message__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Message__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": true,
+                "label": "SMS History",
+                "maxLength": -1,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__SMS_Opt_Out_In__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "picklist",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__SMS_Opt_Out_In__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [
+                  {
+                    "apiName": "Opt-Out",
+                    "label": "Opt-Out",
+                    "name": "Opt-Out"
+                  },
+                  {
+                    "apiName": "Opt-In",
+                    "label": "Opt-In",
+                    "name": "Opt-In"
+                  }
+                ],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__SMS_Opt_Out_In__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "SMS Opt Out/In",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__SMS_Template__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__SMS_Template__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__SMS_Template__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": true,
+                "label": "SMS Template",
+                "maxLength": -1,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Source__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Source__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Source__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Source",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Source_Id__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Source_Id__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Source_Id__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Source Id",
+                "maxLength": 30,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Status__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Status__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Status__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Status",
+                "maxLength": 100,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Incoming_Status__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Incoming_Status__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Incoming_Status__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Status of Incoming Messages",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Survey_Response__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": false,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Survey_Response__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Survey_Response__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": true,
+                "label": "Survey Response",
+                "maxLength": -1,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Task_Created__c": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "boolean",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Task_Created__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [
+                  {
+                    "apiName": "True",
+                    "label": "True",
+                    "name": "True"
+                  },
+                  {
+                    "apiName": "False",
+                    "label": "False",
+                    "name": "False"
+                  }
+                ],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Task_Created__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Task Created",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Task_Id__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Task_Id__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Task_Id__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Task Id",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Template_JSON__c": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "textarea",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Template_JSON__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Template_JSON__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Template JSON",
+                "maxLength": 32768,
+                "uniqueCountable": false
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Template_Parse_Id__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Template_Parse_Id__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Template_Parse_Id__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Template Parse Id",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__TimeStamp__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__TimeStamp__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__TimeStamp__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "TimeStamp",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__ToNumber__c": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "phone",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__ToNumber__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__ToNumber__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "To Number",
+                "maxLength": 40,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__ToNumber_Formula__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__ToNumber_Formula__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__ToNumber_Formula__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "ToNumber (Formula)",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__toNumberApi__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__toNumberApi__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__toNumberApi__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "To Number Api",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__toNumberLabel__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__toNumberLabel__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__toNumberLabel__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "To Number Label",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Transaction_Id__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Transaction_Id__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Transaction_Id__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Transaction Id",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Translated_Message__c": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "textarea",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Translated_Message__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Translated_Message__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Translated Message",
+                "maxLength": 32768,
+                "uniqueCountable": false
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Unique_Id__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Unique_Id__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Unique_Id__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Unique Id",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Url__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Url__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Url__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Url",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__UrlLink__c": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "textarea",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__UrlLink__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__UrlLink__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "UrlLink",
+                "maxLength": 131072,
+                "uniqueCountable": false
+              },
+              "tdc_tsw__Message__c.tdc_tsw__Viber_Contact_Id__c": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "phone",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__Viber_Contact_Id__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__Viber_Contact_Id__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "Viber Contact Id",
+                "maxLength": 40,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__VoiceTemplate__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__VoiceTemplate__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__VoiceTemplate__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": true,
+                "label": "Voice Template",
+                "maxLength": -1,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__WA_MessageId__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__WA_MessageId__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__WA_MessageId__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "WA MessageId",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__WA_Unique_Id__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__WA_Unique_Id__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__WA_Unique_Id__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "WA Unique Id",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__WA_Unique_Key__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__WA_Unique_Key__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__WA_Unique_Key__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "WA Unique Key",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__WebChat_Room_Id__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__WebChat_Room_Id__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__WebChat_Room_Id__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "WebChat Room Id",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__WhatsApp_Profile_Name__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__WhatsApp_Profile_Name__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__WhatsApp_Profile_Name__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "WhatsApp Profile Name",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__WhatsApp_Reaction_Code__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__WhatsApp_Reaction_Code__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__WhatsApp_Reaction_Code__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "WhatsApp Reaction Code",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "tdc_tsw__Message__c.tdc_tsw__WhatsApp_Session_Id__c": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "tdc_tsw__Message__c.tdc_tsw__WhatsApp_Session_Id__c",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.tdc_tsw__WhatsApp_Session_Id__c",
+                "inactiveFilterValues": [],
+                "isCustom": true,
+                "isLookup": false,
+                "label": "WhatsApp Session Id",
+                "maxLength": 255,
+                "uniqueCountable": true
+              },
+              "CUST_RECORDTYPE": {
+                "allowedInCustomDetailFormula": false,
+                "bucketable": false,
+                "dataType": "reference",
+                "entityColumnName": "tdc_tsw__Message__c.RecordTypeId",
+                "fieldToFieldFilterable": false,
+                "filterValues": [
+                  {
+                    "apiName": "Incoming",
+                    "label": "Incoming",
+                    "name": "Incoming"
+                  },
+                  {
+                    "apiName": "Outgoing",
+                    "label": "Outgoing",
+                    "name": "Outgoing"
+                  },
+                  {
+                    "apiName": "VoiceMail",
+                    "label": "VoiceMail",
+                    "name": "VoiceMail"
+                  }
+                ],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.RecordTypeId",
+                "inactiveFilterValues": [],
+                "isCustom": false,
+                "isLookup": false,
+                "label": "SMS History: Record Type",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "CUST_OWNER_NAME": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "Owner.Name",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.Owner.Name",
+                "inactiveFilterValues": [],
+                "isCustom": false,
+                "isLookup": true,
+                "label": "SMS History: Owner Name",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "CUST_OWNER_ALIAS": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "Owner.Alias",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.Owner.Alias",
+                "inactiveFilterValues": [],
+                "isCustom": false,
+                "isLookup": true,
+                "label": "SMS History: Owner Alias",
+                "maxLength": 8,
+                "uniqueCountable": true
+              },
+              "CUST_OWNER_ROLE": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "UserRole.RollupDescription",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.Owner.UserRole.RollupDescription",
+                "inactiveFilterValues": [],
+                "isCustom": false,
+                "isLookup": true,
+                "label": "SMS History: Owner Role",
+                "maxLength": 80,
+                "uniqueCountable": true
+              },
+              "CUST_CREATED_NAME": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "User.Name",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.CreatedBy.Name",
+                "inactiveFilterValues": [],
+                "isCustom": false,
+                "isLookup": true,
+                "label": "SMS History: Created By",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "CUST_CREATED_ALIAS": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "User.Alias",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.CreatedBy.Alias",
+                "inactiveFilterValues": [],
+                "isCustom": false,
+                "isLookup": true,
+                "label": "SMS History: Created Alias",
+                "maxLength": 8,
+                "uniqueCountable": true
+              },
+              "CUST_CREATED_DATE": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": false,
+                "dataType": "date",
+                "entityColumnName": "tdc_tsw__Message__c.CreatedDate",
+                "fieldToFieldFilterable": true,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.CreatedDate",
+                "inactiveFilterValues": [],
+                "isCustom": false,
+                "isLookup": false,
+                "label": "SMS History: Created Date",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "CUST_LAST_UPDATE_NAME": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "User.Name",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.LastModifiedBy.Name",
+                "inactiveFilterValues": [],
+                "isCustom": false,
+                "isLookup": true,
+                "label": "SMS History: Last Modified By",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "CUST_LAST_UPDATE_ALIAS": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": true,
+                "dataType": "string",
+                "entityColumnName": "User.Alias",
+                "fieldToFieldFilterable": false,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.LastModifiedBy.Alias",
+                "inactiveFilterValues": [],
+                "isCustom": false,
+                "isLookup": true,
+                "label": "SMS History: Last Modified Alias",
+                "maxLength": 8,
+                "uniqueCountable": true
+              },
+              "CUST_LAST_UPDATE": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": false,
+                "dataType": "date",
+                "entityColumnName": "tdc_tsw__Message__c.LastModifiedDate",
+                "fieldToFieldFilterable": true,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.LastModifiedDate",
+                "inactiveFilterValues": [],
+                "isCustom": false,
+                "isLookup": false,
+                "label": "SMS History: Last Modified Date",
+                "maxLength": null,
+                "uniqueCountable": true
+              },
+              "CUST_LAST_ACTIVITY": {
+                "allowedInCustomDetailFormula": true,
+                "bucketable": false,
+                "dataType": "date",
+                "entityColumnName": "tdc_tsw__Message__c.LastActivityDate",
+                "fieldToFieldFilterable": true,
+                "filterValues": [],
+                "filterable": true,
+                "fullyQualifiedName": "tdc_tsw__Message__c.LastActivityDate",
+                "inactiveFilterValues": [],
+                "isCustom": false,
+                "isLookup": false,
+                "label": "SMS History: Last Activity Date",
+                "maxLength": null,
+                "uniqueCountable": true
+              }
+            },
+            "label": "SMS History: Info",
+            "labelSuffix": null
+          }
+        ],
+        "dataTypeFilterOperatorMap": {
+          "reference": [
+            {
+              "label": "equals",
+              "name": "equals"
+            },
+            {
+              "label": "not equal to",
+              "name": "notEqual"
+            }
+          ],
+          "date": [
+            {
+              "label": "equals",
+              "name": "equals"
+            },
+            {
+              "label": "not equal to",
+              "name": "notEqual"
+            },
+            {
+              "label": "less than",
+              "name": "lessThan"
+            },
+            {
+              "label": "greater than",
+              "name": "greaterThan"
+            },
+            {
+              "label": "less or equal",
+              "name": "lessOrEqual"
+            },
+            {
+              "label": "greater or equal",
+              "name": "greaterOrEqual"
+            }
+          ],
+          "datetime": [
+            {
+              "label": "equals",
+              "name": "equals"
+            },
+            {
+              "label": "not equal to",
+              "name": "notEqual"
+            },
+            {
+              "label": "less than",
+              "name": "lessThan"
+            },
+            {
+              "label": "greater than",
+              "name": "greaterThan"
+            },
+            {
+              "label": "less or equal",
+              "name": "lessOrEqual"
+            },
+            {
+              "label": "greater or equal",
+              "name": "greaterOrEqual"
+            }
+          ],
+          "boolean": [
+            {
+              "label": "equals",
+              "name": "equals"
+            },
+            {
+              "label": "not equal to",
+              "name": "notEqual"
+            }
+          ],
+          "string": [
+            {
+              "label": "equals",
+              "name": "equals"
+            },
+            {
+              "label": "not equal to",
+              "name": "notEqual"
+            },
+            {
+              "label": "less than",
+              "name": "lessThan"
+            },
+            {
+              "label": "greater than",
+              "name": "greaterThan"
+            },
+            {
+              "label": "less or equal",
+              "name": "lessOrEqual"
+            },
+            {
+              "label": "greater or equal",
+              "name": "greaterOrEqual"
+            },
+            {
+              "label": "contains",
+              "name": "contains"
+            },
+            {
+              "label": "does not contain",
+              "name": "notContain"
+            },
+            {
+              "label": "starts with",
+              "name": "startsWith"
+            }
+          ],
+          "phone": [
+            {
+              "label": "equals",
+              "name": "equals"
+            },
+            {
+              "label": "not equal to",
+              "name": "notEqual"
+            },
+            {
+              "label": "less than",
+              "name": "lessThan"
+            },
+            {
+              "label": "greater than",
+              "name": "greaterThan"
+            },
+            {
+              "label": "less or equal",
+              "name": "lessOrEqual"
+            },
+            {
+              "label": "greater or equal",
+              "name": "greaterOrEqual"
+            },
+            {
+              "label": "contains",
+              "name": "contains"
+            },
+            {
+              "label": "does not contain",
+              "name": "notContain"
+            },
+            {
+              "label": "starts with",
+              "name": "startsWith"
+            }
+          ],
+          "double": [
+            {
+              "label": "equals",
+              "name": "equals"
+            },
+            {
+              "label": "not equal to",
+              "name": "notEqual"
+            },
+            {
+              "label": "less than",
+              "name": "lessThan"
+            },
+            {
+              "label": "greater than",
+              "name": "greaterThan"
+            },
+            {
+              "label": "less or equal",
+              "name": "lessOrEqual"
+            },
+            {
+              "label": "greater or equal",
+              "name": "greaterOrEqual"
+            }
+          ],
+          "picklist": [
+            {
+              "label": "equals",
+              "name": "equals"
+            },
+            {
+              "label": "not equal to",
+              "name": "notEqual"
+            },
+            {
+              "label": "less than",
+              "name": "lessThan"
+            },
+            {
+              "label": "greater than",
+              "name": "greaterThan"
+            },
+            {
+              "label": "less or equal",
+              "name": "lessOrEqual"
+            },
+            {
+              "label": "greater or equal",
+              "name": "greaterOrEqual"
+            },
+            {
+              "label": "contains",
+              "name": "contains"
+            },
+            {
+              "label": "does not contain",
+              "name": "notContain"
+            },
+            {
+              "label": "starts with",
+              "name": "startsWith"
+            }
+          ],
+          "textarea": [
+            {
+              "label": "equals",
+              "name": "equals"
+            },
+            {
+              "label": "not equal to",
+              "name": "notEqual"
+            },
+            {
+              "label": "less than",
+              "name": "lessThan"
+            },
+            {
+              "label": "greater than",
+              "name": "greaterThan"
+            },
+            {
+              "label": "less or equal",
+              "name": "lessOrEqual"
+            },
+            {
+              "label": "greater or equal",
+              "name": "greaterOrEqual"
+            },
+            {
+              "label": "contains",
+              "name": "contains"
+            },
+            {
+              "label": "does not contain",
+              "name": "notContain"
+            },
+            {
+              "label": "starts with",
+              "name": "startsWith"
+            }
+          ],
+          "html": [
+            {
+              "label": "equals",
+              "name": "equals"
+            },
+            {
+              "label": "not equal to",
+              "name": "notEqual"
+            },
+            {
+              "label": "less than",
+              "name": "lessThan"
+            },
+            {
+              "label": "greater than",
+              "name": "greaterThan"
+            },
+            {
+              "label": "less or equal",
+              "name": "lessOrEqual"
+            },
+            {
+              "label": "greater or equal",
+              "name": "greaterOrEqual"
+            },
+            {
+              "label": "contains",
+              "name": "contains"
+            },
+            {
+              "label": "does not contain",
+              "name": "notContain"
+            },
+            {
+              "label": "starts with",
+              "name": "startsWith"
+            }
+          ],
+          "id": [
+            {
+              "label": "equals",
+              "name": "equals"
+            },
+            {
+              "label": "not equal to",
+              "name": "notEqual"
+            },
+            {
+              "label": "starts with",
+              "name": "startsWith"
+            }
+          ]
+        },
+        "dateGranularityInfos": [
+          {
+            "label": "Day",
+            "value": "Day"
+          },
+          {
+            "label": "Calendar Week",
+            "value": "Week"
+          },
+          {
+            "label": "Calendar Month",
+            "value": "Month"
+          },
+          {
+            "label": "Calendar Quarter",
+            "value": "Quarter"
+          },
+          {
+            "label": "Calendar Year",
+            "value": "Year"
+          },
+          {
+            "label": "Fiscal Quarter",
+            "value": "FiscalQuarter"
+          },
+          {
+            "label": "Fiscal Year",
+            "value": "FiscalYear"
+          },
+          {
+            "label": "Calendar Month in Year",
+            "value": "MonthInYear"
+          },
+          {
+            "label": "Calendar Day in Month",
+            "value": "DayInMonth"
+          }
+        ],
+        "divisionInfo": null,
+        "hasOuterJoin": false,
+        "isExternalObjectReport": null,
+        "isHistorical": null,
+        "label": "SMS History",
+        "scopeInfo": {
+          "defaultValue": "user",
+          "values": [
+            {
+              "allowsDivision": false,
+              "label": "My sms history",
+              "value": "user"
+            },
+            {
+              "allowsDivision": false,
+              "label": "My team's sms history",
+              "value": "team"
+            },
+            {
+              "allowsDivision": true,
+              "label": "All sms history",
+              "value": "organization"
+            }
+          ]
+        },
+        "standardDateFilterDurationGroups": [
+          {
+            "label": "",
+            "standardDateFilterDurations": [
+              {
+                "endDate": "2026-12-02",
+                "label": "Custom",
+                "startDate": "2026-12-03",
+                "value": "CUSTOM"
+              }
+            ]
+          },
+          {
+            "label": "Fiscal Year",
+            "standardDateFilterDurations": [
+              {
+                "endDate": "2026-12-31",
+                "label": "Current FY",
+                "startDate": "2026-01-01",
+                "value": "THIS_FISCAL_YEAR"
+              },
+              {
+                "endDate": "2025-12-31",
+                "label": "Previous FY",
+                "startDate": "2025-01-01",
+                "value": "LAST_FISCAL_YEAR"
+              },
+              {
+                "endDate": "2025-12-31",
+                "label": "Previous 2 FY",
+                "startDate": "2024-01-01",
+                "value": "LAST_N_FISCAL_YEARS:2"
+              },
+              {
+                "endDate": "2024-12-31",
+                "label": "2 FY Ago",
+                "startDate": "2024-01-01",
+                "value": "LAST_N_FISCAL_YEARS_AGO:2"
+              },
+              {
+                "endDate": "2027-12-31",
+                "label": "Next FY",
+                "startDate": "2027-01-01",
+                "value": "NEXT_FISCAL_YEAR"
+              },
+              {
+                "endDate": "2026-12-31",
+                "label": "Current and Previous FY",
+                "startDate": "2025-01-01",
+                "value": "THIS_AND_LAST_FISCAL_YEAR:2"
+              },
+              {
+                "endDate": "2026-12-31",
+                "label": "Current and Previous 2 FY",
+                "startDate": "2024-01-01",
+                "value": "THIS_AND_LAST_N_FISCAL_YEARS:2"
+              },
+              {
+                "endDate": "2027-12-31",
+                "label": "Current and Next FY",
+                "startDate": "2026-01-01",
+                "value": "THIS_AND_NEXT_FISCAL_YEAR"
+              }
+            ]
+          },
+          {
+            "label": "Fiscal Quarter",
+            "standardDateFilterDurations": [
+              {
+                "endDate": "2026-12-31",
+                "label": "Current FQ",
+                "startDate": "2026-10-01",
+                "value": "THIS_FISCAL_QUARTER"
+              },
+              {
+                "endDate": "2027-03-31",
+                "label": "Current and Next FQ",
+                "startDate": "2026-10-01",
+                "value": "THIS_AND_NEXT_FISCAL_QUARTER"
+              },
+              {
+                "endDate": "2026-12-31",
+                "label": "Current and Previous FQ",
+                "startDate": "2026-07-01",
+                "value": "LAST_AND_THIS_FISCAL_QUARTER"
+              },
+              {
+                "endDate": "2027-03-31",
+                "label": "Next FQ",
+                "startDate": "2027-01-01",
+                "value": "NEXT_FISCAL_QUARTER"
+              },
+              {
+                "endDate": "2026-09-30",
+                "label": "Previous FQ",
+                "startDate": "2026-07-01",
+                "value": "LAST_FISCAL_QUARTER"
+              },
+              {
+                "endDate": "2027-09-30",
+                "label": "Current and Next 3 FQ",
+                "startDate": "2026-10-01",
+                "value": "THIS_AND_NEXT_N_FISCAL_QUARTERS:3"
+              }
+            ]
+          },
+          {
+            "label": "Calendar Year",
+            "standardDateFilterDurations": [
+              {
+                "endDate": "2026-12-31",
+                "label": "Current CY",
+                "startDate": "2026-01-01",
+                "value": "THIS_YEAR"
+              },
+              {
+                "endDate": "2025-12-31",
+                "label": "Previous CY",
+                "startDate": "2025-01-01",
+                "value": "LAST_YEAR"
+              },
+              {
+                "endDate": "2025-12-31",
+                "label": "Previous 2 CY",
+                "startDate": "2024-01-01",
+                "value": "LAST_N_YEARS:2"
+              },
+              {
+                "endDate": "2024-12-31",
+                "label": "2 CY Ago",
+                "startDate": "2024-01-01",
+                "value": "LAST_N_YEARS_AGO:2"
+              },
+              {
+                "endDate": "2027-12-31",
+                "label": "Next CY",
+                "startDate": "2027-01-01",
+                "value": "NEXT_YEAR"
+              },
+              {
+                "endDate": "2026-12-31",
+                "label": "Current and Previous CY",
+                "startDate": "2025-01-01",
+                "value": "THIS_AND_LAST_YEAR:2"
+              },
+              {
+                "endDate": "2026-12-31",
+                "label": "Current and Previous 2 CY",
+                "startDate": "2024-01-01",
+                "value": "THIS_AND_LAST_N_YEARS:2"
+              },
+              {
+                "endDate": "2027-12-31",
+                "label": "Current and Next CY",
+                "startDate": "2026-01-01",
+                "value": "THIS_AND_NEXT_YEAR"
+              }
+            ]
+          },
+          {
+            "label": "Calendar Quarter",
+            "standardDateFilterDurations": [
+              {
+                "endDate": "2026-12-31",
+                "label": "Current CQ",
+                "startDate": "2026-10-01",
+                "value": "THIS_QUARTER"
+              },
+              {
+                "endDate": "2027-03-31",
+                "label": "Current and Next CQ",
+                "startDate": "2026-10-01",
+                "value": "THIS_AND_NEXT_QUARTER"
+              },
+              {
+                "endDate": "2026-12-31",
+                "label": "Current and Previous CQ",
+                "startDate": "2026-07-01",
+                "value": "LAST_AND_THIS_QUARTER"
+              },
+              {
+                "endDate": "2027-03-31",
+                "label": "Next CQ",
+                "startDate": "2027-01-01",
+                "value": "NEXT_QUARTER"
+              },
+              {
+                "endDate": "2026-09-30",
+                "label": "Previous CQ",
+                "startDate": "2026-07-01",
+                "value": "LAST_QUARTER"
+              },
+              {
+                "endDate": "2027-09-30",
+                "label": "Current and Next 3 CQ",
+                "startDate": "2026-10-01",
+                "value": "THIS_AND_NEXT_N_QUARTERS:3"
+              }
+            ]
+          },
+          {
+            "label": "Calendar Month",
+            "standardDateFilterDurations": [
+              {
+                "endDate": "2026-11-30",
+                "label": "Last Month",
+                "startDate": "2026-11-01",
+                "value": "LAST_MONTH"
+              },
+              {
+                "endDate": "2026-12-31",
+                "label": "This Month",
+                "startDate": "2026-12-01",
+                "value": "THIS_MONTH"
+              },
+              {
+                "endDate": "2027-01-31",
+                "label": "Next Month",
+                "startDate": "2027-01-01",
+                "value": "NEXT_MONTH"
+              },
+              {
+                "endDate": "2026-12-31",
+                "label": "Current and Previous Month",
+                "startDate": "2026-11-01",
+                "value": "LAST_AND_THIS_MONTH"
+              },
+              {
+                "endDate": "2027-01-31",
+                "label": "Current and Next Month",
+                "startDate": "2026-12-01",
+                "value": "THIS_AND_NEXT_MONTH"
+              }
+            ]
+          },
+          {
+            "label": "Calendar Week",
+            "standardDateFilterDurations": [
+              {
+                "endDate": "2026-11-28",
+                "label": "Last Week",
+                "startDate": "2026-11-22",
+                "value": "LAST_WEEK"
+              },
+              {
+                "endDate": "2026-12-05",
+                "label": "This Week",
+                "startDate": "2026-11-29",
+                "value": "THIS_WEEK"
+              },
+              {
+                "endDate": "2026-12-12",
+                "label": "Next Week",
+                "startDate": "2026-12-06",
+                "value": "NEXT_WEEK"
+              }
+            ]
+          },
+          {
+            "label": "Day",
+            "standardDateFilterDurations": [
+              {
+                "endDate": "2026-12-02",
+                "label": "Yesterday",
+                "startDate": "2026-12-02",
+                "value": "YESTERDAY"
+              },
+              {
+                "endDate": "2026-12-03",
+                "label": "Today",
+                "startDate": "2026-12-03",
+                "value": "TODAY"
+              },
+              {
+                "endDate": "2026-12-04",
+                "label": "Tomorrow",
+                "startDate": "2026-12-04",
+                "value": "TOMORROW"
+              },
+              {
+                "endDate": "2026-12-03",
+                "label": "Last 7 Days",
+                "startDate": "2026-11-27",
+                "value": "LAST_N_DAYS:7"
+              },
+              {
+                "endDate": "2026-12-03",
+                "label": "Last 30 Days",
+                "startDate": "2026-11-04",
+                "value": "LAST_N_DAYS:30"
+              },
+              {
+                "endDate": "2026-12-03",
+                "label": "Last 60 Days",
+                "startDate": "2026-10-05",
+                "value": "LAST_N_DAYS:60"
+              },
+              {
+                "endDate": "2026-12-03",
+                "label": "Last 90 Days",
+                "startDate": "2026-09-05",
+                "value": "LAST_N_DAYS:90"
+              },
+              {
+                "endDate": "2026-12-03",
+                "label": "Last 120 Days",
+                "startDate": "2026-08-06",
+                "value": "LAST_N_DAYS:120"
+              },
+              {
+                "endDate": "2026-12-09",
+                "label": "Next 7 Days",
+                "startDate": "2026-12-03",
+                "value": "NEXT_N_DAYS:7"
+              },
+              {
+                "endDate": "2027-01-01",
+                "label": "Next 30 Days",
+                "startDate": "2026-12-03",
+                "value": "NEXT_N_DAYS:30"
+              },
+              {
+                "endDate": "2027-01-31",
+                "label": "Next 60 Days",
+                "startDate": "2026-12-03",
+                "value": "NEXT_N_DAYS:60"
+              },
+              {
+                "endDate": "2027-03-02",
+                "label": "Next 90 Days",
+                "startDate": "2026-12-03",
+                "value": "NEXT_N_DAYS:90"
+              },
+              {
+                "endDate": "2027-04-01",
+                "label": "Next 120 Days",
+                "startDate": "2026-12-03",
+                "value": "NEXT_N_DAYS:120"
+              }
+            ]
+          }
+        ],
+        "standardFilterInfos": null
+      }
+    },
+    "scopeInfo": null,
+    "standardDateFilterDurationGroups": null,
+    "standardFilterInfos": null,
+    "supportsJoinedFormat": true
+  }
+}

@@ -56,6 +56,37 @@ Transform your ideas into custom Lightning apps that extend CRM workflows direct
 - [Salesforce CLI Plugin Development Guide](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html)
 - [Salesforce VS Code Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
 
+## Repository layout
+
+| Path                              | What                                                                                                                                  |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `customers/{env}-{alias}/`        | One package directory per customer org: `main/default/` metadata, optional `CLAUDE.md` (customer rules) and `docs/<product>/` (notes) |
+| `products/<product>/`             | Knowledge base per 360 product (InstantDocs, Call Anchor, SMS App, …). Start at [`products/README.md`](products/README.md)            |
+| `.claude/skills/`                 | Claude Code skills for product workflows (e.g. `/instantdocs-onboarding`)                                                             |
+| `critical-instructions/`          | Rules Claude Code follows in this repo (imported by `CLAUDE.md`)                                                                      |
+| `backups/<customer>/`             | Org state saved before changes (flows, templates, CSV backups)                                                                        |
+| `workspace/<customer>/<product>/` | Git-ignored scratch space: client files, raw org pulls, build intermediates                                                           |
+| `scripts/`, `tools/org-guard/`    | Guarded deploy/retrieve scripts and the Org Guard extension                                                                           |
+| `force-app/`                      | Intentionally empty default package directory                                                                                         |
+
+## Repo sync (automatic)
+
+Nobody has to remember to pull or push. `main` is the shared copy and always matches what is deployed.
+
+| When                                                        | What happens                                                                                              | How                                                                                                    |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Claude session starts                                       | Pulls origin/main, pushes your local commits, lists your uncommitted files and teammates' unpushed work   | `.claude/settings.json` SessionStart hook                                                              |
+| You deploy                                                  | Refuses a stale copy, takes the customer's deploy lock, deploys, then commits + pushes the deployed paths | `node scripts/sync/deploy.mjs <paths> [-- sf flags]` (also used by `scripts/deploy.ps1` and Org Guard) |
+| You keep a retrieve                                         | Commits exactly those paths and pushes                                                                    | `node scripts/sync/repo-sync.mjs publish <paths> -m "retrieve(<customer>): …"`                         |
+| End of every Claude turn                                    | Snapshots uncommitted work to `wip/<you>` without touching your files                                     | Stop hook (`repo-sync.mjs backup`)                                                                     |
+| Claude runs a raw `sf project deploy start` or a force-push | Blocked; production deploys ask you first                                                                 | PreToolUse hook                                                                                        |
+
+If a pull would overwrite a file you have edited locally, sync stops and changes nothing. Commit your change, run `git pull --rebase` and resolve the conflict, or ask Claude to.
+
+Useful commands: `node scripts/sync/repo-sync.mjs status` (what is local-only, who is working where), `pull`, `locks`, and `unlock <customer>` (clears a stale lock; locks expire after 45 minutes anyway). `pause` / `enable` stop and resume the automatic hooks on one machine (deploys still sync).
+
+Outside Claude, run `node scripts/sync/repo-sync.mjs pull` when you start work. Deploys through the scripts or Org Guard sync on their own.
+
 ## Per-customer folders (read this first)
 
 Each customer has an independent package directory under `customers/`, mapped to its org in `customers/customers.json`:
@@ -96,7 +127,7 @@ It opens a dedicated Chrome profile (`~/.sf-auth-browser`) and reads the API ses
 
 ```powershell
 .\scripts\use-customer.ps1 sandbox-rudra-motors              # switch default org
-.\scripts\deploy.ps1   customers\sandbox-rudra-motors         # guarded deploy
+.\scripts\deploy.ps1   customers\sandbox-rudra-motors         # guarded deploy (syncs, locks, commits + pushes)
 .\scripts\retrieve.ps1 customers\sandbox-rudra-motors         # guarded retrieve (existing files)
 .\scripts\retrieve-new.ps1 sandbox-rudra-motors "ApexClass:RM_Foo" # pull new components into the folder
 ```

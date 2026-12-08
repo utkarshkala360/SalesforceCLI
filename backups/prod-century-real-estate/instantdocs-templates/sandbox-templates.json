@@ -1,0 +1,44 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "x360dc__Template__c",
+          "url": "/services/data/v68.0/sobjects/x360dc__Template__c/a2yBh000000YPSDIA4"
+        },
+        "Id": "a2yBh000000YPSDIA4",
+        "Name": "AFS - Sereya Phase 2",
+        "x360dc__IsActive__c": true,
+        "x360dc__SObject_Name__c": "Booking__c",
+        "x360dc__Document_Type__c": "PDF",
+        "x360dc__Document_Name__c": "AFS - {Name}",
+        "x360dc__Active_Version_Id__c": "068Bh000005p8iDIAQ",
+        "x360dc__Object_Query__c": "SELECT Grand_Total__c,\n  Agreement_Value_In_Words__c,\n  Project_Name__c,\n  Unit__r.Name,\n  (SELECT Salutation__c, Name, Applicant_Number__c, PancardNo__c, Aadhar_Number__c, Country__c, State__c, Pincode__c, City__c, Permanent_Address__c, Father_Spouse_Name__c, Relation__c, Age__c FROM ApplicantDetails__r),\n  (SELECT Direction_facing__c, Super_Builtup_Area_Sq_Mtr__c, Super_Builtup_Area_Sq_Ft__c, Plot_Boundary_South__c, Plot_Boundary_North__c, Plot_Boundary_West__c, Plot_Boundary_East__c, Survey_No__c, Plot_Dimension_South_Mt__c, Plot_Dimension_North_Mt__c, Plot_Dimension_West_Mt__c, Plot_Dimension_East_Mt__c, Name FROM Units__r),\n  (SELECT Corpus_Fund__c, Maintenance_Charges_In_Rs__c, Agreement_Value__c, Agreement_Value_Excluding_GST__c, Total_Other_Charges__c, Site_Infra_Charges_In_Rs__c, Site_Infra_Charges_In_Rs_Sq_Ft__c, Legal_Incidental_Charges__c, Clubhouse_Membership_Charges__c, BWSSB_Deposits_Development_In_Rs__c, BWSSB_Deposits_Development_In_Rs_Sq_Ft__c, BESCOM_Deposits_Development_In_Rs__c, BESCOM_Deposits_Development_In_Rs_Sq_Ft__c, Basic_Sale_Value_After_Discounts__c, Total_Basic_Cost_after_Discount_Rs_SqFt__c, SBA_Sq_Ft__c, SBA_Sq_Mtrs__c FROM Financial_Info_s__r),\n  (SELECT Grand_Total__c FROM Quotations__r)\nFROM Booking__c",
+        "x360dc__Organization_Query__c": null,
+        "x360dc__User_Query__c": null,
+        "x360dc__Recipeint_Input_Field_Details__c": null
+      },
+      {
+        "attributes": {
+          "type": "x360dc__Template__c",
+          "url": "/services/data/v68.0/sobjects/x360dc__Template__c/a2yBh000000YPgjIAG"
+        },
+        "Id": "a2yBh000000YPgjIAG",
+        "Name": "Sales Deed Checklist - Trials",
+        "x360dc__IsActive__c": true,
+        "x360dc__SObject_Name__c": "Booking__c",
+        "x360dc__Document_Type__c": "PDF",
+        "x360dc__Document_Name__c": "Sales Deed Checklist - {Name}",
+        "x360dc__Active_Version_Id__c": "068Bh000005pCicIAE",
+        "x360dc__Object_Query__c": "SELECT Name,\n  Booking_Date__c,\n  Project_Name__c,\n  Tower__c,\n  Agreement_Date__c,\n  Amount_Received_Exc_Debit__c,\n  Collection_Pending_as_on_date_New__c,\n  TDS__c,\n  TDS_Paid__c,\n  Collection_Pending_as_on_Date__c,\n  Unit__r.Name,\n  (SELECT Permanent_Address__c, Aadhar_Number__c, Age__c, PancardNo__c, Name, Applicant_Number__c FROM ApplicantDetails__r),\n  (SELECT Super_Builtup_Area_Sq_Mtr__c, Super_Builtup_Area_Sq_Ft__c FROM Units__r),\n  (SELECT Agreement_Value__c, Maintenance_Charges_In_Rs__c, Corpus_Fund__c, GST_on_Other_Charges__c, Agreement_Value_Excluding_GST__c, Total_Other_Charges__c, Legal_Incidental_Charges__c, Clubhouse_Membership_Charges__c, BWSSB_Deposits_Development_In_Rs__c, BESCOM_Deposits_Development_In_Rs__c, Basic_Sale_Value_After_Discounts__c, Total_Basic_Cost_after_Discount_Rs_SqFt__c FROM Financial_Info_s__r)\nFROM Booking__c",
+        "x360dc__Organization_Query__c": null,
+        "x360dc__User_Query__c": null,
+        "x360dc__Recipeint_Input_Field_Details__c": null
+      }
+    ],
+    "totalSize": 2,
+    "done": true
+  },
+  "warnings": []
+}

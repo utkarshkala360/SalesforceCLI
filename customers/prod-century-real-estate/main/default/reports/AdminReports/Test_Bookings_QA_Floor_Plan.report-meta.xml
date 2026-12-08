@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>CUST_NAME</field>
+    </columns>
+    <columns>
+        <field>Booking__c.Project__c</field>
+    </columns>
+    <columns>
+        <field>Booking__c.Tower_LookUp__c</field>
+    </columns>
+    <columns>
+        <field>Booking__c.Unit__c</field>
+    </columns>
+    <columns>
+        <field>Booking__c.Opportunity__c</field>
+    </columns>
+    <columns>
+        <field>CUST_CREATED_DATE</field>
+    </columns>
+    <description
+  >QA test bookings on Test Project / tower Test whose unit has a floor plan file. Created for testing; safe to delete.</description>
+    <filter>
+        <criteriaItems>
+            <column>CUST_NAME</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>B-6683,B-7387,B-7775,B-7706,B-7812</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Booking__c.Project__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Test Project</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Booking__c.Tower_LookUp__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Test</value>
+        </criteriaItems>
+    </filter>
+    <format>Tabular</format>
+    <name>Test Bookings (QA) - Floor Plan</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CustomEntity$Booking__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>CUST_CREATED_DATE</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

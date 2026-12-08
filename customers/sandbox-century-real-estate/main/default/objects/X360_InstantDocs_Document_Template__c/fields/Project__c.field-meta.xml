@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Project__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description
+  >Set by users on the New/Edit form. Holds the Project whose towers this document template applies to; the Tower lookup is filtered to towers under this Project. Required to pick a Tower: with no Project, no towers are listed.</description>
+    <inlineHelpText
+  >Select the Project first. The Tower list then shows only towers under this Project.</inlineHelpText>
+    <label>Select Project</label>
+    <referenceTo>Project__c</referenceTo>
+    <relationshipLabel>InstantDocs Document Templates</relationshipLabel>
+    <relationshipName>InstantDocs_Document_Templates</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

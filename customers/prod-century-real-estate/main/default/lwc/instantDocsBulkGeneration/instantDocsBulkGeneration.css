@@ -1,0 +1,60 @@
+:host {
+  --brand: #0b3a75;
+  --brand-dark: #082b58;
+  --slds-c-button-brand-color-background: var(--brand);
+  --slds-c-button-brand-color-border: var(--brand);
+  --slds-c-button-brand-color-background-hover: var(--brand-dark);
+  --slds-c-button-brand-color-border-hover: var(--brand-dark);
+  --slds-c-button-brand-color-background-active: var(--brand-dark);
+  --slds-c-button-brand-color-border-active: var(--brand-dark);
+}
+
+.header {
+  background: var(--brand);
+  color: #fff;
+  border-radius: 0.25rem 0.25rem 0 0;
+}
+
+/* Numbered step with a rail down to the next step */
+.step {
+  position: relative;
+  padding: 0 0 1.25rem 2.5rem;
+}
+
+.step::before {
+  content: "";
+  position: absolute;
+  top: 1.75rem;
+  bottom: 0.25rem;
+  left: 0.75rem;
+  border-left: 1px solid #c9c9c9;
+}
+
+.step:last-child::before {
+  display: none;
+}
+
+.step-number {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  line-height: 1.3rem;
+  border: 1.5px solid var(--brand);
+  border-radius: 50%;
+  color: var(--brand);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.step-number.done {
+  background: var(--brand);
+  color: #fff;
+}
+
+.progress {
+  max-width: 35rem;
+  margin: 0.75rem auto 0;
+}

@@ -1,0 +1,237 @@
+<template>
+  <article class="slds-card">
+    <header
+      class="header slds-grid slds-grid_vertical-align-center slds-p-around_small"
+    >
+      <lightning-icon
+        icon-name="utility:copy"
+        variant="inverse"
+        size="small"
+        class="slds-m-right_small"
+      ></lightning-icon>
+      <div>
+        <h1 class="slds-text-heading_small">
+          <strong>360 InstantDocs Bulk Document Generation</strong>
+        </h1>
+        <p class="slds-text-body_small">
+          Generate documents in bulk from a Salesforce report
+        </p>
+      </div>
+    </header>
+
+    <ol class="slds-p-around_medium">
+      <!-- Step 1 -->
+      <li class="step">
+        <span class={stepClass.one}>1</span>
+        <h2 class="slds-text-title_bold">Project &amp; Tower</h2>
+        <p
+          class="slds-text-body_small slds-text-color_weak slds-m-bottom_x-small"
+        >
+          Choose where the documents will be generated.
+        </p>
+        <div class="slds-grid slds-gutters_small slds-wrap">
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+            <lightning-record-picker
+              label="Project"
+              placeholder="Search Projects..."
+              object-api-name="Project__c"
+              field-level-help="Search Projects by name."
+              required
+              onchange={handleProjectChange}
+            ></lightning-record-picker>
+          </div>
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+            <lightning-record-picker
+              lwc:ref="towerPicker"
+              label="Tower"
+              placeholder={placeholder.tower}
+              object-api-name="Tower__c"
+              filter={towerFilter}
+              field-level-help="Only Towers of the selected Project are listed."
+              disabled={disabled.tower}
+              required
+              onchange={handleTowerChange}
+            ></lightning-record-picker>
+          </div>
+        </div>
+      </li>
+
+      <!-- Step 2 -->
+      <li class="step">
+        <span class={stepClass.two}>2</span>
+        <h2 class="slds-text-title_bold">Template</h2>
+        <p
+          class="slds-text-body_small slds-text-color_weak slds-m-bottom_x-small"
+        >
+          Pick a Document Type set up for this Tower, then one of its templates.
+        </p>
+        <div class="slds-grid slds-gutters_small slds-wrap">
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+            <lightning-combobox
+              label="Document Type"
+              placeholder={placeholder.documentType}
+              options={documentTypeOptions}
+              value={documentType}
+              disabled={disabled.documentType}
+              required
+              onchange={handleDocumentTypeChange}
+            ></lightning-combobox>
+          </div>
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+            <lightning-combobox
+              label="Template Name"
+              placeholder={placeholder.template}
+              options={templateOptions}
+              value={documentTemplateId}
+              disabled={disabled.template}
+              required
+              onchange={handleTemplateChange}
+            ></lightning-combobox>
+          </div>
+        </div>
+        <p
+          lwc:if={annexureMessage}
+          class="slds-text-body_small slds-m-top_x-small"
+        >
+          {annexureMessage}
+        </p>
+      </li>
+
+      <!-- Step 3 -->
+      <li class="step">
+        <span class={stepClass.three}>3</span>
+        <h2 class="slds-text-title_bold">Salesforce Report</h2>
+        <p
+          class="slds-text-body_small slds-text-color_weak slds-m-bottom_x-small"
+        >
+          The report lists the records to generate. Choose it by object, or
+          paste its Lightning URL.
+        </p>
+        <lightning-button-group class="slds-m-bottom_x-small">
+          <lightning-button
+            label="Choose a report"
+            value="pick"
+            variant={modeVariant.pick}
+            onclick={handleModeChange}
+          ></lightning-button>
+          <lightning-button
+            label="Paste report URL"
+            value="url"
+            variant={modeVariant.url}
+            onclick={handleModeChange}
+          ></lightning-button>
+        </lightning-button-group>
+
+        <div lwc:if={isPickMode} class="slds-grid slds-gutters_small slds-wrap">
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+            <lightning-combobox
+              label="Object"
+              placeholder={placeholder.documentType}
+              options={objectOptions}
+              value={objectName}
+              field-level-help="The object the report is built on."
+              disabled={disabled.documentType}
+              required
+              onchange={handleObjectChange}
+            ></lightning-combobox>
+          </div>
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+            <lightning-combobox
+              name="pickedReportId"
+              label="Report"
+              placeholder={placeholder.report}
+              options={reportOptions}
+              value={pickedReportId}
+              field-level-help="Reports whose report type is based on the selected object."
+              disabled={disabled.report}
+              required
+              onchange={handleChange}
+            ></lightning-combobox>
+          </div>
+        </div>
+        <lightning-input
+          lwc:else
+          type="url"
+          name="reportUrl"
+          label="Report URL"
+          placeholder="https://yourdomain.lightning.force.com/lightning/r/Report/00O.../view"
+          value={reportUrl}
+          pattern={reportUrlPattern}
+          message-when-pattern-mismatch="Paste the Lightning URL of a report. It contains /lightning/r/Report/00O.../view."
+          field-level-help="Open the report in Lightning and copy the address from the browser."
+          required
+          onchange={handleChange}
+        ></lightning-input>
+        <p
+          lwc:if={isReadingReport}
+          class="slds-text-body_small slds-text-color_weak slds-m-top_x-small"
+        >
+          Reading the report...
+        </p>
+        <p
+          lwc:elseif={recordIds.size}
+          class="slds-text-body_small slds-text-color_success slds-m-top_x-small"
+        >
+          {recordIds.size} records found in the report.
+        </p>
+      </li>
+
+      <!-- Step 4: layout only, email sending is not built yet -->
+      <li class="step">
+        <span class="step-number">4</span>
+        <h2 class="slds-text-title_bold">Email (optional)</h2>
+        <p
+          class="slds-text-body_small slds-text-color_weak slds-m-bottom_x-small"
+        >
+          Email sending is not set up yet.
+        </p>
+        <lightning-combobox
+          label="Email Template"
+          placeholder="--None--"
+          disabled
+        ></lightning-combobox>
+      </li>
+    </ol>
+
+    <footer class="slds-card__footer slds-theme_shade">
+      <lightning-button
+        label="Preview and Send"
+        icon-name="utility:preview"
+        class="slds-m-right_x-small"
+        disabled
+      ></lightning-button>
+      <lightning-button
+        variant="brand"
+        label="Generate &amp; Download"
+        icon-name="utility:download"
+        disabled={disabled.generate}
+        onclick={handleGenerate}
+      ></lightning-button>
+      <p class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">
+        Generates one document for each record in the report. A zip of all the
+        documents downloads when the batch finishes.
+      </p>
+      <p lwc:if={loadError} class="slds-text-color_error slds-m-top_x-small">
+        {loadError}
+      </p>
+
+      <div lwc:if={job} class="progress">
+        <lightning-progress-bar
+          value={percent}
+          size="small"
+        ></lightning-progress-bar>
+        <p class="slds-text-body_small slds-m-top_xx-small">{progressText}</p>
+        <template for:each={downloads} for:item="download">
+          <a
+            key={download.url}
+            href={download.url}
+            target="_blank"
+            class="slds-button slds-button_neutral slds-m-top_x-small"
+          >
+            {download.label}
+          </a>
+        </template>
+      </div>
+    </footer>
+  </article>
+</template>

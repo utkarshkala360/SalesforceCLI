@@ -2,7 +2,7 @@
   "name": "org-guard",
   "displayName": "Org Guard",
   "description": "Deploy/retrieve customer folders only to the org mapped in customers/customers.json, with an explicit confirmation every time.",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "publisher": "local-360",
   "license": "UNLICENSED",
   "repository": {

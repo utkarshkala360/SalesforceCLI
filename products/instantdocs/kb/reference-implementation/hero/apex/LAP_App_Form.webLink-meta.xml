@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LAP_App_Form</fullName>
+    <availability>online</availability>
+    <description>Generates the LAP Application Form with InstantDocs: LAP App Form Entity (a4mBg00000029tdIAA) for Entity borrowers, App Form Individual LAP (a4mBg0000002A05IAE) for Individual borrowers. Same launcher as the Generate ... Doc buttons.</description>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <height>600</height>
+    <linkType>url</linkType>
+    <masterLabel>Generate LAP Application</masterLabel>
+    <openType>sidebar</openType>
+    <protected>false</protected>
+    <url>/lightning/cmp/c__idBtnLauncher?c__recordId={!Opportunity.Id}&amp;c__templateId={!IF(ISPICKVAL(Account.Type__c, &quot;Entity&quot;), &quot;a4mBg00000029tdIAA&quot;, &quot;a4mBg0000002A05IAE&quot;)}</url>
+</WebLink>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>tdc_tsw__Message__c$tdc_tsw__Sender_Name__c</field>
+    </columns>
+    <columns>
+        <field>tdc_tsw__Message__c$tdc_tsw__Lead__c</field>
+    </columns>
+    <columns>
+        <field>tdc_tsw__Message__c$tdc_tsw__Opportunity__c</field>
+    </columns>
+    <columns>
+        <field>tdc_tsw__Message__c$tdc_tsw__SMS_Template__c</field>
+    </columns>
+    <columns>
+        <field>tdc_tsw__Message__c$tdc_tsw__Message_Text_New__c</field>
+    </columns>
+    <description
+  >Messages parents sent, per counsellor per day, split by read/unread in Salesforce. WhatSync (counsellors&apos; own WhatsApp) only. Linked to a Lead or Opportunity only, so internal chats between counsellors are left out.</description>
+    <filter>
+        <booleanFilter>1 AND 2 AND (3 OR 4)</booleanFilter>
+        <criteriaItems>
+            <column>tdc_tsw__Message__c$Name</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Incoming</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>tdc_tsw__Message__c$tdc_tsw__Channel__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>WhatsApp: Personal</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>tdc_tsw__Message__c$Lead_Id__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value />
+        </criteriaItems>
+        <criteriaItems>
+            <column>tdc_tsw__Message__c$Opp_Id__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value />
+        </criteriaItems>
+    </filter>
+    <format>Matrix</format>
+    <groupingsAcross>
+        <dateGranularity>Day</dateGranularity>
+        <field>tdc_tsw__Message__c$tdc_tsw__Read_Status__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsAcross>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>tdc_tsw__Message__c$Owner</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>tdc_tsw__Message__c$CreatedDate</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>WS 02 - Received and Read by Counsellors</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>WA_Messages_360_Analytics__c</reportType>
+    <scope>organization</scope>
+    <showDetails>false</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>tdc_tsw__Message__c$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

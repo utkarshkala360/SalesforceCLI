@@ -116,13 +116,24 @@ global without sharing class CallAnchorWebService {
 
       if (!String.isBlank(callId)) {
         List<Task> existingTasks = [
-          SELECT Id
+          SELECT Id, Description
           FROM Task
           WHERE Call_Id__c = :callId
           LIMIT 1
         ];
 
         if (!existingTasks.isEmpty()) {
+          // AI insights arrive only on recording.ready, which can come after
+          // call.completed already created the Task, so fill them in here.
+          Task existingTask = new Task(
+            Id = existingTasks[0].Id,
+            Description = existingTasks[0].Description
+          );
+
+          if (applyAiInsights(existingTask, root)) {
+            update existingTask;
+          }
+
           sendSuccess(
             new Map<String, Object>{
               'success' => true,
@@ -363,6 +374,8 @@ global without sharing class CallAnchorWebService {
 
       taskRecord.Description = String.join(descriptionLines, '\n');
 
+      applyAiInsights(taskRecord, root);
+
       /*
        * =========================================================
        * INSERT TASK
@@ -387,6 +400,186 @@ global without sharing class CallAnchorWebService {
       );
     } catch (Exception e) {
       sendError(500, e.getMessage() + ' | Line: ' + e.getLineNumber());
+    }
+  }
+
+  /*
+   * =============================================================
+   * AI INSIGHTS (transcript, MoM, next actions, sentiment score)
+   * =============================================================
+   */
+
+  // Task can't have Long Text Area custom fields: MoM and Next Actions fields are
+  // Text Area (255) for list views/reports, and the full text goes in Description.
+  private static final Integer TEXT_AREA_MAX_LENGTH = 255;
+  private static final Integer DESCRIPTION_MAX_LENGTH = 32000;
+  // Everything from this marker on is rewritten on each delivery, so retries don't stack.
+  @TestVisible
+  private static final String AI_BLOCK_MARKER = '===== Call Anchor AI Insights =====';
+
+  // Transcript speaker labels requested by the business: "User" for the customer.
+  private static final Map<String, String> SPEAKER_LABELS = new Map<String, String>{
+    'agent' => 'Agent',
+    'customer' => 'User',
+    'system' => 'System',
+    'unknown' => 'Unknown'
+  };
+
+  // Call Anchor sends aiInsights (and transcript with it) only when the AI
+  // status is ready; returns true when at least one field was set.
+  @TestVisible
+  private static Boolean applyAiInsights(
+    Task taskRecord,
+    Map<String, Object> root
+  ) {
+    Map<String, Object> aiInsights = getMap(root, 'aiInsights');
+
+    if (aiInsights == null) {
+      return false;
+    }
+
+    List<String> sections = new List<String>();
+
+    String mom = getString(aiInsights, 'momSummary');
+
+    if (!String.isBlank(mom)) {
+      mom = mom.trim();
+      taskRecord.Call_Anchor_MoM__c = mom.abbreviate(TEXT_AREA_MAX_LENGTH);
+      sections.add('MoM:\n' + mom);
+    }
+
+    String nextActions = buildNextActions(aiInsights.get('nextActions'));
+
+    if (!String.isBlank(nextActions)) {
+      taskRecord.Call_Anchor_Next_Actions__c = nextActions.abbreviate(
+        TEXT_AREA_MAX_LENGTH
+      );
+      sections.add('Next Actions:\n' + nextActions);
+    }
+
+    Decimal score = toDecimal(aiInsights.get('sentimentScore'));
+
+    if (score != null) {
+      taskRecord.Call_Anchor_Sentiment_Score__c = score.round(
+        System.RoundingMode.HALF_UP
+      );
+    }
+
+    String transcript = buildTranscript(getMap(root, 'transcript'));
+
+    if (!String.isBlank(transcript)) {
+      sections.add('Call Transcript:\n' + transcript);
+    }
+
+    if (!sections.isEmpty()) {
+      String base = taskRecord.Description == null
+        ? ''
+        : taskRecord.Description;
+      Integer markerAt = base.indexOf(AI_BLOCK_MARKER);
+
+      if (markerAt >= 0) {
+        base = base.substring(0, markerAt);
+      }
+
+      base = base.trim();
+      String block = AI_BLOCK_MARKER + '\n' + String.join(sections, '\n\n');
+
+      taskRecord.Description = (String.isBlank(base)
+          ? block
+          : base + '\n\n' + block)
+        .abbreviate(DESCRIPTION_MAX_LENGTH);
+    }
+
+    return !sections.isEmpty() || score != null;
+  }
+
+  private static String buildNextActions(Object rawActions) {
+    if (!(rawActions instanceof List<Object>)) {
+      return null;
+    }
+
+    List<String> titles = new List<String>();
+
+    for (Object item : (List<Object>) rawActions) {
+      if (item instanceof Map<String, Object>) {
+        String title = getString((Map<String, Object>) item, 'title');
+
+        if (!String.isBlank(title)) {
+          titles.add(title.trim());
+        }
+      }
+    }
+
+    return titles.isEmpty() ? null : String.join(titles, '\n');
+  }
+
+  private static String buildTranscript(Map<String, Object> transcript) {
+    if (
+      transcript == null ||
+      !(transcript.get('segments') instanceof List<Object>)
+    ) {
+      return null;
+    }
+
+    List<Object> segments = (List<Object>) transcript.get('segments');
+
+    // Segments should already be sorted by seq; sort anyway so the text reads in order.
+    Map<Decimal, String> linesBySeq = new Map<Decimal, String>();
+    Integer position = 0;
+
+    for (Object item : segments) {
+      position++;
+
+      if (!(item instanceof Map<String, Object>)) {
+        continue;
+      }
+
+      Map<String, Object> segment = (Map<String, Object>) item;
+      String text = getString(segment, 'text');
+
+      if (String.isBlank(text)) {
+        continue;
+      }
+
+      String role = getString(segment, 'speakerRole');
+      String speaker = String.isBlank(role)
+        ? 'Unknown'
+        : SPEAKER_LABELS.containsKey(role.toLowerCase())
+            ? SPEAKER_LABELS.get(role.toLowerCase())
+            : role.capitalize();
+
+      Decimal seq = toDecimal(segment.get('seq'));
+      // Fall back to arrival order, after any numbered segments.
+      Decimal key = seq != null ? seq : 1000000 + position;
+
+      linesBySeq.put(key, speaker + ': ' + text.trim());
+    }
+
+    if (linesBySeq.isEmpty()) {
+      return null;
+    }
+
+    List<Decimal> keys = new List<Decimal>(linesBySeq.keySet());
+    keys.sort();
+
+    List<String> lines = new List<String>();
+
+    for (Decimal key : keys) {
+      lines.add(linesBySeq.get(key));
+    }
+
+    return String.join(lines, '\n');
+  }
+
+  private static Decimal toDecimal(Object value) {
+    if (value == null) {
+      return null;
+    }
+
+    try {
+      return Decimal.valueOf(String.valueOf(value));
+    } catch (Exception ignored) {
+      return null;
     }
   }
 

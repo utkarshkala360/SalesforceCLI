@@ -1,0 +1,55 @@
+--- before/Go_Au_Pair_Success_Workshop__c-Go Au Pair Success Workshop Layout
++++ after/Go_Au_Pair_Success_Workshop__c-Go Au Pair Success Workshop Layout
+@@ -3,6 +3,9 @@
+     <customButtons>Generate_Name_Tag_s</customButtons>
+     <customButtons>Generate_Label_s</customButtons>
+     <customButtons>Generate_Support_Letters</customButtons>
++    <customButtons>Labels_360</customButtons>
++    <customButtons>Name_Tags_360</customButtons>
++    <customButtons>Support_Letters_360</customButtons>
+     <excludeButtons>Submit</excludeButtons>
+     <layoutSections>
+         <customLabel>false</customLabel>
+--- before/HFApp__c-HFApp Layout Rel 3%2E1
++++ after/HFApp__c-HFApp Layout Rel 3%2E1
+@@ -1,5 +1,6 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <Layout xmlns="http://soap.sforce.com/2006/04/metadata">
++    <customButtons>CCSA_360_InstantDocs</customButtons>
+     <excludeButtons>Clone</excludeButtons>
+     <excludeButtons>Share</excludeButtons>
+     <excludeButtons>Submit</excludeButtons>
+--- before/Opportunity-HF All Opp Types Rel 3%3A Tessa as PC
++++ after/Opportunity-HF All Opp Types Rel 3%3A Tessa as PC
+@@ -154,6 +154,9 @@
+                 <customLink>Transition_Cover_Sheet_Conga</customLink>
+             </layoutItems>
+             <layoutItems>
++                <customLink>Transition_Cover_Sheet_360</customLink>
++            </layoutItems>
++            <layoutItems>
+                 <customLink>Opp_Upload_Supp_Docs</customLink>
+             </layoutItems>
+         </layoutColumns>
+--- before/Opportunity-HF All Opp Types Rel 3
++++ after/Opportunity-HF All Opp Types Rel 3
+@@ -142,6 +142,9 @@
+                 <customLink>Transition_Cover_Sheet_Conga_Lightning</customLink>
+             </layoutItems>
+             <layoutItems>
++                <customLink>Transition_Cover_Sheet_360</customLink>
++            </layoutItems>
++            <layoutItems>
+                 <customLink>Opp_Upload_Supp_Docs</customLink>
+             </layoutItems>
+         </layoutColumns>
+@@ -155,6 +158,9 @@
+             <layoutItems>
+                 <customLink>Support_Letter_Conga_Lightning</customLink>
+             </layoutItems>
++            <layoutItems>
++                <customLink>Support_Letter_360</customLink>
++            </layoutItems>
+         </layoutColumns>
+         <style>CustomLinks</style>
+     </layoutSections>

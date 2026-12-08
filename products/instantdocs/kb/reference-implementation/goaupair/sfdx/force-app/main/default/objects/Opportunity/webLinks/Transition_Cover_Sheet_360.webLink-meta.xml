@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Transition_Cover_Sheet_360</fullName>
+    <availability>online</availability>
+    <description>360 InstantDocs version of the Conga Transition Cover Sheet link (demo, runs in parallel with Conga).</description>
+    <displayType>link</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>360 Transition Cover Sheet (InstantDocs)</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <url>/lightning/cmp/c__gapIdocsLauncher?c__recordId={!Opportunity.Id}&amp;c__doc=TRANSITION</url>
+</WebLink>

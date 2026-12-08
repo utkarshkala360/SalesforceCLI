@@ -7,6 +7,40 @@ global with sharing class CallAnchorWebService {
   private static final Integer CANDIDATE_LIMIT = 500;
   private static final String FOLLOW_UP_SUFFIX = '-followup';
   private static final String OPEN_STATUS = 'Open';
+  // Account (Company) fields searched for the callee phone.
+  private static final List<String> COMPANY_PHONE_FIELDS = new List<String>{
+    'Phone',
+    'Phone_2__c',
+    'Mobile__c',
+    'Mobile_Whatsapp__c'
+  };
+  // Contact fields searched for the callee phone: every Phone-type field except Fax.
+  // A match relates the call to the Contact's Company.
+  private static final List<String> CONTACT_PHONE_FIELDS = new List<String>{
+    'MobilePhone',
+    'Phone',
+    'HomePhone',
+    'OtherPhone',
+    'AssistantPhone',
+    'Whatsapp_Mobile__c'
+  };
+  // Enquiry__c fields searched for the callee phone. IM_Mobile__c is the IndiaMART
+  // lead's mobile, often the only number on IndiaMART Enquiries. The Company_* and
+  // Contact_* fields are formulas copying the related Company/Contact numbers.
+  // Team_Member_Mobile__c is the agent's number, so it is not searched.
+  private static final List<String> ENQUIRY_PHONE_FIELDS = new List<String>{
+    'Phone__c',
+    'Mobile__c',
+    'Phone_2__c',
+    'Whatsapp_Mobile__c',
+    'IM_Mobile__c',
+    'Company_Phone__c',
+    'Contact_Phone__c',
+    'Company_Mobile_Whatsapp__c',
+    'Contact_Whatsapp_Mobile__c',
+    'Company_Mobile__c',
+    'Contact_Mobile__c'
+  };
   // Call Anchor callType (lower case) -> label stored in Call_Anchor_Call_Type__c and
   // used in the Subject. Missed and Rejected calls are logged too, as asked by the business.
   private static final Map<String, String> CALL_TYPE_LABELS = new Map<String, String>{
@@ -29,9 +63,28 @@ global with sharing class CallAnchorWebService {
   private static final Map<String, String> TEAM_MEMBER_BY_AGENT_MOBILE = new Map<String, String>{
     '918291936833' => 'Vaishnavi Prabhu',
     '918657490344' => 'Megha Haria',
-    '919319300765' => 'Pooja Chavan',
+    '919319300765' => 'Pooja Chavan', // earlier number, kept for older calls
+    '918657471239' => 'Pooja Chavan',
     '919664980208' => 'Sweta Nevatia'
   };
+  // Agent mobile (normalized) -> Username of the user who owns the new Enquiry, call Task
+  // and follow-up Task created for that agent's calls. Applied on create only, so a
+  // record reassigned by hand is never taken back by a retry. For unlisted agents, or a
+  // missing or inactive user, Tasks fall back to taskOwnerFor (the related record's owner)
+  // and new Enquiries stay with the integration user.
+  // Manish Nevatia, Vaishali and Jayesh map to md@indiammc.com, not to their own user
+  // (accounts@indiammc.com), which has an Identity licence and cannot own records.
+  @TestVisible
+  private static final Map<String, String> OWNER_USERNAME_BY_AGENT_MOBILE = new Map<String, String>{
+    '918291936833' => 'sales@indiammc.com', // Vaishnavi Prabhu
+    '918657490344' => 'sales@indiammc.com', // Megha
+    '918657471239' => 'sales@indiammc.com', // Pooja Chavan
+    '919664980208' => 'md@indiammc.com', // Sweta Nevatia
+    '919821145689' => 'md@indiammc.com', // Manish Nevatia
+    '918291195744' => 'md@indiammc.com', // Vaishali
+    '918291276744' => 'md@indiammc.com' // Jayesh
+  };
+  private static Map<String, Id> ownerIdByUsername = new Map<String, Id>();
 
   private class RequestException extends Exception {
   }
@@ -162,7 +215,7 @@ global with sharing class CallAnchorWebService {
       if (isNewTask) {
         parentId = matchCompany(callData.calleePhone, warnings);
         if (parentId == null)
-          parentId = matchEnquiry(callData.calleePhone);
+          parentId = matchEnquiry(callData.calleePhone, warnings);
         if (parentId == null) {
           parentId = createEnquiry(
             callData.calleePhone,
@@ -172,7 +225,10 @@ global with sharing class CallAnchorWebService {
           );
           createdEnquiry = true;
         }
-        activity = new Task(WhatId = parentId, OwnerId = UserInfo.getUserId());
+        activity = new Task(
+          WhatId = parentId,
+          OwnerId = taskOwnerFor(parentId, callData.agentNumber, warnings)
+        );
         List<TaskStatus> closedStatuses = [
           SELECT ApiName
           FROM TaskStatus
@@ -448,18 +504,40 @@ global with sharing class CallAnchorWebService {
   }
 
   private static Id matchCompany(String phone, List<String> warnings) {
-    // Companies whose own Mobile__c / Mobile_Whatsapp__c matches outrank Companies
-    // matched only via a Contact.
+    // Companies whose own phone fields match outrank Companies matched only via a Contact.
     Set<Id> direct = new Set<Id>();
     Set<Id> viaContact = new Set<Id>();
-    for (String field : new List<String>{ 'Mobile__c', 'Mobile_Whatsapp__c' }) {
-      for (SObject row : phoneCandidates('Account', field, phone, false)) {
-        if (samePhone(row.get(field), phone))
+    for (
+      SObject row : phoneCandidates(
+        'Account',
+        COMPANY_PHONE_FIELDS,
+        phone,
+        false
+      )
+    ) {
+      for (String field : COMPANY_PHONE_FIELDS) {
+        if (samePhone(row.get(field), phone)) {
           direct.add((Id) row.get('Id'));
+          break;
+        }
       }
     }
-    for (SObject row : phoneCandidates('Contact', 'MobilePhone', phone, true)) {
-      if (!samePhone(row.get('MobilePhone'), phone))
+    for (
+      SObject row : phoneCandidates(
+        'Contact',
+        CONTACT_PHONE_FIELDS,
+        phone,
+        true
+      )
+    ) {
+      Boolean matched = false;
+      for (String field : CONTACT_PHONE_FIELDS) {
+        if (samePhone(row.get(field), phone)) {
+          matched = true;
+          break;
+        }
+      }
+      if (!matched)
         continue;
       if (row.get('AccountId') != null) {
         viaContact.add((Id) row.get('AccountId'));
@@ -500,25 +578,60 @@ global with sharing class CallAnchorWebService {
     return accountId;
   }
 
-  private static Id matchEnquiry(String phone) {
+  private static Id matchEnquiry(String phone, List<String> warnings) {
     Set<Id> enquiries = new Set<Id>();
     for (
-      SObject row : phoneCandidates('Enquiry__c', 'Phone__c', phone, false)
+      SObject row : phoneCandidates(
+        'Enquiry__c',
+        ENQUIRY_PHONE_FIELDS,
+        phone,
+        false
+      )
     ) {
-      if (samePhone(row.get('Phone__c'), phone))
-        enquiries.add((Id) row.get('Id'));
+      for (String field : ENQUIRY_PHONE_FIELDS) {
+        if (samePhone(row.get(field), phone)) {
+          enquiries.add((Id) row.get('Id'));
+          break;
+        }
+      }
     }
-    if (enquiries.size() > 1) {
-      throw new MatchConflictException(
-        'Customer phone matches more than one Enquiry. Resolve the duplicates first.'
-      );
-    }
-    return enquiries.isEmpty() ? null : new List<Id>(enquiries)[0];
+    if (enquiries.size() <= 1)
+      return enquiries.isEmpty() ? null : new List<Id>(enquiries)[0];
+    // Several Enquiries share the phone: use the latest one (most recently created).
+    List<SObject> latest = Database.queryWithBinds(
+      'SELECT Id FROM Enquiry__c WHERE Id IN :ids ORDER BY CreatedDate DESC, Id DESC',
+      new Map<String, Object>{ 'ids' => enquiries },
+      AccessLevel.USER_MODE
+    );
+    Id enquiryId = (Id) latest[0].get('Id');
+    warnings.add(
+      'Customer phone matches ' +
+        enquiries.size() +
+        ' Enquiries; related to the latest one, ' +
+        enquiryId +
+        '.'
+    );
+    return enquiryId;
   }
 
   private static List<SObject> phoneCandidates(
     String objectName,
     String fieldName,
+    String phone,
+    Boolean includeAccount
+  ) {
+    return phoneCandidates(
+      objectName,
+      new List<String>{ fieldName },
+      phone,
+      includeAccount
+    );
+  }
+
+  // One query across all phone fields: a row is a candidate when any field looks like the phone.
+  private static List<SObject> phoneCandidates(
+    String objectName,
+    List<String> fieldNames,
     String phone,
     Boolean includeAccount
   ) {
@@ -535,12 +648,12 @@ global with sharing class CallAnchorWebService {
     // full normalized equality below is required before a record can be matched.
     List<SObject> rows = Database.queryWithBinds(
       'SELECT Id, ' +
-        fieldName +
+        String.join(fieldNames, ', ') +
         (includeAccount ? ', AccountId' : '') +
         ' FROM ' +
         objectName +
         ' WHERE ' +
-        fieldName +
+        String.join(fieldNames, ' LIKE :pattern OR ') +
         ' LIKE :pattern LIMIT 501',
       new Map<String, Object>{ 'pattern' => pattern },
       AccessLevel.USER_MODE
@@ -580,8 +693,13 @@ global with sharing class CallAnchorWebService {
     SObject enquiry = objectType.newSObject();
     enquiry.put('RecordTypeId', recordType.getRecordTypeId());
     putValue(enquiry, 'Phone__c', phone, true, warnings);
+    // Same number in IndiaMART's format, so users searching IM Mobile find call-created Enquiries too.
+    putValue(enquiry, 'IM_Mobile__c', imMobileFormat(phone), false, warnings);
     putValue(enquiry, 'First_Name__c', calleeName, true, warnings);
     putTeamMember(enquiry, teamMemberFor(agentNumber), warnings);
+    Id agentOwner = agentOwnerFor(agentNumber, warnings);
+    if (agentOwner != null)
+      enquiry.put('OwnerId', agentOwner);
     insert as user enquiry;
     return (Id) enquiry.get('Id');
   }
@@ -641,7 +759,7 @@ global with sharing class CallAnchorWebService {
     if (existing.isEmpty()) {
       followUp = new Task(
         WhatId = parentId,
-        OwnerId = UserInfo.getUserId(),
+        OwnerId = taskOwnerFor(parentId, callData.agentNumber, warnings),
         Status = openStatus(),
         TaskSubtype = 'Call'
       );
@@ -809,6 +927,69 @@ global with sharing class CallAnchorWebService {
   // Shown in the integration user's time zone, e.g. "09 Oct 2026, 03:30 PM IST".
   private static String readable(Datetime value) {
     return value == null ? null : value.format('dd MMM yyyy, hh:mm a z');
+  }
+
+  // New Tasks are owned by the related Company/Enquiry owner so that user can edit them
+  // (activities owned by a user above them in the role hierarchy are read-only to them).
+  // Falls back to the integration user for queue-owned parents or inactive owners.
+  // Existing Tasks keep their owner on update.
+  @TestVisible
+  private static Id taskOwnerFor(Id parentId) {
+    List<SObject> parents = Database.queryWithBinds(
+      'SELECT OwnerId FROM ' +
+        parentId.getSObjectType().getDescribe().getName() +
+        ' WHERE Id = :parentId',
+      new Map<String, Object>{ 'parentId' => parentId },
+      AccessLevel.USER_MODE
+    );
+    Id ownerId = parents.isEmpty() ? null : (Id) parents[0].get('OwnerId');
+    if (
+      ownerId != null &&
+      ownerId.getSObjectType() == User.SObjectType &&
+      [SELECT COUNT() FROM User WHERE Id = :ownerId AND IsActive = TRUE] == 1
+    ) {
+      return ownerId;
+    }
+    return UserInfo.getUserId();
+  }
+
+  // The agent's mapped user wins; otherwise the existing related-record owner rule applies.
+  private static Id taskOwnerFor(
+    Id parentId,
+    String agentNumber,
+    List<String> warnings
+  ) {
+    Id agentOwner = agentOwnerFor(agentNumber, warnings);
+    return agentOwner != null ? agentOwner : taskOwnerFor(parentId);
+  }
+
+  // Null when the agent is not mapped, or the mapped user is missing or inactive.
+  @TestVisible
+  private static Id agentOwnerFor(String agentNumber, List<String> warnings) {
+    String username = OWNER_USERNAME_BY_AGENT_MOBILE.get(
+      normalizePhone(agentNumber)
+    );
+    if (username == null)
+      return null;
+    // Cached: one webhook call can create an Enquiry, a call Task and a follow-up.
+    if (!ownerIdByUsername.containsKey(username)) {
+      List<User> users = [
+        SELECT Id
+        FROM User
+        WHERE Username = :username AND IsActive = TRUE
+        WITH USER_MODE
+        LIMIT 1
+      ];
+      ownerIdByUsername.put(username, users.isEmpty() ? null : users[0].Id);
+    }
+    Id ownerId = ownerIdByUsername.get(username);
+    String warning =
+      'Owner ' +
+      username +
+      ' is missing or inactive; the default owner was used.';
+    if (ownerId == null && !warnings.contains(warning))
+      warnings.add(warning);
+    return ownerId;
   }
 
   @TestVisible
@@ -982,6 +1163,15 @@ global with sharing class CallAnchorWebService {
       );
     }
     return phoneDigits;
+  }
+
+  // IndiaMART writes IM_Mobile__c as +91-9876543210; other countries get +<digits>.
+  @TestVisible
+  private static String imMobileFormat(String phone) {
+    String digits = normalizePhone(phone);
+    return digits.length() == 12 && digits.startsWith('91')
+      ? '+91-' + digits.substring(2)
+      : '+' + digits;
   }
 
   private static Boolean samePhone(Object storedValue, String incomingPhone) {

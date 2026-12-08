@@ -78,6 +78,18 @@
     },
     {
       "path": "customers/callanchor-ns"
+    },
+    {
+      "path": "customers/prod-trainsmart"
+    },
+    {
+      "path": "customers/sandbox-naiknavare"
+    },
+    {
+      "path": "customers/sandbox-century-real-estate"
+    },
+    {
+      "path": "customers/prod-century-real-estate"
     }
   ],
   "name": "DevBox",

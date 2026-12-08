@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+  >Grants access to the Project field on 360 InstantDocs Document Template (Project then Tower selection).</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>X360_InstantDocs_Document_Template__c.Project__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>InstantDocs Template Project</label>
+</PermissionSet>

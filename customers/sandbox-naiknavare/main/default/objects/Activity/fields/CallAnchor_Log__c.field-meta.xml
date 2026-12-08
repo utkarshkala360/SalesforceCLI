@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CallAnchor_Log__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description
+  >CallAnchor Log of the call this Task (call or follow-up) belongs to. Set by CallAnchorWebhookService.</description>
+    <label>CallAnchor Log</label>
+    <referenceTo>CallAnchor_Log__c</referenceTo>
+    <relationshipName>Activities</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

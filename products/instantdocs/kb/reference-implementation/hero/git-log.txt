@@ -1,0 +1,169 @@
+
+=== 64ca4d9 2026-11-29 15:31:55 +0530
+LAPAppFormEntityDataSet: company co-applicant/guarantor address blocks reg*/perm*/off* from the company's own Address__c records
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .../default/classes/LAPAppFormEntityDataSet.cls    | 65 +++++++++++++++++++++-
+ 1 file changed, 63 insertions(+), 2 deletions(-)
+
+=== 5e4ce00 2026-11-29 15:14:34 +0530
+LAPAppFormEntityDataSet: OVD / communication addresses from Address__c (clean line: address+city+state; pin and landmark separate) for Individual applicant and individual co-applicants/guarantors
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .../default/classes/LAPAppFormEntityDataSet.cls    | 99 +++++++++++++++++++++-
+ 1 file changed, 95 insertions(+), 4 deletions(-)
+
+=== 19de8a1 2026-11-29 15:08:19 +0530
+LAPAppFormEntityDataSet: unmasked mobiles (contactPersonMobile, mobile, party mobiles), photos from uploaded Customer photograph files (applicantPhotoUrl, coAppInd/guarantorInd photo slots 1..5)
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .../default/classes/LAPAppFormEntityDataSet.cls    | 72 +++++++++++++++++++---
+ 1 file changed, 62 insertions(+), 10 deletions(-)
+
+=== 9f4b0ef 2026-11-29 14:11:25 +0530
+Sync classes with org before LAP photos/unmasked mobiles
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ force-app/main/default/classes/InstantDocsCustomDocController.cls | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+=== 82b79f5 2026-11-29 13:26:48 +0530
+Generate LAP Application button (WebLink Opportunity.LAP_App_Form): Entity -> LAP App Form Entity, Individual -> App Form Individual LAP; added to 3 SME Loan Applications record pages (after Rejected) and 7 LAP/Opportunity layouts
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .../SME_Loan_Applications_Record.flexipage-meta.xml  |  6 ++++++
+ .../SME_Loan_Applications_Record2.flexipage-meta.xml |  3 +++
+ .../SME_Loan_Applications_Record3.flexipage-meta.xml |  6 ++++++
+ .../Opportunity-LAP Cancelled.layout-meta.xml        |  6 ++++++
+ .../Opportunity-LAP Credit Layout.layout-meta.xml    |  6 ++++++
+ ...Opportunity-LAP Operations Layout.layout-meta.xml |  6 ++++++
+ .../layouts/Opportunity-LAP ReadOnly.layout-meta.xml |  6 ++++++
+ .../layouts/Opportunity-LAP Reject.layout-meta.xml   |  6 ++++++
+ .../Opportunity-LAP Sales Layout.layout-meta.xml     |  6 ++++++
+ .../Opportunity-Opportunity Layout.layout-meta.xml   |  6 ++++++
+ .../webLinks/LAP_App_Form.webLink-meta.xml           | 14 ++++++++++++++
+ lap_button_package.xml                               | 20 ++++++++++++++++++++
+ 12 files changed, 91 insertions(+)
+
+=== ff645bd 2026-11-29 13:19:47 +0530
+Retrieve 4 SME Loan Applications record pages from HeroUAT2 as-is before adding Generate LAP Application action
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ ...SME_Loan_Applications_Record.flexipage-meta.xml | 5193 ++++++++++++++++++++
+ ...ME_Loan_Applications_Record2.flexipage-meta.xml | 2173 ++++++++
+ ...ME_Loan_Applications_Record3.flexipage-meta.xml | 3196 ++++++++++++
+ ...Loan_Applications_Record_LAP.flexipage-meta.xml | 4530 +++++++++++++++++
+ 4 files changed, 15092 insertions(+)
+
+=== 00260da 2026-11-29 13:11:49 +0530
+Retrieve 7 Opportunity layouts (LAP + Opportunity Layout) from HeroUAT2 as-is before adding LAP App Form button
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .../Opportunity-LAP Cancelled.layout-meta.xml      |  629 ++++++++++++
+ .../Opportunity-LAP Credit Layout.layout-meta.xml  | 1016 ++++++++++++++++++++
+ ...portunity-LAP Operations Layout.layout-meta.xml |  679 +++++++++++++
+ .../Opportunity-LAP ReadOnly.layout-meta.xml       |  878 +++++++++++++++++
+ .../layouts/Opportunity-LAP Reject.layout-meta.xml |  665 +++++++++++++
+ .../Opportunity-LAP Sales Layout.layout-meta.xml   |  693 +++++++++++++
+ .../Opportunity-Opportunity Layout.layout-meta.xml |  618 ++++++++++++
+ 7 files changed, 5178 insertions(+)
+
+=== c7401ab 2026-11-29 12:49:44 +0530
+LAPAppFormEntityDataSet: individual guarantor Name = Name__c (Name is the auto-number ID; Conga GUARANTOR_CO_APPLICANT_NAME printed the person)
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ force-app/main/default/classes/LAPAppFormEntityDataSet.cls | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+=== 682ebaf 2026-11-29 12:49:00 +0530
+Sync InstantDocsCustomDocController with org: X360ID.customerPhotoUrl in default wrapper (edited in org 2026-11-29 07:16 UTC under Yash's user)
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .../main/default/classes/InstantDocsCustomDocController.cls    | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+=== f9fcf03 2026-11-29 11:43:39 +0530
+LAPAppFormEntityDataSet: photoUrl (only while the S3 pre-signed link is valid) for parties and applicant; placeholder otherwise
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .../default/classes/LAPAppFormEntityDataSet.cls    | 33 ++++++++++++++++++++--
+ 1 file changed, 30 insertions(+), 3 deletions(-)
+
+=== 5af4905 2026-11-29 11:02:25 +0530
+LAPAppFormEntityDataSet: congaDate prints dd-MM-yyyy (the visible part of Conga's 'dd-MM-yyyy 00:00:00')
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ force-app/main/default/classes/LAPAppFormEntityDataSet.cls | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+=== e363bc6 2026-11-29 10:50:39 +0530
+LAPAppFormEntityDataSet.inr: no add(0,x) on empty list (Apex ListException)
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ force-app/main/default/classes/LAPAppFormEntityDataSet.cls | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+=== 51bbd1a 2026-11-29 10:47:14 +0530
+Sync InstantDocsCustomDocController with org: KFS Disbursal_Date dd/MM/yyyy (edited in org 2026-11-29 05:05 UTC under Yash's user)
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ force-app/main/default/classes/InstantDocsCustomDocController.cls | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+=== fd973df 2026-11-29 10:47:14 +0530
+LAPAppFormEntityDataSet: Conga date format (dd-MM-yyyy 00:00:00) for LEI renewal / passport / DL expiry; Indian grouping for collateral market value
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .../default/classes/LAPAppFormEntityDataSet.cls    | 47 +++++++++++++++++++---
+ 1 file changed, 42 insertions(+), 5 deletions(-)
+
+=== d525b60 2026-11-29 10:24:32 +0530
+Route LAP App Form templates (Entity + Individual) to LAPAppFormEntityDataSet; add applicantAddress (Conga PriAdd)
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .../default/classes/InstantDocsCustomDocController.cls   |  8 ++++++++
+ .../main/default/classes/LAPAppFormEntityDataSet.cls     | 16 ++++++++++++++++
+ 2 files changed, 24 insertions(+)
+
+=== 2d65cc2 2026-11-29 10:23:28 +0530
+Retrieve LAPAppFormEntityDataSet (+Test) from HeroUAT2 as-is before LAP App Form routing
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .../default/classes/LAPAppFormEntityDataSet.cls    | 426 +++++++++++++++++++++
+ .../classes/LAPAppFormEntityDataSet.cls-meta.xml   |   5 +
+ .../classes/LAPAppFormEntityDataSetTest.cls        |  21 +
+ .../LAPAppFormEntityDataSetTest.cls-meta.xml       |   5 +
+ 4 files changed, 457 insertions(+)
+
+=== 38ee8a0 2026-11-29 01:48:44 +0530
+Loan-kit wrapper: SNo + active primary-applicant signatories, coApplicants, coBorrower0..4, borrowerAddress, bank names (Hero eSign LA observations)
+
+
+ .../classes/InstantDocsCustomDocController.cls     | 102 ++++++++++++++++++---
+ 1 file changed, 90 insertions(+), 12 deletions(-)
+
+=== ced8bf8 2026-11-29 01:48:13 +0530
+Retrieve InstantDocsCustomDocController from HeroUAT2 (Yash's version, 2026-11-28 18:10 UTC) before loan-kit patch
+
+
+ .../classes/InstantDocsCustomDocController.cls     | 628 +++++++++++++++++++++
+ .../InstantDocsCustomDocController.cls-meta.xml    |   5 +
+ sfdx-project.json                                  |   1 +
+ test_classes.txt                                   |   0
+ 4 files changed, 634 insertions(+)

@@ -10,6 +10,7 @@ This folder holds the standard operating procedure (SOP) that Claude Code follow
 | `lwc.md`                       | Lightning Web Components                                        |
 | `flows.md`                     | Flows and other declarative automation                          |
 | `data-operations.md`           | Record updates and data loads through the CLI or REST           |
+| `products.md`                  | Where product knowledge lives and how product rules apply       |
 | `templates/customer-CLAUDE.md` | Starting point for an optional `customers/<customer>/CLAUDE.md` |
 
 ## Maintaining these files

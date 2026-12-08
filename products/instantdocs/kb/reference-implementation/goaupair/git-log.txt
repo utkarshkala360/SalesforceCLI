@@ -1,0 +1,230 @@
+
+=== 238ff88 2026-12-02 04:33:25 +0530
+Save state: org metadata retrieved, live template files + cover sheet, README with rebuild steps
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ README.md                                          |  70 +++++++++++++++++++
+ log/actions.log                                    |   1 +
+ .../main/default/classes/GAP_CongaReportRows.cls   |   2 +-
+ .../default/classes/GAP_InstantDocsService.cls     |   2 +-
+ .../main/default/classes/GAP_ThumbJob.cls          |   2 +-
+ .../lwc/gapIdocsLauncher/gapIdocsLauncher.html     |   2 +-
+ .../lwc/gapIdocsLauncher/gapIdocsLauncher.js       |   2 +-
+ .../gapIdocsLauncher/gapIdocsLauncher.js-meta.xml  |   2 +-
+ .../webLinks/CCSA_360_InstantDocs.webLink-meta.xml |   2 +-
+ templates_live/GAP_360__CCSA.docx                  | Bin 0 -> 189296 bytes
+ templates_live/GAP_360__CCSA_Package.docx          | Bin 0 -> 1817 bytes
+ templates_live/GAP_360__Host_Family_Profile.docx   | Bin 0 -> 149985 bytes
+ templates_live/GAP_360__Support_Letter.docx        | Bin 0 -> 34142 bytes
+ .../GAP_360__Transition_Cover_Sheet.docx           | Bin 0 -> 133471 bytes
+ templates_live/GAP_360__Workshop_Labels.docx       | Bin 0 -> 11738 bytes
+ templates_live/GAP_360__Workshop_Name_Tags.docx    | Bin 0 -> 11777 bytes
+ .../GAP_360__Workshop_Support_Letters.docx         | Bin 0 -> 34455 bytes
+ templates_live/templates.json                      |  74 +++++++++++++++++++++
+ 18 files changed, 152 insertions(+), 7 deletions(-)
+
+=== 879841c 2026-12-02 04:15:58 +0530
+CCSA: remove the two part records from InstantDocs Manager after the package is built (one entry per click)
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ log/actions.log                                    |  2 ++
+ .../default/classes/GAP_InstantDocsService.cls     | 28 +++++++++++++++++++++-
+ 2 files changed, 29 insertions(+), 1 deletion(-)
+
+=== b48468b 2026-12-02 04:02:43 +0530
+Fix 'Cover sheet file not found' for users who do not own the cover file (system-mode lookup via template link); clean up temp files when a run fails
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ log/actions.log                                    |  2 +
+ .../default/classes/GAP_InstantDocsService.cls     | 45 +++++++++++++++-------
+ .../lwc/gapIdocsLauncher/gapIdocsLauncher.js       | 16 +++++++-
+ 3 files changed, 48 insertions(+), 15 deletions(-)
+
+=== ac30a5a 2026-12-02 03:51:26 +0530
+Go Au Pair 360 InstantDocs: Transition Cover Sheet, Support Letter, Workshop Labels/Name Tags/Support Letters; all buttons labelled 360
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ conga2idocs.py                                     |  102 +-
+ flow_ccsa.py                                       |   53 +-
+ flow_doc.py                                        |   20 +
+ log/actions.log                                    |   39 +
+ log/backup_a77TI000000MqKvYAK_1796162157.json      |    1 +
+ log/backup_a77TI000000MqKvYAK_1796162454.json      |    1 +
+ log/backup_a77TI000000MqMXYA0_1796162191.json      |    1 +
+ log/backup_a77TI000000MqO9YAK_1796162226.json      |    1 +
+ log/backup_a77TI000000MqO9YAK_1796162677.json      |    1 +
+ log/backup_a77TI000000MqO9YAK_1796162977.json      |    1 +
+ log/backup_a77TI000000MqO9YAK_1796163135.json      |    1 +
+ log/backup_a77TI000000MqPlYAK_1796162257.json      |    1 +
+ log/backup_a77TI000000MqPlYAK_1796162705.json      |    1 +
+ log/backup_a77TI000000MqPlYAK_1796163006.json      |    1 +
+ log/backup_a77TI000000MqPlYAK_1796163162.json      |    1 +
+ log/backup_a77TI000000MqRNYA0_1796162287.json      |    1 +
+ log/backup_a77TI000000MqRNYA0_1796162734.json      |    1 +
+ log/backup_a77TI000000MqRNYA0_1796163035.json      |    1 +
+ log/backup_a77TI000000MqRNYA0_1796163191.json      |    1 +
+ ...-Go Au Pair Success Workshop Layout.layout.orig |  811 ++++
+ ... All Opp Types Rel 3%3A Tessa as PC.layout.orig | 3770 +++++++++++++++++
+ .../Opportunity-HF All Opp Types Rel 3.layout.orig | 4273 +++++++++++++++++++
+ other/GAP.LH.Top_v1.3.merged.docx                  |  Bin 0 -> 34431 bytes
+ ...ameTagCongaTemplate_v1.2_191107_pbb.merged.docx |  Bin 0 -> 11727 bytes
+ ...SupportLetter_Conga_v1.4_230526_mmr.merged.docx |  Bin 0 -> 34148 bytes
+ other/SupportLetter_a.docx                         |  Bin 0 -> 34142 bytes
+ other/SupportLetter_a.docx.adobe.json              |    1 +
+ other/SupportLetter_a.docx.map.json                |   20 +
+ other/SupportLetter_v1.docx                        |  Bin 0 -> 34142 bytes
+ ...kYou_Card_CongaList_v1.3_191031_pbb.merged.docx |  Bin 0 -> 11704 bytes
+ other/TransitionCoverSheet.merged.docx             |  Bin 0 -> 133750 bytes
+ other/Transition_a.docx                            |  Bin 0 -> 133450 bytes
+ other/Transition_a.docx.adobe.json                 |    1 +
+ other/Transition_a.docx.map.json                   |   49 +
+ other/Transition_v1.docx                           |  Bin 0 -> 133468 bytes
+ other/Transition_v2.docx                           |  Bin 0 -> 133471 bytes
+ other/WS_Labels_a.docx                             |  Bin 0 -> 11738 bytes
+ other/WS_Labels_a.docx.adobe.json                  |    1 +
+ other/WS_Labels_a.docx.map.json                    |   23 +
+ other/WS_Labels_v1.docx                            |  Bin 0 -> 11780 bytes
+ other/WS_Labels_v2.docx                            |  Bin 0 -> 11767 bytes
+ other/WS_Labels_v3.docx                            |  Bin 0 -> 11741 bytes
+ other/WS_Labels_v4.docx                            |  Bin 0 -> 11738 bytes
+ other/WS_Letters_a.docx                            |  Bin 0 -> 34455 bytes
+ other/WS_Letters_a.docx.adobe.json                 |    1 +
+ other/WS_Letters_a.docx.map.json                   |   23 +
+ other/WS_Letters_v1.docx                           |  Bin 0 -> 34475 bytes
+ other/WS_Letters_v2.docx                           |  Bin 0 -> 34464 bytes
+ other/WS_Letters_v3.docx                           |  Bin 0 -> 34459 bytes
+ other/WS_Letters_v4.docx                           |  Bin 0 -> 34455 bytes
+ other/WS_NameTags_a.docx                           |  Bin 0 -> 11770 bytes
+ other/WS_NameTags_a.docx.adobe.json                |    1 +
+ other/WS_NameTags_a.docx.map.json                  |   26 +
+ other/WS_NameTags_v1.docx                          |  Bin 0 -> 11828 bytes
+ other/WS_NameTags_v2.docx                          |  Bin 0 -> 11816 bytes
+ other/WS_NameTags_v3.docx                          |  Bin 0 -> 11779 bytes
+ other/WS_NameTags_v4.docx                          |  Bin 0 -> 11777 bytes
+ other/tpl_ids.txt                                  |    5 +
+ .../main/default/classes/GAP_CongaReportRows.cls   |   12 +-
+ .../default/classes/GAP_InstantDocsService.cls     |   74 +-
+ ...Au Pair Success Workshop Layout.layout-meta.xml |  814 ++++
+ ... Opp Types Rel 3%3A Tessa as PC.layout-meta.xml | 3773 +++++++++++++++++
+ ...ortunity-HF All Opp Types Rel 3.layout-meta.xml | 4279 ++++++++++++++++++++
+ .../lwc/gapIdocsLauncher/gapIdocsLauncher.html     |    2 +-
+ .../lwc/gapIdocsLauncher/gapIdocsLauncher.js       |   33 +-
+ .../webLinks/Labels_360.webLink-meta.xml           |   14 +
+ .../webLinks/Name_Tags_360.webLink-meta.xml        |   14 +
+ .../webLinks/Support_Letters_360.webLink-meta.xml  |   14 +
+ .../webLinks/CCSA_360_InstantDocs.webLink-meta.xml |    2 +-
+ .../webLinks/Support_Letter_360.webLink-meta.xml   |   13 +
+ .../Transition_Cover_Sheet_360.webLink-meta.xml    |   13 +
+ 71 files changed, 18247 insertions(+), 44 deletions(-)
+
+=== a309f6c 2026-12-02 03:19:14 +0530
+Go Au Pair 360 InstantDocs: CCSA package (cover + CCSA + Host Family Profile) button, templates and tools
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .gitignore                                         |    5 +
+ analyze_conga.py                                   |   35 +
+ ccsa/CCSA_360_v1.docx                              |  Bin 0 -> 188546 bytes
+ ccsa/CCSA_360_v1.docx.adobe.json                   |   11 +
+ ccsa/CCSA_360_v1.docx.map.json                     |  165 ++
+ ccsa/CCSA_360_v2.docx                              |  Bin 0 -> 189338 bytes
+ ccsa/CCSA_360_v3.docx                              |  Bin 0 -> 189296 bytes
+ ccsa/CCSA_360_v3a.docx                             |  Bin 0 -> 188504 bytes
+ ccsa/CCSA_360_v3a.docx.adobe.json                  |   11 +
+ ccsa/CCSA_360_v3a.docx.map.json                    |  165 ++
+ ccsa/CCSA_merged.docx                              |  Bin 0 -> 188980 bytes
+ ccsa/HFP_merged.docx                               |  Bin 0 -> 147011 bytes
+ ccsa/tpl_ccsa.txt                                  |    1 +
+ cmp_pdf.py                                         |   21 +
+ conga2idocs.py                                     |  243 ++
+ flow_ccsa.py                                       |   60 +
+ gapdocs.py                                         |  169 ++
+ hfp/HFP_0.docx                                     |  Bin 0 -> 146546 bytes
+ hfp/HFP_0a.docx                                    |  Bin 0 -> 146352 bytes
+ hfp/HFP_0a.docx.adobe.json                         |    4 +
+ hfp/HFP_0a.docx.map.json                           |  166 ++
+ hfp/HFP_10.docx                                    |  Bin 0 -> 147291 bytes
+ hfp/HFP_10a.docx                                   |  Bin 0 -> 147095 bytes
+ hfp/HFP_10a.docx.adobe.json                        |    4 +
+ hfp/HFP_10a.docx.map.json                          |  166 ++
+ hfp/HFP_360_v1.docx                                |  Bin 0 -> 150453 bytes
+ hfp/HFP_360_v1a.docx                               |  Bin 0 -> 150257 bytes
+ hfp/HFP_360_v1a.docx.adobe.json                    |    4 +
+ hfp/HFP_360_v1a.docx.map.json                      |  166 ++
+ hfp/HFP_360_v2.docx                                |  Bin 0 -> 149985 bytes
+ hfp/HFP_360_v2a.docx                               |  Bin 0 -> 149787 bytes
+ hfp/HFP_360_v2a.docx.adobe.json                    |    4 +
+ hfp/HFP_360_v2a.docx.map.json                      |  166 ++
+ hfp/HFP_m_noimg.docx                               |  Bin 0 -> 146524 bytes
+ hfp/HFP_m_noimg.docx.adobe.json                    |    4 +
+ hfp/HFP_m_noimg.docx.map.json                      |  166 ++
+ hfp/HFP_m_para.docx                                |  Bin 0 -> 146546 bytes
+ hfp/HFP_m_para.docx.adobe.json                     |    4 +
+ hfp/HFP_m_para.docx.map.json                       |  166 ++
+ hfp/HFP_p_noimg.docx                               |  Bin 0 -> 146720 bytes
+ hfp/HFP_p_para.docx                                |  Bin 0 -> 146743 bytes
+ hfp/HFP_s_noimg.docx                               |  Bin 0 -> 147074 bytes
+ hfp/HFP_s_para.docx                                |  Bin 0 -> 147100 bytes
+ hfp/HFP_slots.docx                                 |  Bin 0 -> 150355 bytes
+ hfp/HFP_slots0.docx                                |  Bin 0 -> 146890 bytes
+ hfp/HFP_slots10.docx                               |  Bin 0 -> 147654 bytes
+ hfp/HFP_sn.docx                                    |  Bin 0 -> 147104 bytes
+ hfp/HFP_sna.docx                                   |  Bin 0 -> 146550 bytes
+ hfp/HFP_sna.docx.adobe.json                        |    4 +
+ hfp/HFP_sna.docx.map.json                          |  166 ++
+ hfp/HFP_snp.docx                                   |  Bin 0 -> 146747 bytes
+ hfp/tpl_hfp.txt                                    |    1 +
+ hfp_slots.py                                       |  129 +
+ log/actions.log                                    |   97 +
+ log/backup_a77TI000000MqBFYA0_1796154780.json      |    1 +
+ log/backup_a77TI000000MqBFYA0_1796154860.json      |    1 +
+ log/backup_a77TI000000MqBFYA0_1796155467.json      |    1 +
+ log/backup_a77TI000000MqBFYA0_1796155509.json      |    1 +
+ log/backup_a77TI000000MqBFYA0_1796155991.json      |    1 +
+ log/backup_a77TI000000MqBFYA0_1796156567.json      |    1 +
+ log/backup_a77TI000000MqBFYA0_1796157103.json      |    1 +
+ log/backup_a77TI000000MqBFYA0_1796157182.json      |    1 +
+ log/backup_a77TI000000MqBFYA0_1796157243.json      |    1 +
+ log/backup_a77TI000000MqBFYA0_1796157439.json      |    1 +
+ log/backup_a77TI000000MqBFYA0_1796157958.json      |    1 +
+ log/backup_a77TI000000MqBFYA0_1796158098.json      |    1 +
+ log/backup_a77TI000000MqBFYA0_1796158166.json      |    1 +
+ log/backup_a77TI000000MqBFYA0_1796159545.json      |    1 +
+ log/backup_a77TI000000MqBFYA0_1796159586.json      |    1 +
+ log/backup_a77TI000000MqG5YAK_1796158602.json      |    1 +
+ log/backup_a77TI000000MqG5YAK_1796158747.json      |    1 +
+ log/backup_a77TI000000MqG5YAK_1796158848.json      |    1 +
+ log/backup_a77TI000000MqHhYAK_1796159181.json      |    1 +
+ log/backup_a77TI000000MqHhYAK_1796159253.json      |    1 +
+ log/backup_a77TI000000MqHhYAK_1796159315.json      |    1 +
+ log/backup_a77TI000000MqHhYAK_1796159392.json      |    1 +
+ log/backup_a77TI000000MqHhYAK_1796159458.json      |    1 +
+ log/backup_a77TI000000MqHhYAK_1796159655.json      |    1 +
+ log/backup_a77TI000000MqHhYAK_1796159720.json      |    1 +
+ log/backup_a77TI000000MqHhYAK_1796159774.json      |    1 +
+ log/backup_a77TI000000MqHhYAK_1796159835.json      |    1 +
+ log/backup_a77TI000000MqHhYAK_1796160242.json      |    1 +
+ log/backup_a77TI000000MqJJYA0_1796160204.json      |    1 +
+ .../HFApp__c-HFApp Layout Rel 3%2E1.layout.orig    | 2535 +++++++++++++++++++
+ make_package.py                                    |   47 +
+ make_scratch.py                                    |  119 +
+ pkg/CCSA_Package_v1.docx                           |  Bin 0 -> 1817 bytes
+ pkg/tpl_pkg.txt                                    |    1 +
+ polish.py                                          |   85 +
+ .../main/default/classes/GAP_CongaReportRows.cls   |   84 +
+ .../classes/GAP_CongaReportRows.cls-meta.xml       |    5 +
+ .../default/classes/GAP_InstantDocsService.cls     |  431 ++++
+ .../classes/GAP_InstantDocsService.cls-meta.xml    |    5 +
+ .../main/default/classes/GAP_ThumbJob.cls          |   32 +
+ .../main/default/classes/GAP_ThumbJob.cls-meta.xml |    5 +
+ ...HFApp__c-HFApp Layout Rel 3%2E1.layout-meta.xml | 2536 ++++++++++++++++++++
+ .../lwc/gapIdocsLauncher/gapIdocsLauncher.html     |   27 +
+ .../lwc/gapIdocsLauncher/gapIdocsLauncher.js       |  155 ++
+ .../gapIdocsLauncher/gapIdocsLauncher.js-meta.xml  |   10 +
+ .../webLinks/CCSA_360_InstantDocs.webLink-meta.xml |   14 +
+ sfdx/sfdx-project.json                             |    6 +
+ 101 files changed, 8429 insertions(+)

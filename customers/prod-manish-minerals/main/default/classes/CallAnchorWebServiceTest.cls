@@ -343,7 +343,7 @@ private class CallAnchorWebServiceTest {
     System.assertEquals('Open', followUp.Status);
     System.assertEquals(false, followUp.IsClosed);
     System.assertEquals(account.Id, followUp.WhatId);
-    System.assertEquals(UserInfo.getUserId(), followUp.OwnerId);
+    System.assertEquals(taskFrom(result).OwnerId, followUp.OwnerId);
     System.assertEquals(
       'Follow-up: Incoming call - Test Customer',
       followUp.Subject
@@ -380,6 +380,31 @@ private class CallAnchorWebServiceTest {
       taskFrom(result).get('Team_Member__c')
     );
     System.assert(followUp.Description.contains('future-followup'));
+  }
+  @IsTest
+  static void tasksAreOwnedByCompanyOwner() {
+    List<User> others = [
+      SELECT Id
+      FROM User
+      WHERE
+        IsActive = TRUE
+        AND UserType = 'Standard'
+        AND Id != :UserInfo.getUserId()
+      LIMIT 1
+    ];
+    if (others.isEmpty())
+      return; // org has no second active user to own the Company
+    Account account = company('Owned Company', PHONE);
+    account.OwnerId = others[0].Id;
+    update account;
+    Map<String, Object> body = payload('owner-call', PHONE);
+    callFields(body).put('dispositionScheduledAt', futureAt(2, 10));
+    Test.startTest();
+    Map<String, Object> result = post(body);
+    Test.stopTest();
+    expectStatus(201, result);
+    System.assertEquals(others[0].Id, taskFrom(result).OwnerId);
+    System.assertEquals(others[0].Id, followUpFrom(result).OwnerId);
   }
   @IsTest
   static void followUpRetryReschedulesSameTask() {
@@ -585,6 +610,159 @@ private class CallAnchorWebServiceTest {
     );
   }
   @IsTest
+  static void latestOfSeveralEnquiriesIsUsed() {
+    SObject older = enquiry(PHONE);
+    SObject latest = enquiry('+91 ' + PHONE);
+    Test.setCreatedDate((Id) older.get('Id'), Datetime.now().addDays(-5));
+    Test.setCreatedDate((Id) latest.get('Id'), Datetime.now().addDays(-1));
+    Test.startTest();
+    Map<String, Object> result = post(payload('latest-enquiry', '+91' + PHONE));
+    Test.stopTest();
+    expectStatus(201, result);
+    System.assertEquals(false, result.get('createdEnquiry'));
+    System.assertEquals(latest.get('Id'), taskFrom(result).WhatId);
+    System.assert(
+      String.valueOf(result.get('warnings')).contains('latest one'),
+      String.valueOf(result.get('warnings'))
+    );
+  }
+  // The Contact has no Company, so the Company match skips it (with a warning) and the
+  // call resolves through the Enquiry formula field Contact_Phone__c.
+  @IsTest
+  static void enquiryMatchedByContactPhoneFormula() {
+    Contact person = new Contact(LastName = 'Enquiry Contact', Phone = PHONE);
+    insert person;
+    SObject existing = enquiry('9876500002');
+    existing.put('Contact__c', person.Id);
+    update existing;
+    Test.startTest();
+    Map<String, Object> result = post(
+      payload('contact-phone-enquiry', '+91' + PHONE)
+    );
+    Test.stopTest();
+    expectStatus(201, result);
+    System.assertEquals(false, result.get('createdEnquiry'));
+    System.assertEquals(existing.get('Id'), taskFrom(result).WhatId);
+  }
+  @IsTest
+  static void everyContactPhoneFieldMatchesItsCompany() {
+    List<String> fields = new List<String>{
+      'Phone',
+      'HomePhone',
+      'OtherPhone',
+      'AssistantPhone',
+      'Whatsapp_Mobile__c'
+    };
+    List<Account> companies = new List<Account>();
+    for (String field : fields)
+      companies.add(new Account(Name = 'Contact ' + field));
+    insert companies;
+    List<Contact> people = new List<Contact>();
+    for (Integer i = 0; i < fields.size(); i++) {
+      Contact person = new Contact(
+        LastName = fields[i],
+        AccountId = companies[i].Id
+      );
+      person.put(fields[i], '+91 98765 0002' + i);
+      people.add(person);
+    }
+    insert people;
+    List<Map<String, Object>> results = new List<Map<String, Object>>();
+    Test.startTest();
+    for (Integer i = 0; i < fields.size(); i++)
+      results.add(post(payload('contact-field-' + i, '987650002' + i)));
+    Test.stopTest();
+    for (Integer i = 0; i < fields.size(); i++) {
+      expectStatus(201, results[i]);
+      System.assertEquals(
+        companies[i].Id,
+        taskFrom(results[i]).WhatId,
+        fields[i]
+      );
+    }
+  }
+  @IsTest
+  static void contactFaxIsNotSearched() {
+    Account account = company('Fax Company', '9876500009');
+    insert new Contact(
+      LastName = 'Fax Contact',
+      AccountId = account.Id,
+      Fax = PHONE
+    );
+    Test.startTest();
+    Map<String, Object> result = post(payload('contact-fax', PHONE));
+    Test.stopTest();
+    expectStatus(201, result);
+    System.assertEquals(true, result.get('createdEnquiry'));
+  }
+  @IsTest
+  static void everyEnquiryPhoneFieldMatches() {
+    // IM_Mobile__c uses IndiaMART's +91-XXXXXXXXXX format.
+    Map<String, String> valueByField = new Map<String, String>{
+      'IM_Mobile__c' => '+91-9876500030',
+      'Mobile__c' => '9876500031',
+      'Phone_2__c' => '+91 98765 00032',
+      'Whatsapp_Mobile__c' => '09876500033'
+    };
+    Map<String, Id> enquiryByField = new Map<String, Id>();
+    for (String field : valueByField.keySet()) {
+      SObject row = enquiry('9876500040');
+      row.put('Phone__c', null);
+      row.put(field, valueByField.get(field));
+      update row;
+      enquiryByField.put(field, (Id) row.get('Id'));
+    }
+    List<String> fields = new List<String>(valueByField.keySet());
+    List<Map<String, Object>> results = new List<Map<String, Object>>();
+    Test.startTest();
+    for (Integer i = 0; i < fields.size(); i++)
+      results.add(post(payload('enquiry-field-' + i, '98765000' + (30 + i))));
+    Test.stopTest();
+    for (Integer i = 0; i < fields.size(); i++) {
+      expectStatus(201, results[i]);
+      System.assertEquals(false, results[i].get('createdEnquiry'), fields[i]);
+      System.assertEquals(
+        enquiryByField.get(fields[i]),
+        taskFrom(results[i]).WhatId,
+        fields[i]
+      );
+    }
+  }
+  @IsTest
+  static void imMobileFormatMatchesIndiaMart() {
+    System.assertEquals(
+      '+91-' + PHONE,
+      CallAnchorWebService.imMobileFormat(PHONE)
+    );
+    System.assertEquals(
+      '+91-' + PHONE,
+      CallAnchorWebService.imMobileFormat('+91 ' + PHONE)
+    );
+    System.assertEquals(
+      '+14155552671',
+      CallAnchorWebService.imMobileFormat('+1 (415) 555-2671')
+    );
+  }
+  @IsTest
+  static void companyMatchedByPhoneAndPhone2() {
+    Account byPhone = new Account(
+      Name = 'Landline Company',
+      Phone = '+91 ' + PHONE
+    );
+    insert byPhone;
+    Account byPhone2 = new Account(Name = 'Phone 2 Company');
+    byPhone2.put('Phone_2__c', '9876500003');
+    insert byPhone2;
+    Test.startTest();
+    Map<String, Object> first = post(payload('company-phone', '+91' + PHONE));
+    Map<String, Object> second = post(payload('company-phone-2', '9876500003'));
+    Test.stopTest();
+    expectStatus(201, first);
+    expectStatus(201, second);
+    System.assertEquals(byPhone.Id, taskFrom(first).WhatId);
+    System.assertEquals(byPhone2.Id, taskFrom(second).WhatId);
+  }
+  @IsTest
   static void unknownPhoneCreatesEnquiry() {
     Test.startTest();
     Map<String, Object> result = post(payload('new-enquiry', PHONE));
@@ -594,10 +772,11 @@ private class CallAnchorWebServiceTest {
     System.assertEquals('Enquiry__c', result.get('relatedObject'));
     Id parentId = taskFrom(result).WhatId;
     SObject row = Database.query(
-      'SELECT Phone__c, First_Name__c, RecordType.DeveloperName ' +
+      'SELECT Phone__c, IM_Mobile__c, First_Name__c, RecordType.DeveloperName ' +
       'FROM Enquiry__c WHERE Id = :parentId'
     );
     System.assertEquals(PHONE, row.get('Phone__c'));
+    System.assertEquals('+91-' + PHONE, row.get('IM_Mobile__c'));
     System.assertEquals('Test Customer', row.get('First_Name__c'));
     System.assertEquals(
       'New_Customer',
@@ -625,6 +804,10 @@ private class CallAnchorWebServiceTest {
     System.assertEquals(
       'Pooja Chavan',
       CallAnchorWebService.teamMemberFor('9319300765')
+    );
+    System.assertEquals(
+      'Pooja Chavan',
+      CallAnchorWebService.teamMemberFor('+91 86574 71239')
     );
     System.assertEquals(
       'Sweta Nevatia',
@@ -932,6 +1115,145 @@ private class CallAnchorWebServiceTest {
       System.assert(
         rejected,
         'Expected invalid phone to be rejected: ' + invalid
+      );
+    }
+  }
+  // A user the tests can point an agent mobile at, so owner assertions never depend
+  // on the org's real users.
+  private static User ownerUser() {
+    User owner = new User(
+      ProfileId = UserInfo.getProfileId(),
+      LastName = 'Call Anchor Owner',
+      Alias = 'caowner',
+      Email = 'ca.owner@example.com',
+      Username = 'ca.owner.' + Crypto.getRandomInteger() + '@example.com',
+      TimeZoneSidKey = 'Asia/Kolkata',
+      LocaleSidKey = 'en_IN',
+      EmailEncodingKey = 'UTF-8',
+      LanguageLocaleKey = 'en_US'
+    );
+    // runAs keeps the setup-object insert apart from the Task/Enquiry DML (MIXED_DML).
+    System.runAs(new User(Id = UserInfo.getUserId())) {
+      insert owner;
+    }
+    return owner;
+  }
+  @IsTest
+  static void newEnquiryAndTasksAreOwnedByAgentUser() {
+    User owner = ownerUser();
+    CallAnchorWebService.OWNER_USERNAME_BY_AGENT_MOBILE.put(
+      '918657471239',
+      owner.Username
+    );
+    Map<String, Object> body = payload('owner-new', PHONE);
+    callFields(body).put('agentName', 'Pooja Chavan');
+    callFields(body).put('agentNumber', '+91 86574 71239');
+    callFields(body).put('dispositionScheduledAt', futureAt(1, 11));
+    Test.startTest();
+    Map<String, Object> result = post(body);
+    Test.stopTest();
+    expectStatus(201, result);
+    System.assertEquals(true, result.get('createdEnquiry'));
+    Task callTask = taskFrom(result);
+    Id enquiryId = callTask.WhatId;
+    SObject row = Database.query(
+      'SELECT OwnerId FROM Enquiry__c WHERE Id = :enquiryId'
+    );
+    System.assertEquals(owner.Id, row.get('OwnerId'), JSON.serialize(result));
+    System.assertEquals(owner.Id, callTask.OwnerId);
+    System.assertEquals(owner.Id, followUpFrom(result).OwnerId);
+  }
+  @IsTest
+  static void agentUserBeatsCompanyOwner() {
+    User owner = ownerUser();
+    CallAnchorWebService.OWNER_USERNAME_BY_AGENT_MOBILE.put(
+      '918657471239',
+      owner.Username
+    );
+    Account account = company('Agent Owned Company', PHONE);
+    Map<String, Object> body = payload('owner-company', PHONE);
+    callFields(body).put('agentNumber', '918657471239');
+    Test.startTest();
+    Map<String, Object> result = post(body);
+    Test.stopTest();
+    expectStatus(201, result);
+    System.assertEquals(account.Id, taskFrom(result).WhatId);
+    System.assertEquals(owner.Id, taskFrom(result).OwnerId);
+    // The Company itself is not reassigned.
+    System.assertEquals(
+      UserInfo.getUserId(),
+      [SELECT OwnerId FROM Account WHERE Id = :account.Id].OwnerId
+    );
+  }
+  @IsTest
+  static void retryKeepsManuallyReassignedOwner() {
+    User owner = ownerUser();
+    CallAnchorWebService.OWNER_USERNAME_BY_AGENT_MOBILE.put(
+      '918657471239',
+      owner.Username
+    );
+    company('Owner Retry Company', PHONE);
+    Map<String, Object> body = payload('owner-retry', PHONE);
+    callFields(body).put('agentNumber', '918657471239');
+    Map<String, Object> first = post(body);
+    expectStatus(201, first);
+    System.assertEquals(owner.Id, taskFrom(first).OwnerId);
+    update new Task(
+      Id = (Id) String.valueOf(first.get('taskId')),
+      OwnerId = UserInfo.getUserId()
+    );
+    Test.startTest();
+    Map<String, Object> second = post(body);
+    Test.stopTest();
+    expectStatus(200, second);
+    System.assertEquals(UserInfo.getUserId(), taskFrom(second).OwnerId);
+  }
+  @IsTest
+  static void missingAgentUserFallsBackWithOneWarning() {
+    CallAnchorWebService.OWNER_USERNAME_BY_AGENT_MOBILE.put(
+      '918657471239',
+      'no.such.user.' + Crypto.getRandomInteger() + '@example.com'
+    );
+    Map<String, Object> body = payload('owner-missing', PHONE);
+    callFields(body).put('agentNumber', '+918657471239');
+    callFields(body).put('dispositionScheduledAt', futureAt(1, 11));
+    Test.startTest();
+    Map<String, Object> result = post(body);
+    Test.stopTest();
+    expectStatus(201, result);
+    System.assertEquals(UserInfo.getUserId(), taskFrom(result).OwnerId);
+    System.assertEquals(UserInfo.getUserId(), followUpFrom(result).OwnerId);
+    Integer ownerWarnings = 0;
+    for (Object warning : (List<Object>) result.get('warnings')) {
+      if (String.valueOf(warning).contains('is missing or inactive'))
+        ownerWarnings++;
+    }
+    // Enquiry, call Task and follow-up all fall back, but the warning is reported once.
+    System.assertEquals(1, ownerWarnings, JSON.serialize(result));
+  }
+  @IsTest
+  static void unmappedAgentHasNoAgentOwner() {
+    List<String> warnings = new List<String>();
+    System.assertEquals(
+      null,
+      CallAnchorWebService.agentOwnerFor('9876509999', warnings)
+    );
+    System.assert(warnings.isEmpty(), JSON.serialize(warnings));
+  }
+  @IsTest
+  static void identityLicenceAgentsMapToManagementUser() {
+    // Manish Nevatia, Vaishali and Jayesh share an Identity-licence user, so their calls go to md@.
+    for (
+      String mobile : new List<String>{
+        '919821145689',
+        '918291195744',
+        '918291276744'
+      }
+    ) {
+      System.assertEquals(
+        'md@indiammc.com',
+        CallAnchorWebService.OWNER_USERNAME_BY_AGENT_MOBILE.get(mobile),
+        mobile
       );
     }
   }

@@ -1,0 +1,153 @@
+<template>
+  <article class="slds-card">
+    <header
+      class="header slds-grid slds-grid_vertical-align-center slds-p-around_small"
+    >
+      <lightning-icon
+        icon-name="utility:file"
+        variant="inverse"
+        size="small"
+        class="slds-m-right_small"
+      ></lightning-icon>
+      <div>
+        <h1 class="slds-text-heading_small">
+          <strong>360 InstantDocs Document Generation</strong>
+        </h1>
+        <p class="slds-text-body_small">Generate a document for this booking</p>
+      </div>
+    </header>
+
+    <ol class="slds-p-around_medium">
+      <!-- Step 1: read-only, taken from the booking's Unit -->
+      <li class="step">
+        <span class={stepClass.one}>1</span>
+        <h2 class="slds-text-title_bold">Project &amp; Tower</h2>
+        <p
+          class="slds-text-body_small slds-text-color_weak slds-m-bottom_x-small"
+        >
+          Taken from this booking's Unit. Nothing to choose here.
+        </p>
+        <div class="slds-grid slds-gutters_small slds-wrap">
+          <div class={columnClass}>
+            <lightning-record-picker
+              label="Project"
+              placeholder="Not available"
+              object-api-name="Project__c"
+              value={projectId}
+              disabled
+            ></lightning-record-picker>
+          </div>
+          <div class={columnClass}>
+            <lightning-record-picker
+              label="Tower"
+              placeholder="Not available"
+              object-api-name="Tower__c"
+              value={towerId}
+              disabled
+            ></lightning-record-picker>
+          </div>
+        </div>
+        <p
+          lwc:if={unitProblem}
+          class="slds-text-color_error slds-m-top_x-small"
+        >
+          {unitProblem}
+        </p>
+      </li>
+
+      <!-- Step 2 -->
+      <li class="step">
+        <span class={stepClass.two}>2</span>
+        <h2 class="slds-text-title_bold">Template</h2>
+        <p
+          class="slds-text-body_small slds-text-color_weak slds-m-bottom_x-small"
+        >
+          Pick a Document Type set up for this Tower, then one of its templates.
+        </p>
+        <div class="slds-grid slds-gutters_small slds-wrap">
+          <div class={columnClass}>
+            <lightning-combobox
+              label="Document Type"
+              placeholder={placeholder.documentType}
+              options={documentTypeOptions}
+              value={documentType}
+              disabled={disabled.documentType}
+              required
+              onchange={handleDocumentTypeChange}
+            ></lightning-combobox>
+          </div>
+          <div class={columnClass}>
+            <lightning-combobox
+              label="Template Name"
+              placeholder={placeholder.template}
+              options={templateOptions}
+              value={documentTemplateId}
+              disabled={disabled.template}
+              required
+              onchange={handleTemplateChange}
+            ></lightning-combobox>
+          </div>
+        </div>
+        <p
+          lwc:if={annexureMessage}
+          class="slds-text-body_small slds-m-top_x-small"
+        >
+          {annexureMessage}
+        </p>
+        <p
+          lwc:if={templateProblem}
+          class="slds-text-color_error slds-m-top_x-small"
+        >
+          {templateProblem}
+        </p>
+      </li>
+
+      <!-- Step 3: layout only, email sending is not built yet -->
+      <li class="step">
+        <span class="step-number">3</span>
+        <h2 class="slds-text-title_bold">Email (optional)</h2>
+        <p
+          class="slds-text-body_small slds-text-color_weak slds-m-bottom_x-small"
+        >
+          Email sending is not set up yet.
+        </p>
+        <lightning-combobox
+          label="Email Template"
+          placeholder="--None--"
+          disabled
+        ></lightning-combobox>
+      </li>
+    </ol>
+
+    <footer class="slds-card__footer slds-theme_shade">
+      <lightning-button
+        label="Preview and Send"
+        icon-name="utility:preview"
+        class="slds-m-right_x-small"
+        disabled
+      ></lightning-button>
+      <lightning-button
+        variant="brand"
+        label="Generate &amp; Download"
+        icon-name="utility:download"
+        disabled={disabled.generate}
+        onclick={handleGenerate}
+      ></lightning-button>
+      <p class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">
+        Generates one document for this booking and downloads it.
+      </p>
+
+      <div lwc:if={statusText} class="progress">
+        <p class="slds-text-body_small slds-m-top_xx-small">{statusText}</p>
+        <a
+          lwc:if={downloadUrl}
+          href={downloadUrl}
+          target="_blank"
+          class="slds-button slds-button_neutral slds-m-top_x-small"
+        >
+          Download again
+        </a>
+      </div>
+    </footer>
+  </article>
+</template>

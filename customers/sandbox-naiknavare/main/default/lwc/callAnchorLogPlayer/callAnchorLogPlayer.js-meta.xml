@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Call Anchor Log Player</masterLabel>
+    <description
+  >Plays the Call Anchor recording of the CallAnchor Log passed in c__recordId (Recording URL, then M4A Files on the log or its call Task).</description>
+    <targets><target>lightning__UrlAddressable</target></targets>
+</LightningComponentBundle>

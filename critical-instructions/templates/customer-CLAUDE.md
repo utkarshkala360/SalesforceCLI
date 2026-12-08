@@ -7,6 +7,11 @@ These rules apply only to this customer and add to the global rules in `critical
 - Alias: `<Alias from customers.json>`
 - Edition / notes: <e.g. production, managed packages installed: tdc_tsw, tdc_360CTI>
 
+## Products in this org
+
+- <e.g. Call Anchor (CallAnchorWebhookService), InstantDocs x360dc 1.28.3, SMS App tdc_tsw>. Product rules: `products/<product>/README.md`. Notes for this customer: `docs/<product>/`.
+- <InstantDocs onboarding: old tool, parallel run or replace, decisions taken at each gate>
+
 ## Naming overrides
 
 - <e.g. field prefix `Ud_` for customer-owned fields; our fields use `Call_Anchor_`>

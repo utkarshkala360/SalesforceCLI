@@ -53,3 +53,10 @@ retrieve-tmp/
 # Exported org auth (contains refresh tokens)
 *-auth.json
 /auth-exports/
+
+# Per-customer scratch space: client files, raw org pulls, build intermediates (may hold personal data)
+/workspace/
+
+# Product KB material that holds client data and must stay internal (ask the KB author for copies)
+products/instantdocs/kb/case-studies/session-log/
+products/instantdocs/kb/reference-implementation/goaupair/templates_live/

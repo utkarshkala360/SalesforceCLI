@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>DrobBox_Sign_Signer2</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DrobBox Sign Signer 2</shortDescription>
+        <value>enrolments@tsa.edu.au</value>
+    </labels>
+</CustomLabels>

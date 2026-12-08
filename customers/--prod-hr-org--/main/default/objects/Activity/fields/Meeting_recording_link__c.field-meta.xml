@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Meeting_recording_link__c</fullName>
+    <description
+  >By Rakhi (01/06/2026) EAC used suggested by Shardul and Preeti</description>
+    <label>Meeting recording link</label>
+    <required>false</required>
+    <type>Url</type>
+</CustomField>

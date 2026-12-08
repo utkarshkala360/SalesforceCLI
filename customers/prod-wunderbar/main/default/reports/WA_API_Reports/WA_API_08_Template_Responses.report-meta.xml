@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>tdc_tsw__Message__c$CreatedDate</field>
+    </columns>
+    <columns>
+        <field>tdc_tsw__Message__c$tdc_tsw__Sender_Name__c</field>
+    </columns>
+    <columns>
+        <field>tdc_tsw__Message__c$tdc_tsw__Lead__c</field>
+    </columns>
+    <columns>
+        <field>tdc_tsw__Message__c$tdc_tsw__Opportunity__c</field>
+    </columns>
+    <columns>
+        <field>tdc_tsw__Message__c$tdc_tsw__Message_Text_New__c</field>
+    </columns>
+    <description
+  >Per template: messages sent (Outgoing) vs replies received (Incoming). Response rate = Incoming / Outgoing. WhatsApp API (business numbers) only.</description>
+    <filter>
+        <criteriaItems>
+            <column>tdc_tsw__Message__c$tdc_tsw__Channel__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>WhatsApp</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>tdc_tsw__Message__c$tdc_tsw__SMS_Template__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value />
+        </criteriaItems>
+    </filter>
+    <format>Matrix</format>
+    <groupingsAcross>
+        <dateGranularity>Day</dateGranularity>
+        <field>tdc_tsw__Message__c$Name</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsAcross>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>tdc_tsw__Message__c$tdc_tsw__SMS_Template__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>API 08 - Template-wise Responses</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>WA_Messages_360_Analytics__c</reportType>
+    <scope>organization</scope>
+    <showDetails>false</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>tdc_tsw__Message__c$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

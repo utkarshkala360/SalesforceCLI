@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CCSA_360_InstantDocs</fullName>
+    <availability>online</availability>
+    <description>360 InstantDocs version of the Conga &quot;CCSA to EchoSign&quot; button (demo, runs in parallel with Conga): cover sheet + CCSA + Host Family Profile as one PDF on the HF App. No Adobe Sign send and no Account date stamp.</description>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <height>600</height>
+    <linkType>url</linkType>
+    <masterLabel>360 CCSA (InstantDocs)</masterLabel>
+    <openType>sidebar</openType>
+    <protected>false</protected>
+    <url>/lightning/cmp/c__gapIdocsLauncher?c__recordId={!HFApp__c.Id}&amp;c__doc=CCSA</url>
+</WebLink>

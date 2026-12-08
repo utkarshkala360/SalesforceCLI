@@ -9,3 +9,6 @@
 .vscode
 
 coverage/
+# Product knowledge bases (keep files as written; reference code is not deployed)
+products/
+workspace/

@@ -1,0 +1,27 @@
+<template>
+    <lightning-card title={title} icon-name="doctype:pdf">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <ul class="slds-list_dotted">
+                <template for:each={steps} for:item="s">
+                    <li key={s.key} class="slds-m-vertical_xx-small">{s.text}</li>
+                </template>
+            </ul>
+            <template lwc:if={running}>
+                <div class="slds-is-relative slds-m-vertical_medium" style="height: 3rem">
+                    <lightning-spinner alternative-text="Working" size="small"></lightning-spinner>
+                </div>
+            </template>
+            <template lwc:if={error}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-vertical_small" role="alert">
+                    <span>{error}</span>
+                </div>
+            </template>
+            <div class="slds-m-top_medium">
+                <template lwc:if={done}>
+                    <lightning-button variant="brand" label="Open PDF" onclick={openFile} class="slds-m-right_small"></lightning-button>
+                </template>
+                <lightning-button label={backLabel} onclick={back}></lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

@@ -3,11 +3,11 @@
     <aggregates>
         <calculatedFormula>CALLDURATION:SUM / 60</calculatedFormula>
         <datatype>number</datatype>
-        <description>Minutes, displayed to two decimal places.</description>
+        <description>Decimal minutes: 1.50 = 1 min 30 s.</description>
         <developerName>FORMULA1</developerName>
         <isActive>true</isActive>
         <isCrossBlock>false</isCrossBlock>
-        <masterLabel>Total Talk Time (Minutes)</masterLabel>
+        <masterLabel>Total Talk Time (Minutes, decimal)</masterLabel>
         <scale>2</scale>
     </aggregates>
     <columns>
@@ -26,11 +26,10 @@
         <field>Activity.Task_Time__c</field>
     </columns>
     <columns>
-        <aggregateTypes>Sum</aggregateTypes>
-        <field>CALLDURATION</field>
+                <field>CALLDURATION</field>
     </columns>
     <description
-  >Total Call Anchor talk time in minutes, grouped by call type with a grand total. Uses standard Call Duration. Call Tasks only. All dates; the dashboard Date filter (Start Time) sets the period.</description>
+  >Total Call Anchor talk time in minutes, grouped by call type with a grand total. Uses standard Call Duration. Outgoing and Incoming only; Missed and Rejected excluded. Call Tasks only. All dates; the dashboard Date filter (Start Time) sets the period.</description>
     <filter>
         <criteriaItems>
             <column>Activity.Call_Anchor_Call_Id__c</column>
@@ -45,6 +44,13 @@
             <isUnlocked>false</isUnlocked>
             <operator>equals</operator>
             <value>Call</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Activity.Call_Anchor_Call_Type__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>notEqual</operator>
+            <value>Missed,Rejected</value>
         </criteriaItems>
     </filter>
     <format>Summary</format>

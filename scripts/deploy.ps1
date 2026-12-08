@@ -18,7 +18,10 @@ catch {
 }
 $org = Confirm-CustomerOrg $customer 'DEPLOY' $Paths
 
-$sfArgs = @('project', 'deploy', 'start', '--target-org', $org)
-foreach ($p in $Paths) { $sfArgs += @('--source-dir', $p) }
-& sf @sfArgs
+# The user confirmed above, so pass --yes. deploy.mjs syncs with origin/main, takes the
+# customer's deploy lock, deploys, and commits + pushes the deployed paths on success.
+# Paths only. For extra sf flags (tests, --dry-run) call it directly:
+#   node scripts/sync/deploy.mjs customers/x/.../Foo.cls -- --test-level RunSpecifiedTests --tests FooTest
+$null = $org
+& node (Join-Path $PSScriptRoot 'sync/deploy.mjs') @Paths --yes
 exit $LASTEXITCODE

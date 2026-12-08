@@ -1,0 +1,307 @@
+<template>
+  <lightning-quick-action-panel header="Generate Documents">
+    <div class="slds-is-relative">
+      <lightning-spinner
+        lwc:if={isOverlaySpinnerVisible}
+        alternative-text="Loading"
+        size="medium"
+        variant="brand"
+      ></lightning-spinner>
+
+      <div class="slds-p-bottom_medium slds-m-bottom_medium slds-border_bottom">
+        <lightning-progress-indicator current-step={step} type="path">
+          <lightning-progress-step
+            label="Select Group"
+            value="group"
+          ></lightning-progress-step>
+          <lightning-progress-step
+            label="Select Templates"
+            value="template"
+          ></lightning-progress-step>
+          <lightning-progress-step
+            label="Set Order"
+            value="order"
+          ></lightning-progress-step>
+          <lightning-progress-step
+            label="Generate"
+            value="result"
+          ></lightning-progress-step>
+          <lightning-progress-step
+            label="Signature"
+            value="signature"
+          ></lightning-progress-step>
+        </lightning-progress-indicator>
+      </div>
+
+      <div
+        lwc:if={error}
+        class="slds-box slds-box_x-small slds-theme_error slds-m-bottom_medium"
+        role="alert"
+      >
+        {error}
+      </div>
+
+      <div class="slds-p-horizontal_x-small">
+        <!-- Step 1: Groups -->
+        <template lwc:if={isGroupStep}>
+          <p class="slds-text-title_caps slds-m-bottom_small">Select a Group</p>
+          <div class="slds-p-top_xx-small">
+            <template for:each={groups} for:item="groupName">
+              <lightning-button
+                key={groupName}
+                label={groupName}
+                value={groupName}
+                class="slds-m-right_small slds-m-bottom_small"
+                onclick={handleGroupSelect}
+              ></lightning-button>
+            </template>
+          </div>
+        </template>
+
+        <!-- Step 2: Templates -->
+        <template lwc:if={isTemplateStep}>
+          <p class="slds-text-title_caps slds-m-bottom_small">
+            Select Templates
+          </p>
+          <div class="slds-box slds-box_small">
+            <lightning-checkbox-group
+              label={selectedGroup}
+              options={templateOptions}
+              value={selectedTemplateIds}
+              onchange={handleTemplateChange}
+            ></lightning-checkbox-group>
+          </div>
+        </template>
+
+        <!-- Step 3: Order -->
+        <template lwc:if={isOrderStep}>
+          <p class="slds-text-title_caps slds-m-bottom_small">
+            Set Document Order
+          </p>
+          <ul class="slds-has-dividers_around-space">
+            <template for:each={orderedTemplates} for:item="template">
+              <li
+                key={template.value}
+                class="slds-item slds-grid slds-grid_vertical-align-center slds-p-horizontal_small"
+              >
+                <span class="slds-col slds-truncate slds-p-right_small"
+                  >{template.position}. {template.label}</span
+                >
+                <lightning-button-icon
+                  icon-name="utility:arrowup"
+                  alternative-text="Move up"
+                  data-index={template.index}
+                  data-offset="-1"
+                  disabled={template.isFirst}
+                  class="slds-m-right_x-small"
+                  onclick={handleMove}
+                ></lightning-button-icon>
+                <lightning-button-icon
+                  icon-name="utility:arrowdown"
+                  alternative-text="Move down"
+                  data-index={template.index}
+                  data-offset="1"
+                  disabled={template.isLast}
+                  onclick={handleMove}
+                ></lightning-button-icon>
+              </li>
+            </template>
+          </ul>
+        </template>
+
+        <!-- Step 4: Results -->
+        <template lwc:if={isResultStep}>
+          <div
+            lwc:if={isLoading}
+            class="slds-grid slds-grid_vertical slds-grid_vertical-align-center slds-p-vertical_large slds-text-align_center"
+          >
+            <div class="slds-is-relative spinner-holder">
+              <lightning-spinner
+                alternative-text="Generating documents"
+                size="large"
+                variant="brand"
+              ></lightning-spinner>
+            </div>
+            <p class="slds-text-heading_small slds-m-top_medium">
+              Generating documents...
+            </p>
+            <p
+              class="slds-text-color_weak slds-m-top_xx-small slds-m-bottom_small"
+            >
+              {finishedCount} of {documents.length} finished
+            </p>
+            <div class="slds-size_2-of-3">
+              <lightning-progress-bar
+                value={progress}
+                variant="circular"
+                size="large"
+              ></lightning-progress-bar>
+            </div>
+          </div>
+          <p class="slds-text-title_caps slds-m-bottom_small">
+            Generated Documents
+          </p>
+          <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+            <thead>
+              <tr class="slds-line-height_reset">
+                <th scope="col"><div class="slds-truncate">Template</div></th>
+                <th scope="col"><div class="slds-truncate">Status</div></th>
+                <th scope="col"><div class="slds-truncate">Details</div></th>
+              </tr>
+            </thead>
+            <tbody>
+              <template for:each={documents} for:item="doc">
+                <tr key={doc.templateId}>
+                  <td class="slds-cell-wrap">{doc.templateName}</td>
+                  <td>{doc.status}</td>
+                  <td class="slds-cell-wrap">
+                    <span lwc:if={doc.error} class="slds-text-color_error"
+                      >{doc.error}</span
+                    >
+                    <span lwc:else>{doc.contentDocumentId}</span>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </template>
+
+        <!-- Step 5: Send for Signature -->
+        <template lwc:if={isSignatureStep}>
+          <div
+            lwc:if={signatureRequestId}
+            class="slds-scoped-notification slds-media slds-media_center slds-theme_success slds-p-around_medium"
+            role="status"
+          >
+            <div class="slds-media__figure slds-m-right_medium">
+              <lightning-icon
+                icon-name="utility:success"
+                alternative-text="Success"
+                size="small"
+                variant="inverse"
+              ></lightning-icon>
+            </div>
+            <div class="slds-media__body">
+              <p class="slds-text-heading_small slds-m-bottom_xx-small">
+                Sent for signature
+              </p>
+              <!-- <p>The documents were emailed to {signerName} ({signerEmail}). Request Id: {signatureRequestId}</p> -->
+              <p>
+                The documents were emailed to {signerEmail}. Request Id:
+                {signatureRequestId}
+              </p>
+            </div>
+          </div>
+          <template lwc:else>
+            <p class="slds-text-title_caps slds-m-bottom_small">Documents</p>
+            <ul class="slds-has-dividers_around-space slds-m-bottom_large">
+              <template for:each={signatureDocuments} for:item="doc">
+                <li
+                  key={doc.templateId}
+                  class="slds-item slds-media slds-media_center slds-p-horizontal_small"
+                >
+                  <div class="slds-media__figure slds-m-right_small">
+                    <lightning-icon
+                      icon-name="doctype:word"
+                      alternative-text="Document"
+                      size="small"
+                    ></lightning-icon>
+                  </div>
+                  <div class="slds-media__body slds-truncate">
+                    {doc.templateName}
+                  </div>
+                </li>
+              </template>
+            </ul>
+            <p class="slds-text-title_caps slds-m-bottom_small">Signer</p>
+            <div class="slds-box slds-box_small">
+              <div class="slds-grid slds-gutters_small slds-wrap">
+                <!-- <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_x-small">
+                                    <lightning-input name="signerName" label="Signer Name" value={signerName} required read-only></lightning-input>
+                                </div> -->
+                <div
+                  class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_x-small"
+                >
+                  <lightning-input
+                    name="signerEmail"
+                    label="Signer Email"
+                    type="email"
+                    value={signerEmail}
+                    required
+                    read-only
+                  ></lightning-input>
+                </div>
+              </div>
+            </div>
+          </template>
+        </template>
+      </div>
+    </div>
+
+    <div slot="footer">
+      <template lwc:if={isResultStep}>
+        <lightning-button
+          label="Done"
+          class="slds-m-right_small"
+          disabled={isDoneDisabled}
+          onclick={handleClose}
+        ></lightning-button>
+        <lightning-button
+          lwc:if={isSignatureAvailable}
+          variant="brand"
+          label="Send for Signature"
+          onclick={handleSignatureStep}
+        ></lightning-button>
+      </template>
+      <template lwc:elseif={isSignatureStep}>
+        <lightning-button
+          lwc:if={signatureRequestId}
+          variant="brand"
+          label="Done"
+          onclick={handleClose}
+        ></lightning-button>
+        <template lwc:else>
+          <lightning-button
+            label="Back"
+            class="slds-m-right_small"
+            onclick={handleBack}
+          ></lightning-button>
+          <lightning-button
+            variant="brand"
+            label="Send"
+            icon-name="utility:send"
+            disabled={isSending}
+            onclick={handleSendForSignature}
+          ></lightning-button>
+        </template>
+      </template>
+      <template lwc:else>
+        <lightning-button
+          label="Cancel"
+          class="slds-m-right_small"
+          onclick={handleClose}
+        ></lightning-button>
+        <lightning-button
+          lwc:if={isBackVisible}
+          label="Back"
+          class="slds-m-right_small"
+          onclick={handleBack}
+        ></lightning-button>
+        <lightning-button
+          lwc:if={isTemplateStep}
+          variant="brand"
+          label="Next"
+          disabled={isNextDisabled}
+          onclick={handleNext}
+        ></lightning-button>
+        <lightning-button
+          lwc:if={isOrderStep}
+          variant="brand"
+          label="Generate"
+          disabled={isNextDisabled}
+          onclick={handleGenerate}
+        ></lightning-button>
+      </template>
+    </div>
+  </lightning-quick-action-panel>
+</template>

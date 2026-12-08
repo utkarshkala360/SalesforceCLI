@@ -1,10 +1,46 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <buckets>
+        <bucketType>picklist</bucketType>
+        <developerName>BucketField_FollowUpState</developerName>
+        <masterLabel>Open / Closed</masterLabel>
+        <nullTreatment>n</nullTreatment>
+        <otherBucketLabel>Other</otherBucketLabel>
+        <sourceColumnName>STATUS</sourceColumnName>
+        <useOther>true</useOther>
+        <values>
+            <sourceValues>
+                <sourceValue>Not Started</sourceValue>
+            </sourceValues>
+            <sourceValues>
+                <sourceValue>In Progress</sourceValue>
+            </sourceValues>
+            <sourceValues>
+                <sourceValue>Waiting on someone else</sourceValue>
+            </sourceValues>
+            <sourceValues>
+                <sourceValue>Deferred</sourceValue>
+            </sourceValues>
+            <value>Open</value>
+        </values>
+        <values>
+            <sourceValues>
+                <sourceValue>Completed</sourceValue>
+            </sourceValues>
+            <value>Closed</value>
+        </values>
+    </buckets>
+    <columns>
+        <field>SUBJECT</field>
+    </columns>
     <columns>
         <field>WHO_NAME</field>
     </columns>
     <columns>
         <field>WHAT_NAME</field>
+    </columns>
+    <columns>
+        <field>STATUS</field>
     </columns>
     <columns>
         <field>Activity.Call_Anchor_Call_Id__c</field>
@@ -22,7 +58,7 @@
         <field>Activity.Remarks__c</field>
     </columns>
     <description
-  >Call Anchor follow-up Tasks grouped by agent, status (open or completed), then callback date. Edit the unlocked Agent Name filter to one agent. Blank agent names excluded. All dates; the dashboard Date filter (Start Time) sets the period.</description>
+  >Call Anchor follow-up Tasks by agent, Open (Not Started, In Progress, Waiting, Deferred) or Closed (Completed), then callback date. Agent Name filter is editable. All dates; dashboard Date filter sets the period.</description>
     <filter>
         <criteriaItems>
             <column>Activity.Call_Anchor_Call_Id__c</column>
@@ -61,8 +97,8 @@
     </groupingsDown>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
-        <field>STATUS</field>
-        <sortOrder>Asc</sortOrder>
+        <field>BucketField_FollowUpState</field>
+        <sortOrder>Desc</sortOrder>
     </groupingsDown>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>

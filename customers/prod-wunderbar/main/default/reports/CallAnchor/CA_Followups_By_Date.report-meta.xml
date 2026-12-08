@@ -10,9 +10,6 @@
         <field>Activity.Call_Anchor_Call_Id__c</field>
     </columns>
     <columns>
-        <field>ASSIGNED</field>
-    </columns>
-    <columns>
         <field>Activity.Task_Time__c</field>
     </columns>
     <columns>
@@ -25,7 +22,7 @@
         <field>Activity.Remarks__c</field>
     </columns>
     <description
-  >Open Call Anchor follow-up Tasks (callbacks not yet completed) grouped by callback date then agent. All dates; the dashboard Date filter (Start Time) sets the period.</description>
+  >Open Call Anchor follow-up Tasks (callbacks not yet completed) grouped by callback date then Task owner. All dates; the dashboard Date filter (Start Time) sets the period.</description>
     <filter>
         <criteriaItems>
             <column>Activity.Call_Anchor_Call_Id__c</column>
@@ -64,7 +61,7 @@
     </groupingsDown>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
-        <field>Activity.Call_Anchor_Agent_Name__c</field>
+        <field>ASSIGNED</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <name>CA - Open Follow-ups by Date</name>

@@ -214,8 +214,13 @@ async function guard(action, uri, uris) {
   }
 
   // Pass --target-org explicitly so the command cannot pick up a different default later.
+  // Deploys go through scripts/sync/deploy.mjs: it syncs with origin/main, takes the
+  // customer lock, deploys, then commits + pushes. The modal above is the prod confirmation (--yes).
   const sourceArgs = rels.map((r) => `--source-dir "${r}"`).join(" ");
-  const cmd = `sf project ${action} start ${sourceArgs} --target-org "${expectedOrg}"`;
+  const cmd =
+    action === "deploy"
+      ? `node scripts/sync/deploy.mjs ${rels.map((r) => `"${r}"`).join(" ")} --yes`
+      : `sf project ${action} start ${sourceArgs} --target-org "${expectedOrg}"`;
   const terminal =
     vscode.window.terminals.find((t) => t.name === "Org Guard") ||
     vscode.window.createTerminal({ name: "Org Guard", cwd: root });

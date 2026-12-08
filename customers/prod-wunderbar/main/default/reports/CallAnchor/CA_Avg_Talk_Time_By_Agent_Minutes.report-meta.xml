@@ -3,11 +3,11 @@
     <aggregates>
         <calculatedFormula>CALLDURATION:AVG / 60</calculatedFormula>
         <datatype>number</datatype>
-        <description>Minutes, displayed to two decimal places.</description>
+        <description>Decimal minutes: 1.50 = 1 min 30 s.</description>
         <developerName>FORMULA1</developerName>
         <isActive>true</isActive>
         <isCrossBlock>false</isCrossBlock>
-        <masterLabel>Average Talk Time (Minutes)</masterLabel>
+        <masterLabel>Average Talk Time (Minutes, decimal)</masterLabel>
         <scale>2</scale>
     </aggregates>
     <columns>
@@ -20,17 +20,13 @@
         <field>Activity.Call_Anchor_Call_Id__c</field>
     </columns>
     <columns>
-        <field>ASSIGNED</field>
-    </columns>
-    <columns>
         <field>Activity.Task_Time__c</field>
     </columns>
     <columns>
         <field>Activity.Call_Anchor_Call_Type__c</field>
     </columns>
     <columns>
-        <aggregateTypes>Average</aggregateTypes>
-        <field>CALLDURATION</field>
+                <field>CALLDURATION</field>
     </columns>
     <description
   >Average per call with a positive duration, excluding Missed and Rejected. Zero-second calls are excluded. Call Tasks only. All dates; the dashboard Date filter (Start Time) sets the period.</description>
@@ -67,10 +63,10 @@
     <format>Summary</format>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
-        <field>Activity.Call_Anchor_Agent_Name__c</field>
+        <field>ASSIGNED</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
-    <name>CA - Avg Talk Time by Agent (Minutes)</name>
+    <name>CA - Avg Talk Time by Owner (Minutes)</name>
     <params>
         <name>closed</name>
         <value>all</value>

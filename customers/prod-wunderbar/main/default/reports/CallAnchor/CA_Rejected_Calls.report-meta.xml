@@ -11,16 +11,13 @@
         <field>Activity.Call_Anchor_Call_Id__c</field>
     </columns>
     <columns>
-        <field>ASSIGNED</field>
-    </columns>
-    <columns>
         <field>Activity.Task_Time__c</field>
     </columns>
     <columns>
         <field>Activity.Call_Anchor_Call_Type__c</field>
     </columns>
     <description
-  >Rejected Call Anchor calls by agent. Use Unique Count of Call ID for call totals. Call Tasks only. All dates; the dashboard Date filter (Start Time) sets the period.</description>
+  >Rejected Call Anchor calls by Task owner. Use Unique Count of Call ID for call totals. Call Tasks only. All dates; the dashboard Date filter (Start Time) sets the period.</description>
     <filter>
         <criteriaItems>
             <column>Activity.Call_Anchor_Call_Id__c</column>
@@ -47,10 +44,10 @@
     <format>Summary</format>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
-        <field>Activity.Call_Anchor_Agent_Name__c</field>
+        <field>ASSIGNED</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
-    <name>CA - Rejected Calls by Agent</name>
+    <name>CA - Rejected Calls by Owner</name>
     <params>
         <name>closed</name>
         <value>all</value>

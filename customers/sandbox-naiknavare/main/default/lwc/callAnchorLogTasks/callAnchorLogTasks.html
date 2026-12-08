@@ -1,0 +1,28 @@
+<template>
+  <lightning-card title={title} icon-name="standard:task">
+    <lightning-button-icon
+      slot="actions"
+      icon-name="utility:refresh"
+      alternative-text="Refresh"
+      onclick={refresh}
+    ></lightning-button-icon>
+    <div class="slds-p-horizontal_small">
+      <template lwc:if={error}
+        ><p role="alert" class="slds-text-color_error">{error}</p></template
+      >
+      <template lwc:if={hasRows}>
+        <lightning-datatable
+          key-field="id"
+          data={rows}
+          columns={columns}
+          hide-checkbox-column
+        ></lightning-datatable>
+      </template>
+      <template lwc:if={empty}
+        ><p class="slds-text-color_weak slds-p-bottom_small">
+          No Tasks are linked to this log.
+        </p></template
+      >
+    </div>
+  </lightning-card>
+</template>

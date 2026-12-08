@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tower__c</fullName>
+    <inlineHelpText
+  >Select a Project first. Only the towers under the selected Project are shown.</inlineHelpText>
+    <label>Select Tower</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage
+    >The selected Tower does not belong to the selected Project.</errorMessage>
+        <filterItems>
+            <field>Tower__c.Project__c</field>
+            <operation>equals</operation>
+            <valueField>$Source.Project__c</valueField>
+        </filterItems>
+        <infoMessage>Showing towers under the selected Project.</infoMessage>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Tower__c</referenceTo>
+    <relationshipLabel>InstantDocs Document Templates</relationshipLabel>
+    <relationshipName>InstantDocs_Document_Templates</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>true</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>
