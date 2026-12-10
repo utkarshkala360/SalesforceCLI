@@ -10,6 +10,26 @@
     </classAccesses>
     <fieldPermissions>
         <editable>false</editable>
+        <field>Event.Call_Anchor_Caller_Name__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Event.Call_Anchor_Caller_Number__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Task.Call_Anchor_Caller_Name__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Task.Call_Anchor_Caller_Number__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
         <field>Event.Call_Anchor_Call_Id__c</field>
         <readable>true</readable>
     </fieldPermissions>

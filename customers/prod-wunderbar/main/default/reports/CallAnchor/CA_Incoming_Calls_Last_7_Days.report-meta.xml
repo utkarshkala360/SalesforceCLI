@@ -7,6 +7,12 @@
         <field>WHAT_NAME</field>
     </columns>
     <columns>
+        <field>Activity.Call_Anchor_Caller_Name__c</field>
+    </columns>
+    <columns>
+        <field>Activity.Call_Anchor_Caller_Number__c</field>
+    </columns>
+    <columns>
         <field>Activity.Call_Anchor_Call_Id__c</field>
     </columns>
     <columns>

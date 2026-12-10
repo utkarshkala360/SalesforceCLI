@@ -84,6 +84,8 @@ global with sharing class CallAnchorWebhookService {
     'Task_Time__c' => 'call.startedAt',
     'CallDurationInSeconds' => 'call.durationSeconds',
     'Call_Anchor_Agent_Name__c' => 'call.agentName',
+    'Call_Anchor_Caller_Name__c' => 'calc.callerName',
+    'Call_Anchor_Caller_Number__c' => 'calc.leadPhone',
     'CallAnchor_Recording_Url__c' => 'call.recordingUrl',
     'CallDisposition' => 'disposition.fields.outcome',
     'Remarks__c' => 'calc.remarks',
@@ -103,6 +105,11 @@ global with sharing class CallAnchorWebhookService {
 
   // Remarks__c is a 255-character text area; the full note stays in Description.
   private static final Integer REMARKS_MAX = 255;
+
+  // The caller name and number are kept on every call Task so reports show who was
+  // called even when no Lead or Opportunity matched. The name is the agent's phone
+  // contact name as sent ("Unknown" for unsaved numbers); the field holds 255 characters.
+  private static final Integer CALLER_NAME_MAX = 255;
 
   // Open follow-up Task created when the disposition schedules a callback. It is a
   // regular Task (not a Call) and carries every call field of the call Task; only these
@@ -278,6 +285,9 @@ global with sharing class CallAnchorWebhookService {
           ? null
           : CALL_TYPES.get(callType.trim().toLowerCase()),
         'remarks' => dispositionNote?.left(REMARKS_MAX),
+        'callerName' => String.isBlank(calleeName)
+          ? null
+          : calleeName.trim().left(CALLER_NAME_MAX),
         'subject' => String.isBlank(callType)
           ? 'Call Log'
           : 'Call - ' + callType,

@@ -235,6 +235,8 @@ private class CallAnchorWebhookServiceTest {
         Task_Time__c,
         CallDurationInSeconds,
         Call_Anchor_Agent_Name__c,
+        Call_Anchor_Caller_Name__c,
+        Call_Anchor_Caller_Number__c,
         CallAnchor_Recording_Url__c,
         CallDisposition,
         Remarks__c,
@@ -279,6 +281,8 @@ private class CallAnchorWebhookServiceTest {
     );
     Assert.areEqual(125, task.CallDurationInSeconds);
     Assert.areEqual('Agent Smith', task.Call_Anchor_Agent_Name__c);
+    Assert.areEqual('Rahul Sharma', task.Call_Anchor_Caller_Name__c);
+    Assert.areEqual('+91' + FATHER_PHONE, task.Call_Anchor_Caller_Number__c);
     Assert.areEqual(
       'https://example.com/recording.mp3',
       task.CallAnchor_Recording_Url__c
@@ -307,6 +311,8 @@ private class CallAnchorWebhookServiceTest {
         'Task_Time__c',
         'CallDurationInSeconds',
         'Call_Anchor_Agent_Name__c',
+        'Call_Anchor_Caller_Name__c',
+        'Call_Anchor_Caller_Number__c',
         'CallAnchor_Recording_Url__c',
         'CallDisposition',
         'Remarks__c',
@@ -512,6 +518,8 @@ private class CallAnchorWebhookServiceTest {
     Assert.areEqual(lead.Id, task.WhoId);
     Assert.areEqual('Call Log', task.Subject);
     Assert.areEqual(Date.today(), task.ActivityDate);
+    Assert.isNull(task.Call_Anchor_Caller_Name__c);
+    Assert.areEqual('+91' + FATHER_PHONE, task.Call_Anchor_Caller_Number__c);
   }
 
   @IsTest
@@ -536,6 +544,9 @@ private class CallAnchorWebhookServiceTest {
     Task task = taskFor(result.get('activityId'));
     Assert.isNull(task.WhoId);
     Assert.isNull(task.WhatId);
+    // Without a linked record, the caller name and number are what identify the call.
+    Assert.areEqual('Rahul Sharma', task.Call_Anchor_Caller_Name__c);
+    Assert.areEqual('+91' + FATHER_PHONE, task.Call_Anchor_Caller_Number__c);
     Task followUp = taskFor(result.get('followUpId'));
     Assert.isNull(followUp.WhoId);
     Assert.isNull(followUp.WhatId);

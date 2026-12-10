@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Call_Anchor_Caller_Name__c</fullName>
+    <description
+  >For Call Anchor app to store the name of the other party on the call (the customer, not the agent), as saved in the agent's phone contacts. "Unknown" when the number is not a saved contact. Filled even when the call matched no Lead or Opportunity.</description>
+    <externalId>false</externalId>
+    <label>Caller Name</label>
+    <length>255</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>
