@@ -339,6 +339,17 @@ private class CallAnchorWebServiceTest {
         res.responseBody.toString().contains(t.Id),
         'Response should return the Task Id'
       );
+      System.assertEquals(
+        '{"taskId":"' +
+          t.Id +
+          '","relatedIds":{"contactId":"' +
+          con.Id +
+          '","accountId":"' +
+          con.AccountId +
+          '","prospectId":null}}',
+        res.responseBody.toString(),
+        'Only taskId at the top level; matched records under relatedIds, in this key order'
+      );
       System.assertEquals('Completed', t.Status);
       System.assertEquals(con.Id, t.WhoId);
       System.assertEquals(con.AccountId, t.WhatId);
@@ -1080,11 +1091,19 @@ private class CallAnchorWebServiceTest {
         'Status comes from PROSPECT_DEFAULTS'
       );
       System.assertEquals('CTI', created[0].LeadSource__c);
-      System.assert(
+      Map<String, Object> body = (Map<String, Object>) JSON.deserializeUntyped(
         res.responseBody.toString()
-          .contains('"prospectId":"' + created[0].Id + '"'),
-        'Response returns the new Prospect'
       );
+      Map<String, Object> related = (Map<String, Object>) body.get(
+        'relatedIds'
+      );
+      System.assertEquals(
+        created[0].Id,
+        related.get('prospectId'),
+        'Response returns the new Prospect under relatedIds'
+      );
+      System.assertEquals(null, related.get('contactId'));
+      System.assertEquals(null, related.get('accountId'));
       System.assertEquals(
         1,
         [SELECT COUNT() FROM Task WHERE WhatId = :created[0].Id],

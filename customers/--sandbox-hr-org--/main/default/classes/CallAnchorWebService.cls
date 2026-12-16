@@ -157,15 +157,7 @@ global with sharing class CallAnchorWebService {
 
       if (recordTask != null) {
         res.statusCode = 200;
-        res.responseBody = Blob.valueOf(
-          '{"status":"ok","taskId":"' +
-            recordTask.Id +
-            '"' +
-            (newProspectId != null
-              ? ',"prospectId":"' + newProspectId + '"'
-              : '') +
-            '}'
-        );
+        res.responseBody = Blob.valueOf(successBody(recordTask.Id, match));
       } else {
         Database.rollback(sp);
         res.statusCode = 500;
@@ -454,6 +446,50 @@ global with sharing class CallAnchorWebService {
         'buildTask error: ' + ex.getMessage() + ' | ' + ex.getStackTraceString()
       );
       return null;
+    }
+  }
+
+  // Success response: {"taskId": <call Task Id>, "relatedIds": {"contactId", "accountId", "prospectId"}}.
+  // Only taskId sits at the top level. All three relatedIds keys are always present (null when not linked) so
+  // the shape is stable for the app. JSONGenerator keeps this key order; JSON.serialize(Map) does not.
+  @TestVisible
+  private static String successBody(Id taskId, MatchResult match) {
+    Id contactId, accountId, prospectId;
+    if (match != null) {
+      if (
+        match.whoId != null &&
+        match.whoId.getSObjectType() == Contact.SObjectType
+      ) {
+        contactId = match.whoId;
+      }
+      if (match.whatId != null) {
+        Schema.SObjectType whatType = match.whatId.getSObjectType();
+        if (whatType == Account.SObjectType) {
+          accountId = match.whatId;
+        } else if (whatType == Prospects__c.SObjectType) {
+          prospectId = match.whatId;
+        }
+      }
+    }
+    JSONGenerator gen = JSON.createGenerator(false);
+    gen.writeStartObject();
+    writeId(gen, 'taskId', taskId);
+    gen.writeFieldName('relatedIds');
+    gen.writeStartObject();
+    writeId(gen, 'contactId', contactId);
+    writeId(gen, 'accountId', accountId);
+    writeId(gen, 'prospectId', prospectId);
+    gen.writeEndObject();
+    gen.writeEndObject();
+    return gen.getAsString();
+  }
+
+  // writeObjectField(key, null) throws, so nulls are written with writeNullField.
+  private static void writeId(JSONGenerator gen, String key, Id value) {
+    if (value == null) {
+      gen.writeNullField(key);
+    } else {
+      gen.writeStringField(key, value);
     }
   }
 
