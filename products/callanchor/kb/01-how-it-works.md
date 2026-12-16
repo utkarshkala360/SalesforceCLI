@@ -26,5 +26,7 @@
 ## Response contract
 
 - Never rename keys that the app or the customer's other systems already read.
+- Shape the app asked for (Wunderbar prod, Dec 2026): `{"id": <call Task Id>, "log": [...], "related_ids": {"recordId", "followUpId", "activityId"}, "success": true}`, keys in that order. The app reads the call Task from the top-level `id`.
+- Apex `JSON.serialize(Map)` doesn't keep insertion order. When key order matters, build the body with `JSONGenerator`, and write null values with `writeNullField`: `writeObjectField(key, null)` throws.
 - Config-driven skips should return 2XX. The app retries non-2XX responses at 15 min, 1 h and 4 h.
 - For the planned package contract, see `04-managed-package.md`.
