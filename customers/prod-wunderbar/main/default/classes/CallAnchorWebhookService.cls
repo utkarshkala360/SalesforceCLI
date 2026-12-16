@@ -179,7 +179,7 @@ global with sharing class CallAnchorWebhookService {
       Map<String, Object> values = readPayload();
       Map<String, Object> result = logCall(values);
       // Nothing is created when the call is skipped, so that case is 200 rather than 201.
-      send(result.containsKey('activityId') ? 201 : 200, result);
+      send(result.containsKey('id') ? 201 : 200, result);
     } catch (CallException e) {
       log(ERROR, e.code + ': ' + e.getMessage());
       send(e.status, errorBody(e.code, e.getMessage()));
@@ -359,11 +359,16 @@ global with sharing class CallAnchorWebhookService {
         updateNextFollowUp(recordId, values);
       }
 
+      // The app reads the call Task Id from the top-level "id"; the other Ids sit in
+      // "related_ids". send() writes the keys in this agreed order.
       Map<String, Object> result = new Map<String, Object>{
-        'success' => true,
-        'activityId' => activity.Id,
-        'followUpId' => followUp == null ? null : followUp.Id,
-        'recordId' => recordId
+        'id' => activity.Id,
+        'related_ids' => new Map<String, Object>{
+          'recordId' => recordId,
+          'followUpId' => followUp == null ? null : followUp.Id,
+          'activityId' => activity.Id
+        },
+        'success' => true
       };
       if (recordId == null) {
         result.put(
@@ -994,12 +999,54 @@ global with sharing class CallAnchorWebhookService {
     };
   }
 
+  // Key order the app expects: id, log, related_ids (recordId, followUpId, activityId),
+  // any other keys (message, error), success. JSON.serialize does not keep map order,
+  // so the body is written with JSONGenerator.
+  private static final List<String> RELATED_ID_KEYS = new List<String>{
+    'recordId',
+    'followUpId',
+    'activityId'
+  };
+
   private static void send(Integer status, Map<String, Object> body) {
     RestResponse res = RestContext.response;
     res.statusCode = status;
-    body.put('log', LOG);
     res.addHeader('Content-Type', 'application/json');
-    res.responseBody = Blob.valueOf(JSON.serialize(body));
+
+    JSONGenerator gen = JSON.createGenerator(false);
+    gen.writeStartObject();
+    if (body.containsKey('id')) {
+      writeField(gen, 'id', body.get('id'));
+    }
+    gen.writeObjectField('log', LOG);
+    if (body.containsKey('related_ids')) {
+      Map<String, Object> related = (Map<String, Object>) body.get(
+        'related_ids'
+      );
+      gen.writeFieldName('related_ids');
+      gen.writeStartObject();
+      for (String key : RELATED_ID_KEYS) {
+        writeField(gen, key, related.get(key));
+      }
+      gen.writeEndObject();
+    }
+    for (String key : body.keySet()) {
+      if (key != 'id' && key != 'related_ids' && key != 'success') {
+        writeField(gen, key, body.get(key));
+      }
+    }
+    writeField(gen, 'success', body.get('success'));
+    gen.writeEndObject();
+    res.responseBody = Blob.valueOf(gen.getAsString());
+  }
+
+  // writeObjectField throws on null (e.g. no follow-up Task, no related record).
+  private static void writeField(JSONGenerator gen, String key, Object value) {
+    if (value == null) {
+      gen.writeNullField(key);
+    } else {
+      gen.writeObjectField(key, value);
+    }
   }
 
   private static String text(Object value) {

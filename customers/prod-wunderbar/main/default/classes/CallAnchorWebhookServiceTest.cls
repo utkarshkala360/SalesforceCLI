@@ -198,10 +198,17 @@ private class CallAnchorWebhookServiceTest {
     return post(JSON.serialize(payload));
   }
 
+  // Copies related_ids up to the top level so tests can read recordId, followUpId
+  // and activityId directly. The response shape itself is checked in
+  // logsCallAgainstMatchingOpportunity.
   private static Map<String, Object> body(RestResponse res) {
-    return (Map<String, Object>) JSON.deserializeUntyped(
+    Map<String, Object> result = (Map<String, Object>) JSON.deserializeUntyped(
       res.responseBody.toString()
     );
+    if (result.get('related_ids') instanceof Map<String, Object>) {
+      result.putAll((Map<String, Object>) result.get('related_ids'));
+    }
+    return result;
   }
 
   private static void assertError(
@@ -263,6 +270,32 @@ private class CallAnchorWebhookServiceTest {
     Map<String, Object> result = body(res);
     Assert.areEqual(true, result.get('success'));
     Assert.areEqual(opp.Id, (Id) result.get('recordId'));
+
+    // Agreed contract with the app: top-level "id" is the call Task, key order
+    // id, log, related_ids{recordId, followUpId, activityId}, success.
+    String raw = res.responseBody.toString();
+    Map<String, Object> rawMap = (Map<String, Object>) JSON.deserializeUntyped(
+      raw
+    );
+    Assert.areEqual(result.get('activityId'), rawMap.get('id'));
+    Assert.isFalse(rawMap.containsKey('recordId'), raw);
+    Assert.isFalse(rawMap.containsKey('activityId'), raw);
+    Assert.isTrue(raw.startsWith('{"id":'), raw);
+    List<String> order = new List<String>{
+      '"id":',
+      '"log":',
+      '"related_ids":',
+      '"recordId":',
+      '"followUpId":',
+      '"activityId":',
+      '"success":'
+    };
+    Integer last = -1;
+    for (String key : order) {
+      Integer pos = raw.indexOf(key);
+      Assert.isTrue(pos > last, key + ' out of order in ' + raw);
+      last = pos;
+    }
 
     Task task = taskFor(result.get('activityId'));
     Assert.areEqual(opp.Id, task.WhatId);
