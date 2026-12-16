@@ -1029,13 +1029,13 @@ private class CallAnchorWebServiceTest {
   @isTest
   static void prospectDefaults_passValidationRules() {
     System.runAs(runner()) {
-      // The real defaults must stay Open + CTI (CTI is exempt from PR_country_is_mandatory).
+      // The real defaults must stay Open + CallAnchor.
       System.assertEquals(
         'Open',
         CallAnchorWebService.PROSPECT_DEFAULTS.get('Status__c')
       );
       System.assertEquals(
-        'CTI',
+        'CallAnchor',
         CallAnchorWebService.PROSPECT_DEFAULTS.get('LeadSource__c')
       );
       System.assertNotEquals(
@@ -1090,7 +1090,7 @@ private class CallAnchorWebServiceTest {
         created[0].Status__c,
         'Status comes from PROSPECT_DEFAULTS'
       );
-      System.assertEquals('CTI', created[0].LeadSource__c);
+      System.assertEquals('CallAnchor', created[0].LeadSource__c);
       Map<String, Object> body = (Map<String, Object>) JSON.deserializeUntyped(
         res.responseBody.toString()
       );
