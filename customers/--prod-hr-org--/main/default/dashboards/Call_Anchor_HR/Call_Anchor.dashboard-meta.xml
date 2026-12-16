@@ -116,7 +116,7 @@
                 <indicatorLowColor>#C23934</indicatorLowColor>
                 <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
                 <metricLabel>Period: Date filter</metricLabel>
-                <report>Call_Anchor_HR/CA_HR_Outgoing_Calls_By_Agent</report>
+                <report>Call_Anchor_HR/CA_Outgoing_Calls_by_Agent</report>
                 <showRange>false</showRange>
             </dashboardComponent>
             <rowIndex>0</rowIndex>
@@ -148,7 +148,7 @@
                 <indicatorLowColor>#C23934</indicatorLowColor>
                 <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
                 <metricLabel>Period: Date filter</metricLabel>
-                <report>Call_Anchor_HR/CA_HR_Incoming_Calls_By_Agent</report>
+                <report>Call_Anchor_HR/CA_Incoming_Calls_by_Agent</report>
                 <showRange>false</showRange>
             </dashboardComponent>
             <rowIndex>0</rowIndex>
@@ -180,7 +180,7 @@
                 <indicatorLowColor>#C23934</indicatorLowColor>
                 <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
                 <metricLabel>Period: Date filter</metricLabel>
-                <report>Call_Anchor_HR/CA_HR_Missed_Calls_By_Agent</report>
+                <report>Call_Anchor_HR/CA_Missed_Calls_by_Agent</report>
                 <showRange>false</showRange>
             </dashboardComponent>
             <rowIndex>0</rowIndex>
@@ -212,7 +212,7 @@
                 <indicatorLowColor>#C23934</indicatorLowColor>
                 <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
                 <metricLabel>Period: Date filter</metricLabel>
-                <report>Call_Anchor_HR/CA_HR_Rejected_Calls_By_Agent</report>
+                <report>Call_Anchor_HR/CA_Rejected_Calls_by_Agent</report>
                 <showRange>false</showRange>
             </dashboardComponent>
             <rowIndex>0</rowIndex>
@@ -244,7 +244,7 @@
                 <indicatorLowColor>#C23934</indicatorLowColor>
                 <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
                 <metricLabel>Period: Date filter</metricLabel>
-                <report>Call_Anchor_HR/CA_HR_Total_Talk_Time_Minutes</report>
+                <report>Call_Anchor_HR/CA_Total_Talk_Time_Minutes1</report>
                 <showRange>false</showRange>
             </dashboardComponent>
             <rowIndex>0</rowIndex>
@@ -277,7 +277,7 @@
                 <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
                 <metricLabel>Period: Date filter</metricLabel>
                 <report
-        >Call_Anchor_HR/CA_HR_Avg_Talk_Time_By_Agent_Minutes</report>
+        >Call_Anchor_HR/CA_Avg_Talk_Time_by_Agent_Minutes1</report>
                 <showRange>false</showRange>
             </dashboardComponent>
             <rowIndex>0</rowIndex>
@@ -324,7 +324,7 @@
                 <header
         >Calls by Agent (Outgoing / Incoming / Missed / Rejected)</header>
                 <legendPosition>Right</legendPosition>
-                <report>Call_Anchor_HR/CA_HR_Calls_By_User_And_Date</report>
+                <report>Call_Anchor_HR/CA_Calls_by_Agent_and_Date</report>
                 <showPercentage>false</showPercentage>
                 <showPicturesOnCharts>false</showPicturesOnCharts>
                 <showValues>false</showValues>
@@ -368,7 +368,7 @@
                 </groupingSortProperties>
                 <header>Talk Time by Agent (Minutes)</header>
                 <legendPosition>Bottom</legendPosition>
-                <report>Call_Anchor_HR/CA_HR_Talk_Time_By_Agent_Minutes</report>
+                <report>Call_Anchor_HR/CA_Talk_Time_by_Agent_Minutes1</report>
                 <showPercentage>false</showPercentage>
                 <showPicturesOnCharts>false</showPicturesOnCharts>
                 <showValues>true</showValues>
@@ -415,7 +415,7 @@
                 <header>Average Talk Time by Agent (Minutes)</header>
                 <legendPosition>Bottom</legendPosition>
                 <report
-        >Call_Anchor_HR/CA_HR_Avg_Talk_Time_By_Agent_Minutes</report>
+        >Call_Anchor_HR/CA_Avg_Talk_Time_by_Agent_Minutes1</report>
                 <showPercentage>false</showPercentage>
                 <showPicturesOnCharts>false</showPicturesOnCharts>
                 <showValues>true</showValues>
@@ -465,7 +465,8 @@
                 </groupingSortProperties>
                 <header>Calls by Agent and Duration Band</header>
                 <legendPosition>Right</legendPosition>
-                <report>Call_Anchor_HR/CA_HR_Calls_By_Duration_Band</report>
+                <report
+        >Call_Anchor_HR/CA_Calls_by_Agent_and_Duration_Band</report>
                 <showPercentage>false</showPercentage>
                 <showPicturesOnCharts>false</showPicturesOnCharts>
                 <showValues>false</showValues>
@@ -509,7 +510,7 @@
                 </groupingSortProperties>
                 <header>Outgoing Calls per Day</header>
                 <legendPosition>Bottom</legendPosition>
-                <report>Call_Anchor_HR/CA_HR_Outgoing_Calls_By_Date</report>
+                <report>Call_Anchor_HR/CA_Outgoing_Calls_by_Date1</report>
                 <showPercentage>false</showPercentage>
                 <showPicturesOnCharts>false</showPicturesOnCharts>
                 <showValues>true</showValues>
@@ -553,7 +554,7 @@
                 </groupingSortProperties>
                 <header>Incoming Calls per Day</header>
                 <legendPosition>Bottom</legendPosition>
-                <report>Call_Anchor_HR/CA_HR_Incoming_Calls_By_Date</report>
+                <report>Call_Anchor_HR/CA_Incoming_Calls_by_Date1</report>
                 <showPercentage>false</showPercentage>
                 <showPicturesOnCharts>false</showPicturesOnCharts>
                 <showValues>true</showValues>
@@ -602,7 +603,7 @@
                 </groupingSortProperties>
                 <header>Calls per Week by Type</header>
                 <legendPosition>Bottom</legendPosition>
-                <report>Call_Anchor_HR/CA_HR_Calls_By_Week</report>
+                <report>Call_Anchor_HR/CA_Calls_by_Week_and_Type</report>
                 <showPercentage>false</showPercentage>
                 <showPicturesOnCharts>false</showPicturesOnCharts>
                 <showValues>false</showValues>
@@ -651,7 +652,7 @@
                 </groupingSortProperties>
                 <header>Calls per Month by Type</header>
                 <legendPosition>Bottom</legendPosition>
-                <report>Call_Anchor_HR/CA_HR_Calls_By_Month</report>
+                <report>Call_Anchor_HR/CA_Calls_by_Month_and_Type</report>
                 <showPercentage>false</showPercentage>
                 <showPicturesOnCharts>false</showPicturesOnCharts>
                 <showValues>false</showValues>
@@ -697,7 +698,7 @@
                 </groupingSortProperties>
                 <header>Missed Calls by Agent</header>
                 <legendPosition>Bottom</legendPosition>
-                <report>Call_Anchor_HR/CA_HR_Missed_Calls_By_Agent</report>
+                <report>Call_Anchor_HR/CA_Missed_Calls_by_Agent</report>
                 <showPercentage>false</showPercentage>
                 <showPicturesOnCharts>false</showPicturesOnCharts>
                 <showValues>true</showValues>
@@ -743,7 +744,7 @@
                 </groupingSortProperties>
                 <header>Rejected Calls by Agent</header>
                 <legendPosition>Bottom</legendPosition>
-                <report>Call_Anchor_HR/CA_HR_Rejected_Calls_By_Agent</report>
+                <report>Call_Anchor_HR/CA_Rejected_Calls_by_Agent</report>
                 <showPercentage>false</showPercentage>
                 <showPicturesOnCharts>false</showPicturesOnCharts>
                 <showValues>true</showValues>
@@ -789,7 +790,7 @@
                 </groupingSortProperties>
                 <header>Calls by Call Result</header>
                 <legendPosition>Bottom</legendPosition>
-                <report>Call_Anchor_HR/CA_HR_Calls_By_Call_Result</report>
+                <report>Call_Anchor_HR/CA_Calls_by_Call_Result1</report>
                 <showPercentage>false</showPercentage>
                 <showPicturesOnCharts>false</showPicturesOnCharts>
                 <showValues>true</showValues>
@@ -839,8 +840,7 @@
                 </groupingSortProperties>
                 <header>Call Result by Agent</header>
                 <legendPosition>Right</legendPosition>
-                <report
-        >Call_Anchor_HR/CA_HR_Call_Result_By_User_And_Date</report>
+                <report>Call_Anchor_HR/CA_Call_Result_by_Agent_and_Date</report>
                 <showPercentage>false</showPercentage>
                 <showPicturesOnCharts>false</showPicturesOnCharts>
                 <showValues>false</showValues>

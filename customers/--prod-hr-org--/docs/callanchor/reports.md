@@ -51,3 +51,9 @@ That user can't see Task Due Date, Who, What, Note, Outcome, Meeting date or the
 All 18 reports run. They return 0 rows for that user: none of the prod Call Anchor Tasks are visible to it (no View All Data, and the prod webhook version is unknown because the user can't read Apex).
 
 **Dashboard not deployed.** `dashboards/Call_Anchor_HR/Call_Anchor.dashboard-meta.xml` is ready, but this user gets `INSUFFICIENT_ACCESS: insufficient access rights on cross-reference id` on any dashboard deploy, even a single metric with no filters. An admin can deploy it after changing `runningUser`. Once admins have the fields visible, they may switch the date to Due Date (`DUE_DATE`).
+
+## Update 2026-12-16 (late)
+
+- The mailed reports now also show **Name (Who)** and **Related To (What)** columns. They're hidden for users without field access to them.
+- **Report API names in this org are generated from the label on create** (e.g. `CA_Outgoing_Calls_by_Agent`, `CA_Total_Talk_Time_Minutes1`), not taken from the file name. The repo files now use those org names, so redeploys update the reports in place. A first redeploy under the `CA_HR_*` names created 19 copies; they were deleted (`destructive/2026-12-16-ca-hr-duplicates`).
+- The dashboard isn't deployed: this user can't create dashboards through the Metadata API. A zip for the admin is at `workspace/--prod-hr-org--/callanchor/CallAnchor_HR_Dashboard.zip`. Its running user must be changed to someone who can see all team Tasks.

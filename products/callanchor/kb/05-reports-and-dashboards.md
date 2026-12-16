@@ -241,6 +241,7 @@ Chart widgets that show talk time use `chartSummary` `FORMULA1`. Call counts use
 - Missed/rejected calls go to whichever user the webhook resolves as the owner. If agent phones aren't mapped, they pile up on the default owner. Check `Call_Anchor_Phone_Mapping` before blaming the report.
 - Orgs that also run 360 CTI (`tdc_cti`) may log Call Anchor calls into the CTI fields instead of `Call_Anchor_*` fields (HR Org: `tdc_cti__Source__c = 'Call Anchor'`, `tdc_cti__Call_Type__c`, date on `DUE_DATE`). Filter on the source, never on call type alone, because CTI calls share the field. See `customers/--prod-hr-org--/docs/callanchor/reports.md`.
 - Hidden report/dashboard folders shared to named users: a deploy by a user outside the share list validates the reports but fails the dashboard with `INSUFFICIENT_ACCESS: insufficient access rights on cross-reference id`. Deploy as a user with Manage on the folder.
+- Some orgs (HR Org) give a new report an API name generated from its label, ignoring the file name. After the first deploy, list the org names (`sf org list metadata -m Report --folder <folder>`) and rename the local files to match. Otherwise each redeploy creates duplicates.
 - Managed package (`04-managed-package.md`): reports and dashboards are mandatory there and stay Task-based. If the package moves calls to a custom object, this pack must be rebuilt on that object.
 
 ## Legacy prototype (dev-utkarsh)
