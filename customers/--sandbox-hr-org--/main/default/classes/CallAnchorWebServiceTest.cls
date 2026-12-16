@@ -54,6 +54,10 @@ private class CallAnchorWebServiceTest {
           'tdc_cti__Disposition__c',
           'tdc_cti__Call_From__c',
           'tdc_cti__Called_Number__c',
+          'tdc_cti__Call_Sid__c',
+          'tdc_cti__Source__c',
+          'tdc_cti__Call_Duration__c',
+          'tdc_cti__Recording_URL__c',
           'Outcome__c',
           'Note__c',
           'Meeting_Date_Time__c'
@@ -198,7 +202,12 @@ private class CallAnchorWebServiceTest {
         Outcome__c,
         Note__c,
         Meeting_Date_Time__c,
-        CallObject,
+        tdc_cti__Call_Sid__c,
+        tdc_cti__Source__c,
+        tdc_cti__Call_Duration__c,
+        tdc_cti__Recording_URL__c,
+        Meeting_recording_link__c,
+        CallDurationInSeconds,
         tdc_cti__Call_From__c,
         tdc_cti__Called_Number__c
       FROM Task
@@ -334,9 +343,23 @@ private class CallAnchorWebServiceTest {
       System.assertEquals(con.Id, t.WhoId);
       System.assertEquals(con.AccountId, t.WhatId);
       System.assertEquals('Interested', t.Outcome__c);
-      System.assertEquals('Follow up needed', t.Description);
+      System.assert(
+        t.Description.startsWith(
+          'Follow up needed\n\n--- Call Anchor payload ---\n'
+        ),
+        t.Description
+      );
+      System.assert(
+        t.Description.contains('"id":"c1"'),
+        'Raw payload is kept in Comments'
+      );
       System.assertEquals('Follow up needed', t.Note__c);
-      System.assertEquals('c1', t.CallObject);
+      System.assertEquals('c1', t.tdc_cti__Call_Sid__c);
+      System.assertEquals('Call Anchor', t.tdc_cti__Source__c);
+      System.assertEquals(10, t.CallDurationInSeconds);
+      System.assertEquals('00:10', t.tdc_cti__Call_Duration__c);
+      System.assertEquals('http://rec/c1', t.tdc_cti__Recording_URL__c);
+      System.assertEquals('http://rec/c1', t.Meeting_recording_link__c);
       System.assertEquals(Date.newInstance(2024, 1, 1), t.ActivityDate);
       System.assertEquals(
         Datetime.newInstanceGmt(2024, 1, 5, 9, 0, 0),
@@ -511,7 +534,7 @@ private class CallAnchorWebServiceTest {
       System.assertEquals(200, res.statusCode, res.responseBody.toString());
       Task t = [
         SELECT
-          CallObject,
+          tdc_cti__Call_Sid__c,
           tdc_cti__Call_From__c,
           tdc_cti__Called_Number__c,
           Outcome__c
@@ -519,7 +542,7 @@ private class CallAnchorWebServiceTest {
         WHERE Subject = 'Incoming/No answer'
         LIMIT 1
       ];
-      System.assertEquals('i1', t.CallObject);
+      System.assertEquals('i1', t.tdc_cti__Call_Sid__c);
       System.assertEquals(
         '+91' + CONTACT_PHONE,
         t.tdc_cti__Call_From__c,
@@ -707,14 +730,13 @@ private class CallAnchorWebServiceTest {
           Meeting_recording_link__c,
           tdc_cti__Call_Type__c
         FROM Task
-        WHERE CallObject = 'L1'
+        WHERE tdc_cti__Call_Sid__c = 'L1'
         LIMIT 1
       ];
       System.assertEquals(255, t.Note__c.length());
-      System.assertEquals(
-        400,
-        t.Description.length(),
-        'Full note is kept in Description'
+      System.assert(
+        t.Description.startsWith(longNote + '\n\n--- Call Anchor payload ---'),
+        'Full note is kept in Comments, followed by the payload'
       );
       System.assertEquals(255, t.Meeting_recording_link__c.length());
       System.assertEquals('OutboundCampaig', t.tdc_cti__Call_Type__c);
@@ -748,6 +770,27 @@ private class CallAnchorWebServiceTest {
   // ---------- Null-safe helpers ----------
 
   @isTest
+  static void durationAndCommentsHelpers() {
+    System.runAs(runner()) {
+      System.assertEquals('00:20', CallAnchorWebService.toMinutesSeconds(20));
+      System.assertEquals('01:05', CallAnchorWebService.toMinutesSeconds(65));
+      System.assertEquals('12:00', CallAnchorWebService.toMinutesSeconds(720));
+      System.assertEquals(null, CallAnchorWebService.toMinutesSeconds(null));
+      System.assertEquals(null, CallAnchorWebService.toMinutesSeconds(-1));
+      System.assertEquals(null, CallAnchorWebService.buildComments(null, null));
+      System.assertEquals('n', CallAnchorWebService.buildComments('n', ''));
+      System.assertEquals(
+        '--- Call Anchor payload ---\n{}',
+        CallAnchorWebService.buildComments('', '{}')
+      );
+      System.assertEquals(
+        32000,
+        CallAnchorWebService.buildComments(null, 'x'.repeat(40000)).length()
+      );
+    }
+  }
+
+  @isTest
   static void nullSafeHelpers() {
     System.runAs(runner()) {
       System.assertEquals(null, CallAnchorWebService.toText(null));
@@ -776,7 +819,7 @@ private class CallAnchorWebServiceTest {
       Task t = [
         SELECT Outcome__c, Note__c
         FROM Task
-        WHERE CallObject = 'N1'
+        WHERE tdc_cti__Call_Sid__c = 'N1'
         LIMIT 1
       ];
       System.assertEquals('5', t.Outcome__c);

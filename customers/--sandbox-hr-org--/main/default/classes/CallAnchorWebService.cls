@@ -24,6 +24,9 @@ global with sharing class CallAnchorWebService {
     'DonotRunClearbitOrChatter__c' => true
   };
 
+  private static final String CALL_SOURCE = 'Call Anchor';
+  private static final String PAYLOAD_HEADER = '--- Call Anchor payload ---';
+
   global class CallResponse {
     global Boolean success;
     global String message;
@@ -36,6 +39,7 @@ global with sharing class CallAnchorWebService {
     public String event;
     public Object disposition;
     public Boolean hasRecording;
+    public String rawBody; // request body as received, kept on the Task's Comments (Description)
   }
 
   global class CallData {
@@ -87,6 +91,7 @@ global with sharing class CallAnchorWebService {
           );
         }
         payload.disposition = root.get('disposition');
+        payload.rawBody = req.requestBody.toString();
       } catch (Exception parseEx) {
         res.statusCode = 400;
         res.responseBody = Blob.valueOf('{"error":"malformed payload"}');
@@ -385,14 +390,19 @@ global with sharing class CallAnchorWebService {
       t.ActivityDate = payloadData.call.startedAt != null
         ? payloadData.call.startedAt.date()
         : Date.today();
+      // No Call Anchor-specific Task fields: the call goes into the fields the org's CTI package (tdc_cti) already
+      // uses, so CTI list views, reports and formulas (Activity Type, Recording Link, CALL Duration(in minutes)) work.
       // Values longer than the field are cut to the field length instead of failing the whole Task.
-      t.Meeting_recording_link__c = left(payloadData.call.recordingUrl, 255);
+      t.tdc_cti__Call_Sid__c = left(payloadData.call.id, 50); // "Call Id"
+      t.tdc_cti__Source__c = CALL_SOURCE; // tells Call Anchor calls apart from CTI calls (default "CTI CALL")
       t.tdc_cti__Call_Type__c = left(payloadData.call.callType, 15);
       t.tdc_cti__Disposition__c = left(payloadData.call.dispositionLabel, 255);
       t.CallDurationInSeconds = payloadData.call.durationSeconds;
-      // No Call Anchor-specific Task fields: the call is stored in existing fields only.
-      // CallObject (standard "Call Object Identifier") holds the Call Anchor call id.
-      t.CallObject = left(payloadData.call.id, 255);
+      t.tdc_cti__Call_Duration__c = toMinutesSeconds(
+        payloadData.call.durationSeconds
+      );
+      t.tdc_cti__Recording_URL__c = left(payloadData.call.recordingUrl, 255); // "Recording URL"
+      t.Meeting_recording_link__c = left(payloadData.call.recordingUrl, 255); // clickable link, as in HR prod
       // From/To follow the call direction: the agent dials out on outgoing calls, the caller dials the agent on incoming ones.
       Boolean incoming = isIncoming(payloadData.call.callType);
       t.tdc_cti__Call_From__c = left(
@@ -415,7 +425,7 @@ global with sharing class CallAnchorWebService {
       }
 
       String note = toText(fields.get('note'));
-      t.Description = left(note, 32000);
+      t.Description = buildComments(note, payloadData.rawBody);
       t.Outcome__c = left(toText(fields.get('outcome')), 255);
       t.Note__c = left(note, 255); // full note is kept in Description
 
@@ -445,6 +455,31 @@ global with sharing class CallAnchorWebService {
       );
       return null;
     }
+  }
+
+  // Comments (Description): the agent's note first, then the raw webhook payload for support/debugging.
+  @TestVisible
+  private static String buildComments(String note, String rawBody) {
+    String comments = String.isNotBlank(note) ? note : '';
+    if (String.isNotBlank(rawBody)) {
+      comments +=
+        (comments == '' ? '' : '\n\n') +
+        PAYLOAD_HEADER +
+        '\n' +
+        rawBody;
+    }
+    return comments == '' ? null : comments.left(32000);
+  }
+
+  // tdc_cti__Call_Duration__c is text in MM:SS; the formula "CALL Duration(in minutes)" parses it that way.
+  @TestVisible
+  private static String toMinutesSeconds(Integer seconds) {
+    if (seconds == null || seconds < 0) {
+      return null;
+    }
+    Integer mins = seconds / 60;
+    Integer secs = Math.mod(seconds, 60);
+    return (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs;
   }
 
   // Call Anchor sends "Incoming"/"Outgoing"; "Inbound" is accepted too. Anything else counts as outgoing.
