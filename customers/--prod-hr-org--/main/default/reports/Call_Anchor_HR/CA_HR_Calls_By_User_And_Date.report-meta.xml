@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <aggregates>
+        <calculatedFormula>CALLDURATION:SUM / 60</calculatedFormula>
+        <datatype>number</datatype>
+        <description>Decimal minutes: 1.50 = 1 min 30 s.</description>
+        <developerName>FORMULA1</developerName>
+        <isActive>true</isActive>
+        <isCrossBlock>false</isCrossBlock>
+        <masterLabel>Talk Time (Minutes, decimal)</masterLabel>
+        <scale>2</scale>
+    </aggregates>
+    <columns>
+        <field>SUBJECT</field>
+    </columns>
+    <columns>
+        <field>Activity.tdc_cti__Call_Type__c</field>
+    </columns>
+    <columns>
+        <field>CALLDURATION</field>
+    </columns>
+    <columns>
+        <field>Activity.tdc_cti__Call_Duration__c</field>
+    </columns>
+    <columns>
+        <field>Activity.tdc_cti__Disposition__c</field>
+    </columns>
+    <columns>
+        <field>Activity.tdc_cti__Call_From__c</field>
+    </columns>
+    <columns>
+        <field>Activity.tdc_cti__Called_Number__c</field>
+    </columns>
+    <columns>
+        <field>Activity.tdc_cti__Call_Sid__c</field>
+    </columns>
+    <customDetailFormulas>
+        <calculatedFormula
+    >IF(OR(Activity.tdc_cti__Call_Type__c = "Outgoing", Activity.tdc_cti__Call_Type__c = "Incoming"), Activity.tdc_cti__Call_Type__c &amp; IF(CALLDURATION &gt; 0, " - Connected", " - Not Connected"), Activity.tdc_cti__Call_Type__c)</calculatedFormula>
+        <dataType>Text</dataType>
+        <description
+    >Outgoing/Incoming split into Connected (duration above 0) and Not Connected; Missed and Rejected as sent by the app.</description>
+        <developerName>CDF1</developerName>
+        <label>Activity</label>
+        <scale>0</scale>
+    </customDetailFormulas>
+    <description
+  >Calls per agent per day: Outgoing/Incoming (Connected or Not), Missed, Rejected, with talk minutes. All dates; the dashboard Date filter (Created Date = call logged) sets the period.</description>
+    <filter>
+        <criteriaItems>
+            <column>Activity.tdc_cti__Source__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Call Anchor</value>
+        </criteriaItems>
+    </filter>
+    <format>Matrix</format>
+    <groupingsAcross>
+        <dateGranularity>Day</dateGranularity>
+        <field>CDF1</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsAcross>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>ASSIGNED</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>CREATED_DATE</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>CA - Calls by Agent and Date</name>
+    <params>
+        <name>closed</name>
+        <value>all</value>
+    </params>
+    <params>
+        <name>type</name>
+        <value>t</value>
+    </params>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Activity</reportType>
+    <scope>organization</scope>
+    <showDetails>false</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>CREATED_DATE</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>
