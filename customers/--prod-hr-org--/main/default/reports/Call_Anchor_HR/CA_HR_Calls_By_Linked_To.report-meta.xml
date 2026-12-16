@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>WHO_NAME</field>
+    </columns>
+    <columns>
+        <field>WHAT_NAME</field>
+    </columns>
+    <columns>
+        <field>SUBJECT</field>
+    </columns>
+    <columns>
+        <field>CREATED_DATE</field>
+    </columns>
+    <columns>
+        <field>ASSIGNED</field>
+    </columns>
+    <columns>
+        <field>Activity.tdc_cti__Call_Type__c</field>
+    </columns>
+    <columns>
+        <field>CALLDURATION</field>
+    </columns>
+    <columns>
+        <field>Activity.tdc_cti__Call_Duration__c</field>
+    </columns>
+    <columns>
+        <field>Activity.tdc_cti__Disposition__c</field>
+    </columns>
+    <columns>
+        <field>Activity.tdc_cti__Call_From__c</field>
+    </columns>
+    <columns>
+        <field>Activity.tdc_cti__Called_Number__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Unique</aggregateTypes>
+        <field>Activity.tdc_cti__Call_Sid__c</field>
+    </columns>
+    <customDetailFormulas>
+        <calculatedFormula
+    >IF(NOT(ISBLANK(CONTACT)), "Contact", IF(NOT(ISBLANK(ACCOUNT)), "Account", IF(NOT(ISBLANK(WHAT_NAME)), "Prospect", "Not linked")))</calculatedFormula>
+        <dataType>Text</dataType>
+        <description
+    >Contact when the Task has a Contact, Account when only an Account, Prospect when on a Prospect, otherwise Not linked.</description>
+        <developerName>CDF1</developerName>
+        <label>Linked To</label>
+        <scale>0</scale>
+    </customDetailFormulas>
+    <description
+  >Call Anchor calls by the record the Task is on: Contact, Account or Prospect (unknown callers get a new Prospect). All dates; the dashboard Date filter (Created Date = call logged) sets the period.</description>
+    <filter>
+        <criteriaItems>
+            <column>Activity.tdc_cti__Source__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Call Anchor</value>
+        </criteriaItems>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>CDF1</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>CA - Calls by Linked Record</name>
+    <params>
+        <name>closed</name>
+        <value>all</value>
+    </params>
+    <params>
+        <name>type</name>
+        <value>t</value>
+    </params>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Activity</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>CREATED_DATE</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

@@ -11,6 +11,12 @@
         <scale>2</scale>
     </aggregates>
     <columns>
+        <field>WHO_NAME</field>
+    </columns>
+    <columns>
+        <field>WHAT_NAME</field>
+    </columns>
+    <columns>
         <field>SUBJECT</field>
     </columns>
     <columns>
