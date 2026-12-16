@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>WHO_NAME</field>
+    </columns>
+    <columns>
+        <field>WHAT_NAME</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Unique</aggregateTypes>
+        <field>Activity.Call_Anchor_Call_id__c</field>
+    </columns>
+    <columns>
+        <field>ASSIGNED</field>
+    </columns>
+    <columns>
+        <field>Activity.Call_Anchor_Call_Started_At__c</field>
+    </columns>
+    <columns>
+        <field>Activity.tdc_cti__Call_Type__c</field>
+    </columns>
+    <columns>
+        <field>Activity.tdc_cti__Disposition__c</field>
+    </columns>
+    <customDetailFormulas>
+        <calculatedFormula
+    >IF(NOT(ISBLANK(CONTACT)), &quot;Contact&quot;, IF(NOT(ISBLANK(ACCOUNT)), &quot;Account&quot;, IF(NOT(ISBLANK(WHAT_NAME)), &quot;Prospect&quot;, &quot;Not linked&quot;)))</calculatedFormula>
+        <dataType>Text</dataType>
+        <description
+    >Contact when the Task has a Contact, Account when only an Account, Prospect when on a Prospect, otherwise Not linked.</description>
+        <developerName>CDF1</developerName>
+        <label>Linked To</label>
+        <scale>0</scale>
+    </customDetailFormulas>
+    <description
+  >Call Anchor calls split by the record the call Task is on: Contact, Account or Prospect. Unique Count of Call ID counts calls. All dates; the dashboard Date filter (Call Started At) sets the period.</description>
+    <filter>
+        <criteriaItems>
+            <column>Activity.Call_Anchor_Call_id__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>notEqual</operator>
+            <value />
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>CDF1</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>CA - Calls by Linked Record</name>
+    <params>
+        <name>closed</name>
+        <value>all</value>
+    </params>
+    <params>
+        <name>type</name>
+        <value>t</value>
+    </params>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Activity</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Activity.Call_Anchor_Call_Started_At__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>
