@@ -48,7 +48,11 @@
     </values>
     <values>
         <field>Unlock_Reply_Values__c</field>
-        <value xsi:type="xsd:string">Approve!</value>
+        <value xsi:nil="true" />
+    </values>
+    <values>
+        <field>Require_Button_Reply__c</field>
+        <value xsi:type="xsd:boolean">true</value>
     </values>
     <values>
         <field>Opt_Out_Keywords__c</field>

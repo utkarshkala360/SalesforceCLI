@@ -399,11 +399,11 @@
     </formulas>
     <formulas>
         <description
-    >True when the reply is not an opt-out keyword and (no allow-list is set, or it is in Unlock_Reply_Values__c).</description>
+    >True when the reply is not an opt-out keyword, is a button tap if Require_Button_Reply__c (ContextId set; any button text), and matches Unlock_Reply_Values__c only if that optional list is set.</description>
         <name>fxReplyUnlocks</name>
         <dataType>Boolean</dataType>
         <expression
-    >NOT(CONTAINS(',' &amp; LOWER(BLANKVALUE({!Get_Settings.Opt_Out_Keywords__c}, '')) &amp; ',', ',' &amp; {!fxReplyText} &amp; ',')) &amp;&amp; (ISBLANK({!Get_Settings.Unlock_Reply_Values__c}) || CONTAINS(',' &amp; LOWER({!Get_Settings.Unlock_Reply_Values__c}) &amp; ',', ',' &amp; {!fxReplyText} &amp; ','))</expression>
+    >NOT(CONTAINS(',' &amp; LOWER(BLANKVALUE({!Get_Settings.Opt_Out_Keywords__c}, '')) &amp; ',', ',' &amp; {!fxReplyText} &amp; ',')) &amp;&amp; (NOT({!Get_Settings.Require_Button_Reply__c}) || NOT(ISBLANK({!$Record.tdc_tsw__ContextId__c}))) &amp;&amp; (ISBLANK({!Get_Settings.Unlock_Reply_Values__c}) || CONTAINS(',' &amp; LOWER({!Get_Settings.Unlock_Reply_Values__c}) &amp; ',', ',' &amp; {!fxReplyText} &amp; ','))</expression>
     </formulas>
     <formulas>
         <description

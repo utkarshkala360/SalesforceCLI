@@ -4,11 +4,11 @@
     <length>255</length>
     <required>false</required>
     <description
-  >For the WA Smart Retry flows: comma-separated replies (no spaces around commas, case-insensitive) that re-send the original template, e.g. Approve!. Blank = any reply that isn't an opt-out keyword.</description>
+  >For the WA Smart Retry flows: optional extra filter. Leave blank (recommended) so any button text works. If set: comma-separated replies (no spaces around commas, case-insensitive), and only these re-send the original.</description>
     <externalId>false</externalId>
     <fieldManageability>SubscriberControlled</fieldManageability>
     <inlineHelpText
-  >For the WA Smart Retry flows: comma-separated replies (no spaces around commas, case-insensitive) that re-send the original template, e.g. Approve!. Blank = any reply that isn't an opt-out keyword.</inlineHelpText>
+  >For the WA Smart Retry flows: optional extra filter. Leave blank (recommended) so any button text works. If set: comma-separated replies (no spaces around commas, case-insensitive), and only these re-send the original.</inlineHelpText>
     <label>Unlock Reply Values</label>
     <type>Text</type>
     <unique>false</unique>
