@@ -646,7 +646,7 @@
         </scheduledPaths>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
     <variables>
         <description
     >The Scheduled SMS (re-send of the original, or test fallback) this run creates.</description>

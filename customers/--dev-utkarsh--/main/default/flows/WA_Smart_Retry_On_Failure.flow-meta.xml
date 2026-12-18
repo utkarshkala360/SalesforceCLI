@@ -672,7 +672,7 @@
         </scheduledPaths>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
     <variables>
         <description
     >The Scheduled SMS (retry or utility fallback) this run creates. Creating it is how the SMS App sends.</description>
