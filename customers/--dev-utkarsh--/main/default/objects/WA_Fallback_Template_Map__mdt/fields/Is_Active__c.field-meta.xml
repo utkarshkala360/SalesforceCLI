@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Active__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description
+  >For the WA Smart Retry flows: only active rows are used.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText
+  >For the WA Smart Retry flows: only active rows are used.</inlineHelpText>
+    <label>Active</label>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Test_Keyword__c</fullName>
+    <length>80</length>
+    <required>false</required>
+    <description
+  >For the WA Smart Retry flows: incoming text (case-insensitive) that sends a test utility fallback when test mode is on.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText
+  >For the WA Smart Retry flows: incoming text (case-insensitive) that sends a test utility fallback when test mode is on.</inlineHelpText>
+    <label>Test Keyword</label>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

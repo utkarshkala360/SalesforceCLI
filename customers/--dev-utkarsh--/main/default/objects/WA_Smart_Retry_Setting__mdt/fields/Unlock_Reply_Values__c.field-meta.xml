@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unlock_Reply_Values__c</fullName>
+    <length>255</length>
+    <required>false</required>
+    <description
+  >For the WA Smart Retry flows: comma-separated replies (no spaces around commas, case-insensitive) that re-send the original template, e.g. Approve!. Blank = any reply that isn't an opt-out keyword.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText
+  >For the WA Smart Retry flows: comma-separated replies (no spaces around commas, case-insensitive) that re-send the original template, e.g. Approve!. Blank = any reply that isn't an opt-out keyword.</inlineHelpText>
+    <label>Unlock Reply Values</label>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

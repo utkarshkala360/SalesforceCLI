@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Max_Retries__c</fullName>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <description
+  >For the WA Smart Retry flows: how many times one template is re-sent to one record before the utility fallback. 0 = no retries.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText
+  >For the WA Smart Retry flows: how many times one template is re-sent to one record before the utility fallback. 0 = no retries.</inlineHelpText>
+    <label>Max Retries</label>
+    <type>Number</type>
+</CustomField>

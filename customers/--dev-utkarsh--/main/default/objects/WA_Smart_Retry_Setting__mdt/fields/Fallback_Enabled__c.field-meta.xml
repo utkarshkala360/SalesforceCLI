@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fallback_Enabled__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description
+  >For the WA Smart Retry flows: after the last retry fails, send the utility template mapped in WA Fallback Template Map, and re-send the original when the customer replies.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText
+  >For the WA Smart Retry flows: after the last retry fails, send the utility template mapped in WA Fallback Template Map, and re-send the original when the customer replies.</inlineHelpText>
+    <label>Fallback Enabled</label>
+    <type>Checkbox</type>
+</CustomField>

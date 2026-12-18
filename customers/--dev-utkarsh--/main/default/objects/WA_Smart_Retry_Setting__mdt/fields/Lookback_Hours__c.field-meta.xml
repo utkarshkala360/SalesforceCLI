@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lookback_Hours__c</fullName>
+    <precision>4</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <description
+  >For the WA Smart Retry flows: how far back a failure of the same template to the same record counts as part of one retry chain. Keep it longer than the whole retry span.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText
+  >For the WA Smart Retry flows: how far back a failure of the same template to the same record counts as part of one retry chain. Keep it longer than the whole retry span.</inlineHelpText>
+    <label>Look-back (Hours)</label>
+    <type>Number</type>
+</CustomField>

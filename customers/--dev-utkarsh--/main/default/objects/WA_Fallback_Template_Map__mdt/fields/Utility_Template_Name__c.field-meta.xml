@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Utility_Template_Name__c</fullName>
+    <length>255</length>
+    <required>false</required>
+    <description
+  >For the WA Smart Retry flows: exact Name of the approved utility template to send instead. It should ask for a reply (e.g. a quick-reply button).</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText
+  >For the WA Smart Retry flows: exact Name of the approved utility template to send instead. It should ask for a reply (e.g. a quick-reply button).</inlineHelpText>
+    <label>Utility Template Name</label>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Marketing_Template_Name__c</fullName>
+    <length>255</length>
+    <required>false</required>
+    <description
+  >For the WA Smart Retry flows: exact Name of the marketing template (tdc_tsw__Message_Template__c.Name) that failed.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText
+  >For the WA Smart Retry flows: exact Name of the marketing template (tdc_tsw__Message_Template__c.Name) that failed.</inlineHelpText>
+    <label>Marketing Template Name</label>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

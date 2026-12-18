@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Retryable_Error_Codes__c</fullName>
+    <length>255</length>
+    <required>false</required>
+    <description
+  >For the WA Smart Retry flows: comma-separated Meta error codes that start a retry or fallback, e.g. 131049. Never add codes that can't be delivered (e.g. 131026).</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText
+  >For the WA Smart Retry flows: comma-separated Meta error codes that start a retry or fallback, e.g. 131049. Never add codes that can't be delivered (e.g. 131026).</inlineHelpText>
+    <label>Retryable Error Codes</label>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

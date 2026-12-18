@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomMetadata
+  xmlns="http://soap.sforce.com/2006/04/metadata"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+>
+    <label>Default</label>
+    <protected>false</protected>
+    <values>
+        <field>Is_Enabled__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Retry_Enabled__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Max_Retries__c</field>
+        <value xsi:type="xsd:double">1</value>
+    </values>
+    <values>
+        <field>Retry_Delay_Minutes__c</field>
+        <value xsi:type="xsd:double">1</value>
+    </values>
+    <values>
+        <field>Backoff_Multiplier__c</field>
+        <value xsi:type="xsd:double">1</value>
+    </values>
+    <values>
+        <field>Retryable_Error_Codes__c</field>
+        <value xsi:type="xsd:string">131049</value>
+    </values>
+    <values>
+        <field>Lookback_Hours__c</field>
+        <value xsi:type="xsd:double">24</value>
+    </values>
+    <values>
+        <field>Fallback_Enabled__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Fallback_Delay_Minutes__c</field>
+        <value xsi:type="xsd:double">1</value>
+    </values>
+    <values>
+        <field>Resend_Delay_Minutes__c</field>
+        <value xsi:type="xsd:double">0</value>
+    </values>
+    <values>
+        <field>Unlock_Reply_Values__c</field>
+        <value xsi:type="xsd:string">Approve!</value>
+    </values>
+    <values>
+        <field>Opt_Out_Keywords__c</field>
+        <value xsi:type="xsd:string">stop,unsubscribe,opt out,optout</value>
+    </values>
+    <values>
+        <field>Test_Mode_Enabled__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Test_Keyword__c</field>
+        <value xsi:type="xsd:string">test_utility_fallback</value>
+    </values>
+    <values>
+        <field>Test_Sender_Numbers__c</field>
+        <value xsi:nil="true" />
+    </values>
+    <values>
+        <field>Test_Utility_Template_Name__c</field>
+        <value xsi:type="xsd:string">status_update_v1 • English</value>
+    </values>
+    <values>
+        <field>Test_Marketing_Template_Name__c</field>
+        <value xsi:type="xsd:string">my_first_marketing • English (US)</value>
+    </values>
+</CustomMetadata>
