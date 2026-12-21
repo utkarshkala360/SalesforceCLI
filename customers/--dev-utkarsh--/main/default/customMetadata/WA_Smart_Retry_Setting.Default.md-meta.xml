@@ -27,8 +27,8 @@
         <value xsi:type="xsd:boolean">true</value>
     </values>
     <values>
-        <field>Utility_Template_Name__c</field>
-        <value xsi:type="xsd:string">status_update_v1 • English</value>
+        <field>Utility_Template_Id__c</field>
+        <value xsi:type="xsd:string">a0EdN000003YjU1UAK</value>
     </values>
     <values>
         <field>Unlock_Reply_Values__c</field>

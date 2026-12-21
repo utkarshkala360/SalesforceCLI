@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Utility_Template_Id__c</fullName>
+    <description
+  >For the WA Smart Retry flows: record Id (tdc_tsw__Message_Template__c) of the one approved UTILITY template sent as the fallback for any failed template, and by the test keyword. The template re-sent after the reply is taken from the failed message itself.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText
+  >18-character Id of the approved utility template (SMS Template record) sent as the fallback. Copy it from the template record's URL. Not found = no fallback.</inlineHelpText>
+    <label>Utility Template Id</label>
+    <length>18</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

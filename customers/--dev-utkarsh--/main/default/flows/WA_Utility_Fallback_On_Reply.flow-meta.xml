@@ -448,11 +448,11 @@
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
-            <field>Name</field>
+            <field>Id</field>
             <operator>EqualTo</operator>
             <value>
                 <elementReference
-        >Get_Settings.Utility_Template_Name__c</elementReference>
+        >Get_Settings.Utility_Template_Id__c</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>

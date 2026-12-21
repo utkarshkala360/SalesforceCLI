@@ -322,7 +322,7 @@
         </rules>
     </decisions>
     <description
-  >When an outgoing WhatsApp template fails with a retryable Meta error (settings: WA_Smart_Retry_Setting__mdt.Default), re-sends it up to Max_Retries__c times, Retry_Delay_Hours__c apart, then sends the utility template Utility_Template_Name__c. Runs on the async path so it never rolls back the SMS App save. Pair: WA_Utility_Fallback_On_Reply.</description>
+  >When an outgoing WhatsApp template fails with a retryable Meta error (settings: WA_Smart_Retry_Setting__mdt.Default), re-sends it up to Max_Retries__c times, Retry_Delay_Hours__c apart, then sends the utility template Utility_Template_Id__c. Runs on the async path so it never rolls back the SMS App save. Pair: WA_Utility_Fallback_On_Reply.</description>
     <environments>Default</environments>
     <formulas>
         <description
@@ -540,11 +540,11 @@
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
-            <field>Name</field>
+            <field>Id</field>
             <operator>EqualTo</operator>
             <value>
                 <elementReference
-        >Get_Settings.Utility_Template_Name__c</elementReference>
+        >Get_Settings.Utility_Template_Id__c</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
