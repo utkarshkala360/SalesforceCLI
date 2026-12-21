@@ -13,6 +13,7 @@
         <expandOthers>true</expandOthers>
         <groupingColumn
     >tdc_tsw__Message__c.tdc_tsw__Created_Date__c</groupingColumn>
+        <legendPosition>Right</legendPosition>
         <location>CHART_TOP</location>
         <secondaryGroupingColumn
     >tdc_tsw__Message__c.WA_Message_State__c</secondaryGroupingColumn>
@@ -27,16 +28,19 @@
         <titleSize>18</titleSize>
     </chart>
     <columns>
-        <field>CUST_NAME</field>
+        <field>tdc_tsw__Message__c.tdc_tsw__SMS_Template__c</field>
     </columns>
     <columns>
-        <field>tdc_tsw__Message__c.tdc_tsw__SMS_Template__c</field>
+        <field>CUST_NAME</field>
     </columns>
     <columns>
         <field>tdc_tsw__Message__c.tdc_tsw__ToNumber__c</field>
     </columns>
     <columns>
         <field>tdc_tsw__Message__c.tdc_tsw__Related_Object__c</field>
+    </columns>
+    <columns>
+        <field>CUST_OWNER_NAME</field>
     </columns>
     <columns>
         <field>tdc_tsw__Message__c.tdc_tsw__Error_Code__c</field>
@@ -48,7 +52,7 @@
         <field>tdc_tsw__Message__c.wa_retry_count__c</field>
     </columns>
     <description
-  >Outgoing WhatsApp messages whose final state is a failure, per day (Failed, Failed - fallback sent, Utility fallback: Failed). A message retried and failed 4 times counts once.</description>
+  >Outgoing WhatsApp messages whose final state is a failure, per day, with the rows below. A message retried and failed 4 times counts once.</description>
     <filter>
         <criteriaItems>
             <column>CUST_NAME</column>
@@ -82,7 +86,7 @@
     </params>
     <reportType>CustomEntity$tdc_tsw__Message__c</reportType>
     <scope>organization</scope>
-    <showDetails>false</showDetails>
+    <showDetails>true</showDetails>
     <showGrandTotal>true</showGrandTotal>
     <showSubTotals>true</showSubTotals>
     <timeFrameFilter>

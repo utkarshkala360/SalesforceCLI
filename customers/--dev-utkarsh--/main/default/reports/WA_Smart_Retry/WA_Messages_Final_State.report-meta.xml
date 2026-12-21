@@ -26,19 +26,22 @@
         <titleSize>18</titleSize>
     </chart>
     <columns>
-        <field>CUST_NAME</field>
-    </columns>
-    <columns>
         <field>tdc_tsw__Message__c.tdc_tsw__Created_Date__c</field>
     </columns>
     <columns>
         <field>tdc_tsw__Message__c.tdc_tsw__SMS_Template__c</field>
     </columns>
     <columns>
+        <field>CUST_NAME</field>
+    </columns>
+    <columns>
         <field>tdc_tsw__Message__c.tdc_tsw__ToNumber__c</field>
     </columns>
     <columns>
         <field>tdc_tsw__Message__c.tdc_tsw__Related_Object__c</field>
+    </columns>
+    <columns>
+        <field>CUST_OWNER_NAME</field>
     </columns>
     <columns>
         <field>tdc_tsw__Message__c.tdc_tsw__Error_Code__c</field>
@@ -50,7 +53,7 @@
         <field>tdc_tsw__Message__c.wa_retry_count__c</field>
     </columns>
     <description
-  >Each outgoing WhatsApp message counted once, in its final state. Attempts replaced by a Smart Retry retry or a re-send after reply are excluded, so a message retried 4 times counts once. Last 30 days.</description>
+  >Each outgoing WhatsApp message once, in its final state: attempts replaced by a retry or a re-send are left out. Chart by state, rows below. Change date, template or state in Filters.</description>
     <filter>
         <criteriaItems>
             <column>CUST_NAME</column>
@@ -79,9 +82,11 @@
     </params>
     <reportType>CustomEntity$tdc_tsw__Message__c</reportType>
     <scope>organization</scope>
-    <showDetails>false</showDetails>
+    <showDetails>true</showDetails>
     <showGrandTotal>true</showGrandTotal>
     <showSubTotals>true</showSubTotals>
+    <sortColumn>tdc_tsw__Message__c.tdc_tsw__Created_Date__c</sortColumn>
+    <sortOrder>Desc</sortOrder>
     <timeFrameFilter>
         <dateColumn>tdc_tsw__Message__c.tdc_tsw__Created_Date__c</dateColumn>
         <interval>INTERVAL_LAST30</interval>
