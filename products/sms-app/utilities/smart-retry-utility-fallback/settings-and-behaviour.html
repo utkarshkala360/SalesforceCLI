@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WA Smart Retry settings</title>
+<meta name="claude:search" content="Reference for the eight Custom Metadata settings that control the WhatsApp Smart Retry and Utility Fallback flows of the 360 SMS App on Salesforce, what is fixed in the flows, every exit of each flow, and the reports that count each message once in its final state, with links. A metro-line diagram shows a message going from failure through retry, utility fallback and re-send, with a retry-timing calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111418,#e8ebf0);--mute:light-dark(#525a66,#9aa3b2);--rule:light-dark(#dde1e7,#2a313c);--panel:light-dark(#f4f6f9,#161b23);
+--red:#e6261f;--blue:light-dark(#0a5cff,#4d8bff);--amber:#ffb400;--green:light-dark(#00a05a,#2fc27f);--black:light-dark(#111418,#e8ebf0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;margin:0 0 10px}
+h3{font-size:19px;margin:26px 0 8px}
+p{max-width:70ch;margin:0 0 12px}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:62ch}
+.mute{color:var(--mute)}
+code{font:600 .9em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;background:var(--panel);padding:1px 5px;border-radius:4px}
+a{color:var(--blue)}
+pre,.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:6px;padding-block:10px;border-block:1px solid var(--rule);background:var(--bg)}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;padding:10px 12px;border-radius:999px;font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--panel)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* metro line */
+.metro{list-style:none;margin:30px 0 8px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.metro li{position:relative;padding-top:46px;padding-right:12px}
+.metro li::before{content:"";position:absolute;top:13px;left:0;right:0;height:10px;background:var(--c)}
+.metro li:last-child::before{right:auto;width:22px}
+.metro li::after{content:"";position:absolute;top:4px;left:0;width:28px;height:28px;border-radius:50%;background:var(--bg);border:6px solid var(--c)}
+.metro b{display:block;font-size:18px;line-height:1.2}
+.metro span{display:block;font-size:15px;color:var(--mute);margin-top:4px}
+.metro small{display:block;margin-top:10px;font-size:14px;font-weight:600;color:var(--red);padding-left:10px;border-left:3px solid var(--red)}
+@media(max-width:860px){.metro{grid-template-columns:1fr}.metro li{padding:0 0 26px 48px}.metro li::before{top:0;bottom:0;left:9px;right:auto;width:10px;height:auto}.metro li:last-child::before{display:none}.metro li::after{top:0}}
+
+.must{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0;margin-top:26px;border-top:3px solid var(--black)}
+.must div{padding:14px 18px 14px 0;border-bottom:1px solid var(--rule)}
+.must strong{display:block;font-size:15px;color:var(--mute);font-weight:600}
+.must p{margin:4px 0 0;font-size:17px}
+
+.panelband{background:var(--panel)}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0 0;display:grid;gap:0}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+ol.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:800;border-bottom:3px solid var(--black);padding:8px 10px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+td:first-child b{display:block}
+tr.grp td{border-bottom:0;padding-top:22px;font-weight:800;font-size:16px}
+tr.grp td span{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px;background:var(--c)}
+.val{font-weight:800;white-space:nowrap}
+.on{color:var(--green)}
+.warn{color:var(--red);font-weight:600}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:20px;align-items:start}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+.calc label{display:block;font-weight:600;margin:0 0 4px;font-size:15px}
+.calc .f{margin-bottom:14px}
+.calc input[type=number]{width:100%;font:16px Figtree,system-ui,sans-serif;padding:10px 12px;min-height:44px;border:2px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+.calc .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}
+.calc .chk input{width:22px;height:22px;accent-color:var(--blue)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.tl .bar{height:14px;border-radius:7px;background:var(--c);min-width:6px}
+.tl .t{font-weight:800;white-space:nowrap}
+.tl li.end{grid-template-columns:1fr;font-weight:600}
+@media(max-width:520px){.tl li{grid-template-columns:minmax(0,1fr) auto}.tl .bar{grid-column:1/-1;grid-row:2}}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,4vw,48px)}
+ul.stop{list-style:none;padding:0;margin:8px 0 0}
+ul.stop li{padding:10px 0 10px 26px;border-bottom:1px solid var(--rule);position:relative}
+ul.stop li::before{content:"";position:absolute;left:0;top:17px;width:12px;height:12px;border-radius:50%;background:var(--c,var(--red))}
+.big{font-size:clamp(20px,2.2vw,26px);font-weight:800;line-height:1.25;max-width:40ch;margin:0 0 12px}
+.rulebox{border-left:6px solid var(--amber);padding:4px 0 4px 18px;margin:18px 0}
+footer{border-top:1px solid var(--rule)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack tr.grp{border:0}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack tr.grp td{padding-inline-start:0}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack tr.grp td::before{display:none}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>WA Smart Retry settings</h1>
+<p class="lede">Eight settings on one Custom Metadata record, <code>WA_Smart_Retry_Setting.Default</code>, control the retry and fallback. Everything else is fixed in the two flows. Change a value in Setup and the next failed or incoming message uses it, with no new flow version.</p>
+
+<ol class="metro" aria-label="How one message moves through the flows">
+<li style="--c:var(--black)"><b>Template send fails</b><span>Outgoing SMS History turns <code>failed</code> with a retryable code, such as 131049.</span><small>Code not in the list: nothing happens</small></li>
+<li style="--c:var(--blue)"><b>Retry the same template</b><span>Up to <b style="display:inline;font-size:inherit">Max Retries</b> times, <b style="display:inline;font-size:inherit">Retry Delay (Hours)</b> after each failure.</span><small>Max Retries 0: go straight to the fallback</small></li>
+<li style="--c:var(--amber)"><b>Utility fallback</b><span>The one utility template goes out 1 minute after the last failure.</span><small>A fallback that fails is never retried</small></li>
+<li style="--c:var(--green)"><b>Customer replies</b><span>Any reply, typed or a button tap, whatever the label.</span><small>Stop, Unsubscribe, Cancel (SMS App keywords): no re-send</small></li>
+<li style="--c:var(--green)"><b>Original re-sent</b><span>The template that failed goes out again immediately, once.</span></li>
+</ol>
+
+<div class="must">
+<div><strong>Where</strong><p>Setup → Custom Metadata Types → WA Smart Retry Setting → Manage Records → <b>Default</b> → Edit</p></div>
+<div><strong>Switch off</strong><p>Deactivate the two flows. There is no master switch.</p></div>
+<div><strong>State in Utkarsh - Dev (2026-12-21)</strong><p>Both flows <b class="on">Active</b>, test numbers <b class="warn">empty</b>, reports live</p></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll band" style="padding-block:10px" aria-label="Sections">
+<a href="#edit">Where to edit</a><a href="#settings">Settings</a><a href="#fixed">Fixed behaviour</a><a href="#timing">Retry timing</a><a href="#guards">When flows stop</a><a href="#reports">Reports</a><a href="#writes">Fields written</a><a href="#send">Send timing rule</a><a href="#gotchas">Gotchas</a>
+</nav>
+
+<section class="band panelband" id="edit">
+<div class="wrap">
+<h2>Edit settings in Setup, then sync the repo</h2>
+<p>The type is Subscriber Controlled, so admins can edit the record in production without a deploy.</p>
+<ol class="steps">
+<li><div><b>Open the type.</b> Setup → Quick Find “Custom Metadata Types” → <b>WA Smart Retry Setting</b> → Manage Records.</div></li>
+<li><div><b>Edit the Default record.</b> The flows read only the record named <code>Default</code>. Hover the ⓘ next to a field for its help text.</div></li>
+<li><div><b>Save.</b> The change applies to the next message the flows process. Sends already scheduled keep the time they were given.</div></li>
+<li><div><b>Bring the repo back in line.</b> Retrieve the record into <code>customers/&lt;customer&gt;/main/default/customMetadata/</code>, then publish it:<br><code>node scripts/sync/repo-sync.mjs publish customers/&lt;customer&gt;/main/default/customMetadata -m "retrieve(&lt;customer&gt;): smart retry settings"</code></div></li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="settings">
+<div class="wrap">
+<h2>WA Smart Retry Setting: 8 fields on one record</h2>
+<p>Values shown are the Utkarsh - Dev <code>Default</code> record.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Field</th><th>Type</th><th>Dev value</th><th>What it does</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<div class="rulebox">
+<p><b>Lists.</b> Comma-separated, no spaces around commas. Reply matching is case-insensitive and against the <b>whole</b> reply, trimmed. Error codes may have spaces.</p>
+</div>
+</div>
+</section>
+
+<section class="band panelband" id="fixed">
+<div class="wrap">
+<h2>Fixed in the flows: not settings, on purpose</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Behaviour</th><th>Value</th><th>Why</th></tr></thead>
+<tbody id="frows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="timing">
+<div class="wrap">
+<h2>Retry timing: each wait starts when the previous attempt fails</h2>
+<p>Every retry waits <code>Retry Delay (Hours)</code>, at least 1 hour. The fallback goes 1 minute after the last failure. The async path adds a few seconds to a minute on top. Try values:</p>
+<div class="calc">
+<form id="calcf" autocomplete="off">
+<div class="f"><label for="cMax">Max Retries</label><input type="number" id="cMax" min="0" max="48" step="1" value="24"></div>
+<div class="f"><label for="cDelay">Retry Delay (hours)</label><input type="number" id="cDelay" min="1" step="1" value="1"></div>
+<div class="f"><label for="cLb">Look-back (hours)</label><input type="number" id="cLb" min="1" step="1" value="24"></div>
+<div class="f"><label class="chk"><input type="checkbox" id="cFbOn" checked> Fallback enabled</label></div>
+</form>
+<div>
+<p class="big" id="calcSum">With these settings, a failed send gets 24 retries, then the utility fallback.</p>
+<ul class="tl" id="tl" aria-live="polite"></ul>
+<p class="mute" style="margin-top:12px">Starts with the values in Utkarsh - Dev. Assumes every attempt fails with a retryable code.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band panelband" id="guards">
+<div class="wrap">
+<h2>When the flows stop: every exit, in order</h2>
+<div class="cols">
+<div>
+<h3>WA Smart Retry - On Failed Message</h3>
+<p class="mute">Runs when an Outgoing SMS History is updated to <code>failed</code> with an error code (only on the update that makes it match), on the async path outside the package's save.</p>
+<ul class="stop" id="stopA"></ul>
+</div>
+<div>
+<h3>WA Smart Retry - Utility Fallback Reply</h3>
+<p class="mute">Runs when an Incoming SMS History is created, on the async path.</p>
+<ul class="stop" id="stopB"></ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="reports">
+<div class="wrap">
+<h2>Reports count each message once, in its final state</h2>
+<p>Every retry, fallback and re-send is its own SMS History row. The SMS App's managed reports count them all, so a message that failed 4 times shows 4 failures. 11 of those 20 reports also filter Channel = SMS and show nothing for WhatsApp. Our reports use the formula <code>WA_Message_State__c</code> and leave out the attempts a later row replaced.</p>
+<div class="cols" style="margin-top:18px">
+<div>
+<h3>Reports in Utkarsh - Dev</h3>
+<ul class="stop" id="reportList" style="--c:var(--blue)"></ul>
+<p class="mute">Folder: <a href="https://utkarshkala-dev-ed.develop.lightning.force.com/lightning/r/ReportFolder/00ldN00000CibRZQAZ/view">WA Smart Retry</a>. Links work for Utkarsh - Dev only; report Ids differ per org. Users need the permission set <code>WA_Smart_Retry_Reports</code> to see the fields.</p>
+</div>
+<div>
+<h3>WA Message State values</h3>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Value</th><th>Counted?</th><th>Meaning</th></tr></thead>
+<tbody id="srows"></tbody>
+</table>
+</div>
+</div>
+</div>
+<p class="big" style="margin-top:22px">Check on 2026-12-21: 2 real failures, each retried once and failed again, are 4 failed rows. The final-state reports show 2 Failed.</p>
+</div>
+</section>
+
+<section class="band panelband" id="writes">
+<div class="wrap">
+<h2>Fields the flows write: the audit trail per message</h2>
+<p>The flows reuse the <code>wa_*</code> fields from the prototype. <code>WA_Message_State__c</code> is computed from them.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Field</th><th>Object</th><th>Set by</th><th>Meaning</th></tr></thead>
+<tbody id="wrows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="send">
+<div class="wrap">
+<h2>The fallback must be scheduled; the re-send goes immediately</h2>
+<p class="big">A Scheduled SMS with both date fields blank is sent right away and then <span class="warn">deleted by the package</span>. With both set, even only 1 minute ahead, the record is kept.</p>
+<p>The reply flow finds the fallback through Incoming → replied Outgoing → its Scheduled SMS. If that Scheduled SMS were deleted, the reply couldn't be matched, so the fallback is always scheduled 1 minute ahead and retries at least 1 hour ahead. The flows set <code>tdc_tsw__Scheduled_Time__c</code> and <code>tdc_tsw__Next_SMS_Send_Date__c</code> to the same time; the package truncates it to the minute.</p>
+<p>The re-send after the reply goes out immediately, inside the 24-hour window the reply opens. Its Scheduled SMS is deleted, which is fine because nothing has to match it later; its SMS History row still shows the outcome.</p>
+</div>
+</section>
+
+<section class="band panelband" id="gotchas">
+<div class="wrap">
+<h2>Gotchas before changing values</h2>
+<ul class="stop" id="gotchaList" style="--c:var(--amber)"></ul>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap mute">
+<p>Source: the deployed metadata in <code>customers/--dev-utkarsh--/main/default/</code>: flows <code>WA_Smart_Retry_On_Failure</code> (v3) and <code>WA_Utility_Fallback_On_Reply</code> (v4), type <code>WA_Smart_Retry_Setting__mdt</code>, formula <code>WA_Message_State__c</code>, reports in <code>reports/WA_Smart_Retry</code>, permission set <code>WA_Smart_Retry_Reports</code>. Full KB: <code>products/sms-app/utilities/smart-retry-utility-fallback/</code>, page 06. The fallback, reply and re-send haven't yet run end to end on this version.</p>
+</div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const groups=[
+ {g:'Retry',c:'var(--blue)',f:[
+  ['Max Retries','Max_Retries__c','Number(3,0)','24 <span class="mute">(dev testing; was 1)</span>','Retries of the same template to the same record before the fallback. 0 = no retries, straight to the fallback.'],
+  ['Retry Delay (Hours)','Retry_Delay_Hours__c','Number(4,0)','1','Hours after each failure before the next retry. Minimum 1; blank = 1. Same wait for every retry.'],
+  ['Retryable Error Codes','Retryable_Error_Codes__c','Text 255','131049','Meta error codes that start a retry or fallback. 131049 is the per-user marketing limit. <span class="warn">Never add 131026 (undeliverable): it caused the 180-send loop of 2026-09-02.</span>'],
+  ['Look-back (Hours)','Lookback_Hours__c','Number(4,0)','24','How far back to look for the previous failure of the same template to the same record. Each failure links only to the one before it, so it must be longer than Retry Delay (Hours). Within this window after a chain fell back, the same template to that record isn\u2019t retried again. Blank = 24.']]},
+ {g:'Fallback',c:'var(--amber)',f:[
+  ['Fallback Enabled','Fallback_Enabled__c','Checkbox','true','When retries run out, send the utility template. Off = the chain ends.'],
+  ['Utility Template Id','Utility_Template_Id__c','Text 18','a0EdN000003YjU1UAK','Id of the one approved utility template (dev: status_update_v1 • English), used for every failed template and the test keyword. Ids differ per org: set it in each org. Not found = no fallback.']]},
+ {g:'Reply',c:'var(--green)',f:[
+  ['Unlock Reply Values','Unlock_Reply_Values__c','Text 255','<span class="mute">blank</span>','Optional filter on the reply text. Blank = any reply, typed or a button tap with any label, re-sends the original. If set, only these replies do.']]},
+ {g:'Testing',c:'var(--red)',f:[
+  ['Test Sender Numbers','Test_Sender_Numbers__c','Text 255','<span class="warn">blank</span>','WhatsApp numbers allowed to send the keyword test_utility_fallback, with country code, + optional. Blank = testing off.']]}
+];
+document.getElementById('rows').innerHTML=groups.map(g=>`<tr class="grp"><td colspan="4" style="--c:${g.c}"><span></span>${g.g}</td></tr>`+g.f.map(r=>`<tr><td><b>${r[0]}</b><code>${r[1]}</code></td><td>${r[2]}</td><td class="val${r[3]==='true'?' on':''}">${r[3]}</td><td>${r[4]}</td></tr>`).join('')).join('');
+
+const fixed=[
+ ['Fallback send time','1 minute after the last failure','Must be a scheduled send, or the package deletes the Scheduled SMS and the reply can’t be matched.'],
+ ['Re-send of the original','Immediately after the reply','The reply opens the 24-hour window. If the re-send fails again, the chain already fell back, so it stops.'],
+ ['Which template is re-sent','The one that failed','Taken from the failed message and stored on the fallback’s Scheduled SMS. No mapping table.'],
+ ['Unsubscribe check','SMS App keywords','SMS Setting records of type Unsubscribe (dev: Stop, Unsubscribe, Cancel). Add keywords in the SMS App.'],
+ ['Test keyword','test_utility_fallback','Only from numbers in Test Sender Numbers. Sends the utility template a minute later; replying re-sends the last non-utility template sent to that record.'],
+ ['Fallbacks per chain','One','Same record and template within Look-back.'],
+ ['Re-sends per fallback','One','The original failure is marked processed.']
+];
+document.getElementById('frows').innerHTML=fixed.map(r=>`<tr><td><b>${r[0]}</b></td><td class="val">${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const stopA=[
+ ['Settings record Default missing, or error code not in Retryable Error Codes','var(--black)'],
+ ['The failed message was itself a utility fallback (its Scheduled SMS has wa_is_utility_fallback__c). Never retried, never falls back again.','var(--amber)'],
+ ['The previous failure of this template to this record (within Look-back) already started a fallback: one fallback per chain','var(--amber)'],
+ ['Retries so far &lt; Max Retries → <b>schedule a retry</b> Retry Delay (Hours) later','var(--blue)'],
+ ['Otherwise, Fallback Enabled and the Utility Template Id exists → <b>schedule the fallback</b> 1 minute later','var(--amber)'],
+ ['Otherwise → chain ends','var(--red)']
+];
+const stopB=[
+ ['Settings record Default missing','var(--black)'],
+ ['Text is test_utility_fallback from a number in Test Sender Numbers → <b>schedule a test fallback</b>','var(--red)'],
+ ['The replied-to message was not sent by a fallback Scheduled SMS','var(--amber)'],
+ ['Reply is an SMS App unsubscribe keyword, or isn’t in Unlock Reply Values (only when that list is set)','var(--green)'],
+ ['Original failure already marked processed: the original is re-sent only once','var(--green)'],
+ ['Otherwise → <b>re-send the original template immediately</b> and mark the original failure processed','var(--green)']
+];
+const li=a=>a.map(([t,c])=>`<li style="--c:${c}">${t}</li>`).join('');
+document.getElementById('stopA').innerHTML=li(stopA);
+document.getElementById('stopB').innerHTML=li(stopB);
+
+const base='https://utkarshkala-dev-ed.develop.lightning.force.com/lightning/r/Report/';
+const reports=[
+ ['00OdN00000DCheQUAT','WhatsApp messages - final state','Each outgoing message once, by final state (donut). Leaves out Retried and Re-sent after reply.'],
+ ['00OdN00000DChePUAT','WhatsApp failures per day - final state','States containing “Failed”, per day. 4 failed attempts = 1. Replaces Failed SMS Per Day for WhatsApp.'],
+ ['00OdN00000DCheRUAT','Smart Retry - all attempts by state','Every outgoing row, replaced attempts included: retry and fallback traffic. Don’t use it to count messages.']
+];
+document.getElementById('reportList').innerHTML=reports.map(r=>`<li><a href="${base}${r[0]}/view"><b>${r[1]}</b></a><br>${r[2]}</li>`).join('');
+
+const states=[
+ ['Retried','No','This attempt failed and a retry followed'],
+ ['Re-sent after reply','No','Failed, fallback sent, customer replied, original re-sent'],
+ ['Failed - fallback sent','Yes','Utility fallback sent, no reply yet'],
+ ['Utility fallback: Read / Delivered / Sent / Failed','Yes','The fallback message itself'],
+ ['Read / Delivered / Sent / Failed','Yes','Any other outgoing message. Any error code = Failed, including status Send with error 131056.'],
+ ['Incoming','—','A reply']
+];
+document.getElementById('srows').innerHTML=states.map(r=>`<tr><td><b>${r[0]}</b></td><td class="val${r[1]==='Yes'?' on':''}">${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const writes=[
+ ['wa_retry_count__c','SMS History','Retry flow','Retry number this failure started (1, 2, …). The next failure reads it to count the chain.'],
+ ['wa_retry_scheduled__c','SMS History','Retry flow','True when a retry was scheduled from this failure. Makes the state Retried.'],
+ ['wa_utility_fallback_initiated__c','SMS History','Retry flow','True when a fallback was sent from this failure. Blocks a second fallback in the chain.'],
+ ['wa_utility_fallback_processed__c','SMS History','Reply flow','True once the customer replied and the original was re-sent. Blocks a second re-send. Not set for test fallbacks.'],
+ ['wa_is_utility_fallback__c','Scheduled SMS','Both flows','Marks the send as a utility fallback. Stops retries of fallbacks and lets replies be matched.'],
+ ['wa_utility_fallback_source__c','Scheduled SMS','Retry flow','The failed SMS History that caused the fallback.'],
+ ['wa_utility_fallback_template__c','Scheduled SMS','Both flows','The template to re-send when the customer replies.']
+];
+document.getElementById('wrows').innerHTML=writes.map(r=>`<tr><td><code>${r[0]}</code></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+
+const gotchas=[
+ '<b>Any reply re-sends.</b> With Unlock Reply Values blank, “ok”, “thanks” or a button tap all re-send the original. Only the SMS App unsubscribe keywords stop it, and only as the whole reply: “Stop” is blocked, “stop please” isn’t.',
+ '<b>Utility Template Id is per org.</b> Copy it from the template record in each org. A wrong Id means a silent skip: no fallback, no error.',
+ '<b>Test numbers use a “contains” match.</b> A short entry like <code>91</code> matches almost everyone. Enter full numbers.',
+ '<b>Look-back must be longer than Retry Delay.</b> Otherwise each failure misses the one before it, counts from 0 again and keeps retrying forever.',
+ '<b>Waiting retries vanish from the final-state count.</b> For up to Retry Delay (Hours), the first attempt is Retried and the retry’s row doesn’t exist yet.',
+ '<b>Report users need the permission set.</b> WA_Smart_Retry_Reports grants read on the wa_* fields and the state; without it even admins see blanks.',
+ '<b>Changing values mid-chain.</b> Sends already scheduled keep their time. New values apply from the next failure or reply.',
+ '<b>Stuck sends exist.</b> 13 Scheduled SMS in Utkarsh - Dev have blank Status and a send date still set (cause unknown). If a retry never arrives, check its Status.'
+];
+document.getElementById('gotchaList').innerHTML=gotchas.map(g=>`<li>${g}</li>`).join('');
+
+const $=id=>document.getElementById(id);
+const num=(id,d)=>{const v=parseFloat($(id).value);return isNaN(v)?d:v};
+const fmt=h=>h<1?`${Math.round(h*60)} min`:h<48?`${+h.toFixed(2)} h`:`${+(h/24).toFixed(1)} d`;
+function draw(){
+ const fOn=$('cFbOn').checked;
+ const max=Math.max(0,Math.floor(num('cMax',0))),d=Math.max(1,num('cDelay',1)),lb=num('cLb',24);
+ const steps=[];let total=0;
+ for(let n=0;n<Math.min(max,48);n++){total+=d;steps.push({l:`Retry ${n+1}`,w:d,c:'var(--blue)',t:total})}
+ if(fOn){const fb=1/60;total+=fb;steps.push({l:'Utility fallback',w:fb,c:'var(--amber)',t:total})}
+ const big=Math.max(1,...steps.map(s=>s.w));
+ const rows=steps.map(s=>`<li><span>${s.l} <span class="mute">· waits ${esc(fmt(s.w))}</span></span><span class="bar" style="--c:${s.c};width:${Math.max(4,s.w/big*100)}%"></span><span class="t">+${esc(fmt(s.t))}</span></li>`);
+ rows.push(`<li class="end">${fOn?'Then waits for the customer’s reply.':'<span class="warn">Then the chain ends: no fallback.</span>'}</li>`);
+ $('tl').innerHTML=rows.join('');
+ const nR=Math.min(max,48);
+ let t=!steps.length?'With these settings, a failed send gets nothing: no retries and the fallback is off.':`A failed send gets ${nR} ${nR===1?'retry':'retries'}${fOn?', then the utility fallback':' and no fallback'}: about ${fmt(total)} from the first failure${fOn?' to the fallback':''}.`;
+ if(nR>0&&d>=lb)t+=' Retry Delay is as long as Look-back or longer, so each failure misses the one before it and the chain never ends: raise Look-back (Hours).';
+ $('calcSum').textContent=t;
+}
+$('calcf').addEventListener('input',draw);
+$('calcf').addEventListener('change',draw);
+$('calcf').addEventListener('submit',e=>e.preventDefault());
+draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

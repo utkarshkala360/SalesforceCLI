@@ -18,5 +18,10 @@ A managed package for SMS and WhatsApp messaging from Salesforce: sending, messa
 | --- | --- |
 | [`kb/01-access-debug.md`](kb/01-access-debug.md) | "User can't see the SMS/WhatsApp report or app": checklist and fix |
 | [`kb/02-design-notes.md`](kb/02-design-notes.md) | What we tried around the package (Wunderbar "Source Name") and why it was rolled back |
+| [`kb/03-scheduled-sms-send-timing.md`](kb/03-scheduled-sms-send-timing.md) | Sending from automation: a dateless Scheduled SMS sends immediately and is **deleted**; with `Scheduled_Time__c` + `Next_SMS_Send_Date__c` it's kept and linked. Also: `ContextId__c` marks a button-tap reply |
+
+## Utilities (our add-ons around the package)
+
+See [`utilities/README.md`](utilities/README.md). Current: [Smart Retry + Utility Fallback](utilities/smart-retry-utility-fallback/README.md) for WhatsApp error 131049 (prototype in `--dev-utkarsh--`; it has an open clash with the "no code inside package saves" rule).
 
 Report XML gotchas for custom report types are in `products/callanchor/kb/03-troubleshooting.md`. They apply to SMS History reports too.
