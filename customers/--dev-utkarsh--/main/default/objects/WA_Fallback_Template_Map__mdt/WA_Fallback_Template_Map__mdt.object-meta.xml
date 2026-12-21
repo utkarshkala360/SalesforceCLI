@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description
-  >For the WA Smart Retry flows: which approved UTILITY template to send when a MARKETING template keeps failing. Matched by template Name. A marketing template with no active row gets no fallback.</description>
-    <label>WA Fallback Template Map</label>
-    <pluralLabel>WA Fallback Template Maps</pluralLabel>
-    <visibility>Public</visibility>
-</CustomObject>
