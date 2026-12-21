@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WA_Message_State__c</fullName>
+    <description
+  >For WA Smart Retry reports: state of this SMS History row, computed from the wa_* fields the Smart Retry flows write. Retried and Re-sent after reply mark attempts that a later row replaced; filter them out to count each message once in its final state (Read, Delivered, Sent, Failed, Failed - fallback sent, Utility fallback: ...). Incoming for replies.</description>
+    <externalId>false</externalId>
+    <formula>IF(Name = "Incoming", "Incoming",
+IF(wa_retry_scheduled__c, "Retried",
+IF(AND(wa_utility_fallback_initiated__c, wa_utility_fallback_processed__c), "Re-sent after reply",
+IF(tdc_tsw__Scheduled_SMS__r.wa_is_utility_fallback__c, "Utility fallback: " &amp; IF(AND(tdc_tsw__Delivered__c, tdc_tsw__Read__c), "Read", IF(tdc_tsw__Delivered__c, "Delivered", IF(OR(LOWER(tdc_tsw__Status__c) = "failed", NOT(ISBLANK(tdc_tsw__Error_Code__c))), "Failed", "Sent"))),
+IF(wa_utility_fallback_initiated__c, "Failed - fallback sent", IF(AND(tdc_tsw__Delivered__c, tdc_tsw__Read__c), "Read", IF(tdc_tsw__Delivered__c, "Delivered", IF(OR(LOWER(tdc_tsw__Status__c) = "failed", NOT(ISBLANK(tdc_tsw__Error_Code__c))), "Failed", "Sent"))))))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>WA Message State</label>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>
