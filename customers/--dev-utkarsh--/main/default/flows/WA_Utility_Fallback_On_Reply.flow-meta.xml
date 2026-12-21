@@ -81,8 +81,7 @@
       >ssToSend.tdc_tsw__SMS_Template__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference
-        >Get_Test_Utility_Template.Id</elementReference>
+                <elementReference>Get_Utility_Template.Id</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -115,7 +114,7 @@
             <operator>Assign</operator>
             <value>
                 <elementReference
-        >Get_Test_Marketing_Template.Id</elementReference>
+        >Get_Last_Marketing_Send.tdc_tsw__SMS_Template__c</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -124,7 +123,7 @@
     </assignments>
     <assignments>
         <name>Assign_Resend_Template</name>
-        <label>Set original template</label>
+        <label>Set original template (sent immediately)</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
@@ -137,42 +136,19 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Check_Resend_Delay</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>Assign_Resend_Time</name>
-        <label>Set re-send time</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignmentItems>
-            <assignToReference
-      >ssToSend.tdc_tsw__Scheduled_Time__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>fxResendTime</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference
-      >ssToSend.tdc_tsw__Next_SMS_Send_Date__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>fxResendTime</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
             <targetReference>Create_Resend</targetReference>
         </connector>
     </assignments>
     <decisions>
-        <name>Check_Enabled</name>
-        <label>Enabled?</label>
+        <description
+    >To switch the feature off, deactivate this flow.</description>
+        <name>Check_Settings_Found</name>
+        <label>Settings found?</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
-        <defaultConnectorLabel>Off</defaultConnectorLabel>
+        <defaultConnectorLabel>Missing</defaultConnectorLabel>
         <rules>
-            <name>Enabled</name>
+            <name>Settings_Found</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>Get_Settings</leftValueReference>
@@ -181,18 +157,10 @@
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
-            <conditions>
-                <leftValueReference
-        >Get_Settings.Is_Enabled__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
             <connector>
                 <targetReference>Assign_Common_Fields</targetReference>
             </connector>
-            <label>Enabled</label>
+            <label>Found</label>
         </rules>
     </decisions>
     <decisions>
@@ -224,7 +192,7 @@
     </decisions>
     <decisions>
         <description
-    >Test mode, keyword and allowed sender numbers come from the settings record. Keep test mode off in production.</description>
+    >Keyword test_utility_fallback from a number in Test_Sender_Numbers__c. Blank list = testing off.</description>
         <name>Check_Test_Request</name>
         <label>Test keyword from an allowed sender?</label>
         <locationX>0</locationX>
@@ -244,14 +212,16 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Get_Test_Utility_Template</targetReference>
+                <targetReference>Get_Utility_Template</targetReference>
             </connector>
             <label>Test request</label>
         </rules>
     </decisions>
     <decisions>
+        <description
+    >The test re-sends the last non-utility template sent to this record, the same way a live fallback re-sends the template that failed.</description>
         <name>Check_Test_Templates_Found</name>
-        <label>Test templates found?</label>
+        <label>Utility and original template found?</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnectorLabel>Missing</defaultConnectorLabel>
@@ -259,16 +229,14 @@
             <name>Found</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference
-        >Get_Test_Utility_Template</leftValueReference>
+                <leftValueReference>Get_Utility_Template</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference
-        >Get_Test_Marketing_Template</leftValueReference>
+                <leftValueReference>Get_Last_Marketing_Send</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
@@ -282,13 +250,13 @@
     </decisions>
     <decisions>
         <description
-    >Only replies to a scheduled utility fallback count. Opt-out keywords never unlock; if Unlock_Reply_Values__c is set, the reply must be one of them.</description>
+    >Only replies (typed or button) to a scheduled utility fallback count. The SMS App unsubscribe keywords (SMS Setting records, Type Unsubscribe) never unlock. If Unlock_Reply_Values__c is set, the reply must be one of them.</description>
         <name>Check_Reply_Unlocks</name>
         <label>Reply to a fallback that unlocks the original?</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnectorLabel
-    >Not a fallback reply, or not allowed</defaultConnectorLabel>
+    >Not a fallback reply, unsubscribe, or not allowed</defaultConnectorLabel>
         <rules>
             <name>Unlocks</name>
             <conditionLogic>and</conditionLogic>
@@ -298,6 +266,13 @@
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Unsubscribe_Keyword</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <conditions>
@@ -337,34 +312,6 @@
         </rules>
     </decisions>
     <decisions>
-        <description
-    >Immediate = no dates set; the SMS App then deletes the Scheduled SMS after sending.</description>
-        <name>Check_Resend_Delay</name>
-        <label>Re-send now or scheduled?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <defaultConnector>
-            <targetReference>Create_Resend</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Immediately</defaultConnectorLabel>
-        <rules>
-            <name>Scheduled</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference
-        >Get_Settings.Resend_Delay_Minutes__c</leftValueReference>
-                <operator>GreaterThan</operator>
-                <rightValue>
-                    <numberValue>0.0</numberValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Assign_Resend_Time</targetReference>
-            </connector>
-            <label>Scheduled</label>
-        </rules>
-    </decisions>
-    <decisions>
         <name>Check_Has_Source</name>
         <label>Fallback has a source message?</label>
         <locationX>0</locationX>
@@ -387,7 +334,7 @@
         </rules>
     </decisions>
     <description
-  >When a customer replies to a utility fallback sent by WA_Smart_Retry_On_Failure, re-sends the original marketing template once, unless the reply is an opt-out or not in the allowed replies (settings: WA_Smart_Retry_Setting__mdt.Default). Also handles the test keyword when test mode is on. Runs on the async path so it never rolls back the SMS App save.</description>
+  >When a customer replies to a utility fallback sent by WA_Smart_Retry_On_Failure, immediately re-sends the original template once, unless the reply is an SMS App unsubscribe keyword or not in Unlock_Reply_Values__c (when set). Also handles the test keyword test_utility_fallback from numbers in Test_Sender_Numbers__c. Runs on the async path so it never rolls back the SMS App save.</description>
     <environments>Default</environments>
     <formulas>
         <description
@@ -399,35 +346,26 @@
     </formulas>
     <formulas>
         <description
-    >True when the reply is not an opt-out keyword, is a button tap if Require_Button_Reply__c (ContextId set; any button text), and matches Unlock_Reply_Values__c only if that optional list is set.</description>
+    >True when no Unlock_Reply_Values__c are set (any reply), or the reply is one of them.</description>
         <name>fxReplyUnlocks</name>
         <dataType>Boolean</dataType>
         <expression
-    >NOT(CONTAINS(',' &amp; LOWER(BLANKVALUE({!Get_Settings.Opt_Out_Keywords__c}, '')) &amp; ',', ',' &amp; {!fxReplyText} &amp; ',')) &amp;&amp; (NOT({!Get_Settings.Require_Button_Reply__c}) || NOT(ISBLANK({!$Record.tdc_tsw__ContextId__c}))) &amp;&amp; (ISBLANK({!Get_Settings.Unlock_Reply_Values__c}) || CONTAINS(',' &amp; LOWER({!Get_Settings.Unlock_Reply_Values__c}) &amp; ',', ',' &amp; {!fxReplyText} &amp; ','))</expression>
+    >ISBLANK({!Get_Settings.Unlock_Reply_Values__c}) || CONTAINS(',' &amp; LOWER({!Get_Settings.Unlock_Reply_Values__c}) &amp; ',', ',' &amp; {!fxReplyText} &amp; ',')</expression>
     </formulas>
     <formulas>
         <description
-    >True for the test keyword from a number in Test_Sender_Numbers__c while test mode is on.</description>
+    >True for the keyword test_utility_fallback from a number in Test_Sender_Numbers__c.</description>
         <name>fxIsTestRequest</name>
         <dataType>Boolean</dataType>
         <expression
-    >{!Get_Settings.Test_Mode_Enabled__c} &amp;&amp; NOT(ISBLANK({!Get_Settings.Test_Keyword__c})) &amp;&amp; {!fxReplyText} = LOWER({!Get_Settings.Test_Keyword__c}) &amp;&amp; NOT(ISBLANK({!$Record.tdc_tsw__Sender_Number__c})) &amp;&amp; NOT(ISBLANK({!Get_Settings.Test_Sender_Numbers__c})) &amp;&amp; CONTAINS(SUBSTITUTE({!Get_Settings.Test_Sender_Numbers__c}, '+', ''), SUBSTITUTE({!$Record.tdc_tsw__Sender_Number__c}, '+', ''))</expression>
+    >{!fxReplyText} = 'test_utility_fallback' &amp;&amp; NOT(ISBLANK({!$Record.tdc_tsw__Sender_Number__c})) &amp;&amp; NOT(ISBLANK({!Get_Settings.Test_Sender_Numbers__c})) &amp;&amp; CONTAINS(SUBSTITUTE({!Get_Settings.Test_Sender_Numbers__c}, '+', ''), SUBSTITUTE({!$Record.tdc_tsw__Sender_Number__c}, '+', ''))</expression>
     </formulas>
     <formulas>
         <description
-    >Test fallback send time, at least 1 minute so it stays a scheduled send.</description>
+    >Test fallback goes 1 minute later so it stays a scheduled send and the reply can be matched.</description>
         <name>fxFallbackTime</name>
         <dataType>DateTime</dataType>
-        <expression
-    >NOW() + MAX(1, BLANKVALUE({!Get_Settings.Fallback_Delay_Minutes__c}, 1)) / 1440</expression>
-    </formulas>
-    <formulas>
-        <description
-    >Scheduled re-send time when Resend_Delay_Minutes__c is above 0.</description>
-        <name>fxResendTime</name>
-        <dataType>DateTime</dataType>
-        <expression
-    >NOW() + {!Get_Settings.Resend_Delay_Minutes__c} / 1440</expression>
+        <expression>NOW() + 1 / 1440</expression>
     </formulas>
     <formulas>
         <description
@@ -468,7 +406,7 @@
     </recordCreates>
     <recordCreates>
         <name>Create_Resend</name>
-        <label>Create re-send of original Scheduled SMS</label>
+        <label>Create immediate re-send of original</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
@@ -484,7 +422,7 @@
         <assignNullValuesIfNoRecordsFound
     >false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Check_Enabled</targetReference>
+            <targetReference>Check_Settings_Found</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -499,14 +437,14 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>Get_Test_Utility_Template</name>
-        <label>Get test utility template</label>
+        <name>Get_Utility_Template</name>
+        <label>Get utility template</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound
     >false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Get_Test_Marketing_Template</targetReference>
+            <targetReference>Get_Last_Marketing_Send</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -514,7 +452,7 @@
             <operator>EqualTo</operator>
             <value>
                 <elementReference
-        >Get_Settings.Test_Utility_Template_Name__c</elementReference>
+        >Get_Settings.Utility_Template_Name__c</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -522,8 +460,8 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>Get_Test_Marketing_Template</name>
-        <label>Get test marketing template</label>
+        <name>Get_Last_Marketing_Send</name>
+        <label>Get last other template sent to this record</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound
@@ -533,15 +471,38 @@
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
-            <field>Name</field>
+            <field>tdc_tsw__Related_Object_Id__c</field>
             <operator>EqualTo</operator>
             <value>
                 <elementReference
-        >Get_Settings.Test_Marketing_Template_Name__c</elementReference>
+        >$Record.tdc_tsw__Related_Object_Id__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Outgoing</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>tdc_tsw__SMS_Template__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>tdc_tsw__SMS_Template__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>Get_Utility_Template.Id</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>tdc_tsw__Message_Template__c</object>
+        <object>tdc_tsw__Message__c</object>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Desc</sortOrder>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
@@ -552,7 +513,7 @@
         <assignNullValuesIfNoRecordsFound
     >false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Check_Reply_Unlocks</targetReference>
+            <targetReference>Get_Unsubscribe_Keyword</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -579,6 +540,35 @@
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>tdc_tsw__Scheduled_Sms__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Unsubscribe_Keyword</name>
+        <label>Get SMS App unsubscribe keyword matching the reply</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound
+    >false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Reply_Unlocks</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>tdc_tsw__Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Unsubscribe</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>fxReplyText</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>tdc_tsw__General_Setup__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>

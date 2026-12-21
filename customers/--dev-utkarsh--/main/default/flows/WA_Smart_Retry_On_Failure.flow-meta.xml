@@ -164,27 +164,21 @@
         </connector>
     </assignments>
     <decisions>
-        <name>Check_Enabled_And_Retryable</name>
-        <label>Enabled and retryable error?</label>
+        <description
+    >To switch the feature off, deactivate this flow.</description>
+        <name>Check_Retryable</name>
+        <label>Settings found and retryable error?</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
-        <defaultConnectorLabel>Off or not retryable</defaultConnectorLabel>
+        <defaultConnectorLabel>Not retryable</defaultConnectorLabel>
         <rules>
-            <name>Enabled_And_Retryable</name>
+            <name>Retryable</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>Get_Settings</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference
-        >Get_Settings.Is_Enabled__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <conditions>
@@ -197,7 +191,7 @@
             <connector>
                 <targetReference>Get_Sending_Fallback</targetReference>
             </connector>
-            <label>Enabled and retryable</label>
+            <label>Retryable</label>
         </rules>
     </decisions>
     <decisions>
@@ -253,7 +247,7 @@
     </decisions>
     <decisions>
         <description
-    >One utility fallback per record and template within the look-back window. Retries are counted on the previous failure in the chain.</description>
+    >One utility fallback per record and template within the look-back window. Retries are counted on the previous failure in the chain. Max_Retries__c = 0 means no retries.</description>
         <name>Check_Chain_State</name>
         <label>Retry, fall back or stop?</label>
         <locationX>0</locationX>
@@ -275,14 +269,6 @@
         <rules>
             <name>Retry_Due</name>
             <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference
-        >Get_Settings.Retry_Enabled__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
             <conditions>
                 <leftValueReference>fxAttemptsSoFar</leftValueReference>
                 <operator>LessThan</operator>
@@ -308,27 +294,20 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Get_Template_Map</targetReference>
+                <targetReference>Get_Utility_Template</targetReference>
             </connector>
             <label>Utility fallback</label>
         </rules>
     </decisions>
     <decisions>
         <name>Check_Utility_Template_Found</name>
-        <label>Is a utility template mapped?</label>
+        <label>Utility template found?</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
-        <defaultConnectorLabel>Not mapped (no fallback)</defaultConnectorLabel>
+        <defaultConnectorLabel>Not found (no fallback)</defaultConnectorLabel>
         <rules>
             <name>Template_Found</name>
             <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Get_Template_Map</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
             <conditions>
                 <leftValueReference>Get_Utility_Template</leftValueReference>
                 <operator>IsNull</operator>
@@ -339,11 +318,11 @@
             <connector>
                 <targetReference>Assign_Fallback_Fields</targetReference>
             </connector>
-            <label>Mapped</label>
+            <label>Found</label>
         </rules>
     </decisions>
     <description
-  >When an outgoing WhatsApp template fails with a retryable Meta error (settings: WA_Smart_Retry_Setting__mdt.Default), re-sends it up to Max_Retries__c times, then sends the utility template mapped in WA_Fallback_Template_Map__mdt. Runs on the async path so it never rolls back the SMS App save. Pair: WA_Utility_Fallback_On_Reply.</description>
+  >When an outgoing WhatsApp template fails with a retryable Meta error (settings: WA_Smart_Retry_Setting__mdt.Default), re-sends it up to Max_Retries__c times, Retry_Delay_Hours__c apart, then sends the utility template Utility_Template_Name__c. Runs on the async path so it never rolls back the SMS App save. Pair: WA_Utility_Fallback_On_Reply.</description>
     <environments>Default</environments>
     <formulas>
         <description
@@ -380,19 +359,18 @@
     </formulas>
     <formulas>
         <description
-    >Retry send time: delay x multiplier^attempts, at least 1 minute so the send stays scheduled.</description>
+    >Retry send time: Retry_Delay_Hours__c after this failure, at least 1 hour. Also keeps the send scheduled so the package keeps the record.</description>
         <name>fxRetryTime</name>
         <dataType>DateTime</dataType>
         <expression
-    >NOW() + MAX(1, BLANKVALUE({!Get_Settings.Retry_Delay_Minutes__c}, 1) * (BLANKVALUE({!Get_Settings.Backoff_Multiplier__c}, 1) ^ {!fxAttemptsSoFar})) / 1440</expression>
+    >NOW() + MAX(1, BLANKVALUE({!Get_Settings.Retry_Delay_Hours__c}, 1)) / 24</expression>
     </formulas>
     <formulas>
         <description
-    >Fallback send time, at least 1 minute: the fallback must be a scheduled send or replies cannot be matched to it.</description>
+    >Fallback goes 1 minute later: it must be a scheduled send or replies cannot be matched to it.</description>
         <name>fxFallbackTime</name>
         <dataType>DateTime</dataType>
-        <expression
-    >NOW() + MAX(1, BLANKVALUE({!Get_Settings.Fallback_Delay_Minutes__c}, 1)) / 1440</expression>
+        <expression>NOW() + 1 / 1440</expression>
     </formulas>
     <formulas>
         <description
@@ -452,7 +430,7 @@
         <assignNullValuesIfNoRecordsFound
     >false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Check_Enabled_And_Retryable</targetReference>
+            <targetReference>Check_Retryable</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -551,36 +529,6 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>Get_Template_Map</name>
-        <label>Get fallback template mapping</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignNullValuesIfNoRecordsFound
-    >false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Get_Utility_Template</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Marketing_Template_Name__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference
-        >$Record.tdc_tsw__SMS_Template__r.Name</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>Is_Active__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>WA_Fallback_Template_Map__mdt</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
         <name>Get_Utility_Template</name>
         <label>Get utility template</label>
         <locationX>0</locationX>
@@ -596,7 +544,7 @@
             <operator>EqualTo</operator>
             <value>
                 <elementReference
-        >Get_Template_Map.Utility_Template_Name__c</elementReference>
+        >Get_Settings.Utility_Template_Name__c</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>

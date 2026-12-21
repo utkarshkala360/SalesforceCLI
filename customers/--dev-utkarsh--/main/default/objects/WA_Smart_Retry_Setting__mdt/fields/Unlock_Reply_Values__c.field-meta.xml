@@ -4,11 +4,11 @@
     <length>255</length>
     <required>false</required>
     <description
-  >For the WA Smart Retry flows: optional extra filter. Leave blank (recommended) so any button text works. If set: comma-separated replies (no spaces around commas, case-insensitive), and only these re-send the original.</description>
+  >For the WA Smart Retry flows: optional filter on the reply text. Blank = any reply to the utility fallback (typed or button) re-sends the original, except the SMS App unsubscribe keywords. If set: comma-separated replies (no spaces around commas, case-insensitive), and only these re-send.</description>
     <externalId>false</externalId>
     <fieldManageability>SubscriberControlled</fieldManageability>
     <inlineHelpText
-  >For the WA Smart Retry flows: optional extra filter. Leave blank (recommended) so any button text works. If set: comma-separated replies (no spaces around commas, case-insensitive), and only these re-send the original.</inlineHelpText>
+  >Blank (recommended) = any reply to the utility fallback, typed or button, re-sends the original, except SMS App unsubscribe keywords. If set: only these comma-separated replies re-send.</inlineHelpText>
     <label>Unlock Reply Values</label>
     <type>Text</type>
     <unique>false</unique>
