@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <description
-  >Read access to the WA Smart Retry fields on SMS History and Scheduled SMS (wa_* and WA_Message_State__c), so the WA Smart Retry reports show them. Read only; the flows write these fields in system context.</description>
+  >Read access to the WA Smart Retry fields on SMS History and Scheduled SMS (wa_*, WA_Message_State__c and the WA_Is_* funnel fields), so the WA Smart Retry reports show them. Read only; the flows write these fields in system context.</description>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>tdc_tsw__Message__c.WA_Is_Delivered__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>tdc_tsw__Message__c.WA_Is_Read__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>tdc_tsw__Message__c.WA_Is_Sent__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
         <field>tdc_tsw__Message__c.WA_Message_State__c</field>
