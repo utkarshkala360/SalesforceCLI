@@ -98,7 +98,7 @@
     <dashboardColorPalette>unity</dashboardColorPalette>
     <dashboardGridLayout>
         <dashboardGridComponents>
-            <colSpan>4</colSpan>
+            <colSpan>2</colSpan>
             <columnIndex>0</columnIndex>
             <dashboardComponent>
                 <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
@@ -120,26 +120,27 @@
                 <decimalPrecision>0</decimalPrecision>
                 <displayUnits>Integer</displayUnits>
                 <groupingSortProperties />
-                <header>Messages</header>
+                <header>Primary messages</header>
                 <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
                 <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
                 <indicatorHighColor>#00716B</indicatorHighColor>
                 <indicatorLowColor>#C23934</indicatorLowColor>
                 <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
-                <metricLabel>Final state, each message once</metricLabel>
-                <report>WA_Smart_Retry/WA_Messages_Final_State</report>
+                <metricLabel>Each message once, final state</metricLabel>
+                <report>WA_Smart_Retry/WA_Primary_Funnel</report>
                 <showRange>false</showRange>
             </dashboardComponent>
             <rowIndex>0</rowIndex>
-            <rowSpan>4</rowSpan>
+            <rowSpan>3</rowSpan>
         </dashboardGridComponents>
         <dashboardGridComponents>
-            <colSpan>4</colSpan>
-            <columnIndex>4</columnIndex>
+            <colSpan>2</colSpan>
+            <columnIndex>2</columnIndex>
             <dashboardComponent>
                 <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
                 <chartSummary>
-                    <column>RowCount</column>
+                    <aggregate>Sum</aggregate>
+                    <column>tdc_tsw__Message__c.WA_Is_Sent__c</column>
                 </chartSummary>
                 <componentType>Metric</componentType>
                 <dashboardFilterColumns>
@@ -156,21 +157,96 @@
                 <decimalPrecision>0</decimalPrecision>
                 <displayUnits>Integer</displayUnits>
                 <groupingSortProperties />
-                <header>Failed messages</header>
+                <header>Sent</header>
                 <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
                 <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
                 <indicatorHighColor>#00716B</indicatorHighColor>
                 <indicatorLowColor>#C23934</indicatorLowColor>
                 <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
-                <metricLabel>Final state is a failure</metricLabel>
-                <report>WA_Smart_Retry/WA_Failures_Per_Day_Final_State</report>
+                <metricLabel
+        >Accepted by WhatsApp (incl. delivered, read)</metricLabel>
+                <report>WA_Smart_Retry/WA_Primary_Funnel</report>
                 <showRange>false</showRange>
             </dashboardComponent>
             <rowIndex>0</rowIndex>
-            <rowSpan>4</rowSpan>
+            <rowSpan>3</rowSpan>
         </dashboardGridComponents>
         <dashboardGridComponents>
-            <colSpan>4</colSpan>
+            <colSpan>2</colSpan>
+            <columnIndex>4</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartSummary>
+                    <aggregate>Sum</aggregate>
+                    <column>tdc_tsw__Message__c.WA_Is_Delivered__c</column>
+                </chartSummary>
+                <componentType>Metric</componentType>
+                <dashboardFilterColumns>
+                    <column
+          >tdc_tsw__Message__c.tdc_tsw__SMS_Template__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column
+          >tdc_tsw__Message__c.tdc_tsw__Created_Date__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>tdc_tsw__Message__c.WA_Message_State__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>0</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <groupingSortProperties />
+                <header>Delivered</header>
+                <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
+                <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
+                <indicatorHighColor>#00716B</indicatorHighColor>
+                <indicatorLowColor>#C23934</indicatorLowColor>
+                <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
+                <metricLabel>Incl. read</metricLabel>
+                <report>WA_Smart_Retry/WA_Primary_Funnel</report>
+                <showRange>false</showRange>
+            </dashboardComponent>
+            <rowIndex>0</rowIndex>
+            <rowSpan>3</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>2</colSpan>
+            <columnIndex>6</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartSummary>
+                    <aggregate>Sum</aggregate>
+                    <column>tdc_tsw__Message__c.WA_Is_Read__c</column>
+                </chartSummary>
+                <componentType>Metric</componentType>
+                <dashboardFilterColumns>
+                    <column
+          >tdc_tsw__Message__c.tdc_tsw__SMS_Template__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column
+          >tdc_tsw__Message__c.tdc_tsw__Created_Date__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>tdc_tsw__Message__c.WA_Message_State__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>0</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <groupingSortProperties />
+                <header>Read</header>
+                <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
+                <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
+                <indicatorHighColor>#00716B</indicatorHighColor>
+                <indicatorLowColor>#C23934</indicatorLowColor>
+                <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
+                <metricLabel>Opened by recipient</metricLabel>
+                <report>WA_Smart_Retry/WA_Primary_Funnel</report>
+                <showRange>false</showRange>
+            </dashboardComponent>
+            <rowIndex>0</rowIndex>
+            <rowSpan>3</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>2</colSpan>
             <columnIndex>8</columnIndex>
             <dashboardComponent>
                 <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
@@ -192,18 +268,434 @@
                 <decimalPrecision>0</decimalPrecision>
                 <displayUnits>Integer</displayUnits>
                 <groupingSortProperties />
-                <header>All attempts</header>
+                <header>Engaged</header>
                 <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
                 <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
                 <indicatorHighColor>#00716B</indicatorHighColor>
                 <indicatorLowColor>#C23934</indicatorLowColor>
                 <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
-                <metricLabel>Including retries and re-sends</metricLabel>
-                <report>WA_Smart_Retry/WA_Smart_Retry_All_Attempts</report>
+                <metricLabel>Replied (button or text)</metricLabel>
+                <report>WA_Smart_Retry/WA_Primary_Engaged</report>
                 <showRange>false</showRange>
             </dashboardComponent>
             <rowIndex>0</rowIndex>
-            <rowSpan>4</rowSpan>
+            <rowSpan>3</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>2</colSpan>
+            <columnIndex>10</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartSummary>
+                    <column>RowCount</column>
+                </chartSummary>
+                <componentType>Metric</componentType>
+                <dashboardFilterColumns>
+                    <column
+          >tdc_tsw__Message__c.tdc_tsw__SMS_Template__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column
+          >tdc_tsw__Message__c.tdc_tsw__Created_Date__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>tdc_tsw__Message__c.WA_Message_State__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>0</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <groupingSortProperties />
+                <header>Failed</header>
+                <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
+                <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
+                <indicatorHighColor>#00716B</indicatorHighColor>
+                <indicatorLowColor>#C23934</indicatorLowColor>
+                <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
+                <metricLabel>Not accepted by WhatsApp</metricLabel>
+                <report>WA_Smart_Retry/WA_Primary_Failed</report>
+                <showRange>false</showRange>
+            </dashboardComponent>
+            <rowIndex>0</rowIndex>
+            <rowSpan>3</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>2</colSpan>
+            <columnIndex>0</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartSummary>
+                    <column>RowCount</column>
+                </chartSummary>
+                <componentType>Metric</componentType>
+                <dashboardFilterColumns>
+                    <column
+          >tdc_tsw__Message__c.tdc_tsw__SMS_Template__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column
+          >tdc_tsw__Message__c.tdc_tsw__Created_Date__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>tdc_tsw__Message__c.WA_Message_State__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>0</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <groupingSortProperties />
+                <header>Utility fallbacks</header>
+                <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
+                <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
+                <indicatorHighColor>#00716B</indicatorHighColor>
+                <indicatorLowColor>#C23934</indicatorLowColor>
+                <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
+                <metricLabel>Sent for failed primaries</metricLabel>
+                <report>WA_Smart_Retry/WA_Fallback_Funnel</report>
+                <showRange>false</showRange>
+            </dashboardComponent>
+            <rowIndex>3</rowIndex>
+            <rowSpan>3</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>2</colSpan>
+            <columnIndex>2</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartSummary>
+                    <aggregate>Sum</aggregate>
+                    <column>tdc_tsw__Message__c.WA_Is_Sent__c</column>
+                </chartSummary>
+                <componentType>Metric</componentType>
+                <dashboardFilterColumns>
+                    <column
+          >tdc_tsw__Message__c.tdc_tsw__SMS_Template__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column
+          >tdc_tsw__Message__c.tdc_tsw__Created_Date__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>tdc_tsw__Message__c.WA_Message_State__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>0</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <groupingSortProperties />
+                <header>Fallback sent</header>
+                <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
+                <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
+                <indicatorHighColor>#00716B</indicatorHighColor>
+                <indicatorLowColor>#C23934</indicatorLowColor>
+                <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
+                <metricLabel>Accepted by WhatsApp</metricLabel>
+                <report>WA_Smart_Retry/WA_Fallback_Funnel</report>
+                <showRange>false</showRange>
+            </dashboardComponent>
+            <rowIndex>3</rowIndex>
+            <rowSpan>3</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>2</colSpan>
+            <columnIndex>4</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartSummary>
+                    <aggregate>Sum</aggregate>
+                    <column>tdc_tsw__Message__c.WA_Is_Delivered__c</column>
+                </chartSummary>
+                <componentType>Metric</componentType>
+                <dashboardFilterColumns>
+                    <column
+          >tdc_tsw__Message__c.tdc_tsw__SMS_Template__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column
+          >tdc_tsw__Message__c.tdc_tsw__Created_Date__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>tdc_tsw__Message__c.WA_Message_State__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>0</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <groupingSortProperties />
+                <header>Fallback delivered</header>
+                <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
+                <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
+                <indicatorHighColor>#00716B</indicatorHighColor>
+                <indicatorLowColor>#C23934</indicatorLowColor>
+                <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
+                <metricLabel>Incl. read</metricLabel>
+                <report>WA_Smart_Retry/WA_Fallback_Funnel</report>
+                <showRange>false</showRange>
+            </dashboardComponent>
+            <rowIndex>3</rowIndex>
+            <rowSpan>3</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>2</colSpan>
+            <columnIndex>6</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartSummary>
+                    <aggregate>Sum</aggregate>
+                    <column>tdc_tsw__Message__c.WA_Is_Read__c</column>
+                </chartSummary>
+                <componentType>Metric</componentType>
+                <dashboardFilterColumns>
+                    <column
+          >tdc_tsw__Message__c.tdc_tsw__SMS_Template__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column
+          >tdc_tsw__Message__c.tdc_tsw__Created_Date__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>tdc_tsw__Message__c.WA_Message_State__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>0</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <groupingSortProperties />
+                <header>Fallback read</header>
+                <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
+                <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
+                <indicatorHighColor>#00716B</indicatorHighColor>
+                <indicatorLowColor>#C23934</indicatorLowColor>
+                <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
+                <metricLabel>Opened by recipient</metricLabel>
+                <report>WA_Smart_Retry/WA_Fallback_Funnel</report>
+                <showRange>false</showRange>
+            </dashboardComponent>
+            <rowIndex>3</rowIndex>
+            <rowSpan>3</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>2</colSpan>
+            <columnIndex>8</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartSummary>
+                    <column>RowCount</column>
+                </chartSummary>
+                <componentType>Metric</componentType>
+                <dashboardFilterColumns>
+                    <column
+          >tdc_tsw__Message__c.tdc_tsw__SMS_Template__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column
+          >tdc_tsw__Message__c.tdc_tsw__Created_Date__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>tdc_tsw__Message__c.WA_Message_State__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>0</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <groupingSortProperties />
+                <header>Fallback engaged</header>
+                <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
+                <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
+                <indicatorHighColor>#00716B</indicatorHighColor>
+                <indicatorLowColor>#C23934</indicatorLowColor>
+                <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
+                <metricLabel>Replied (incl. unsubscribe)</metricLabel>
+                <report>WA_Smart_Retry/WA_Fallback_Engaged</report>
+                <showRange>false</showRange>
+            </dashboardComponent>
+            <rowIndex>3</rowIndex>
+            <rowSpan>3</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>2</colSpan>
+            <columnIndex>10</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartSummary>
+                    <column>RowCount</column>
+                </chartSummary>
+                <componentType>Metric</componentType>
+                <dashboardFilterColumns>
+                    <column
+          >tdc_tsw__Message__c.tdc_tsw__SMS_Template__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column
+          >tdc_tsw__Message__c.tdc_tsw__Created_Date__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>tdc_tsw__Message__c.WA_Message_State__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>0</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <groupingSortProperties />
+                <header>Primary re-sent</header>
+                <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
+                <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
+                <indicatorHighColor>#00716B</indicatorHighColor>
+                <indicatorLowColor>#C23934</indicatorLowColor>
+                <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
+                <metricLabel>After a fallback reply</metricLabel>
+                <report>WA_Smart_Retry/WA_Fallback_Primary_Resent</report>
+                <showRange>false</showRange>
+            </dashboardComponent>
+            <rowIndex>3</rowIndex>
+            <rowSpan>3</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>6</colSpan>
+            <columnIndex>0</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <componentType>FlexTable</componentType>
+                <dashboardFilterColumns>
+                    <column
+          >tdc_tsw__Message__c.tdc_tsw__SMS_Template__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column
+          >tdc_tsw__Message__c.tdc_tsw__Created_Date__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>tdc_tsw__Message__c.WA_Message_State__c</column>
+                </dashboardFilterColumns>
+                <flexComponentProperties>
+                    <decimalPrecision>-1</decimalPrecision>
+                    <flexTableColumn>
+                        <reportColumn
+            >tdc_tsw__Message__c.tdc_tsw__SMS_Template__c</reportColumn>
+                        <showSubTotal>false</showSubTotal>
+                        <showTotal>false</showTotal>
+                        <type>grouping</type>
+                    </flexTableColumn>
+                    <flexTableColumn>
+                        <reportColumn>RowCount</reportColumn>
+                        <showSubTotal>false</showSubTotal>
+                        <showTotal>true</showTotal>
+                        <type>aggregate</type>
+                    </flexTableColumn>
+                    <flexTableColumn>
+                        <reportColumn
+            >s!tdc_tsw__Message__c.WA_Is_Sent__c</reportColumn>
+                        <showSubTotal>false</showSubTotal>
+                        <showTotal>true</showTotal>
+                        <type>aggregate</type>
+                    </flexTableColumn>
+                    <flexTableColumn>
+                        <reportColumn
+            >s!tdc_tsw__Message__c.WA_Is_Delivered__c</reportColumn>
+                        <showSubTotal>false</showSubTotal>
+                        <showTotal>true</showTotal>
+                        <type>aggregate</type>
+                    </flexTableColumn>
+                    <flexTableColumn>
+                        <reportColumn
+            >s!tdc_tsw__Message__c.WA_Is_Read__c</reportColumn>
+                        <showSubTotal>false</showSubTotal>
+                        <showTotal>true</showTotal>
+                        <type>aggregate</type>
+                    </flexTableColumn>
+                    <flexTableColumn>
+                        <reportColumn>FORMULA2</reportColumn>
+                        <showSubTotal>false</showSubTotal>
+                        <showTotal>true</showTotal>
+                        <type>aggregate</type>
+                    </flexTableColumn>
+                    <flexTableColumn>
+                        <reportColumn>FORMULA3</reportColumn>
+                        <showSubTotal>false</showSubTotal>
+                        <showTotal>true</showTotal>
+                        <type>aggregate</type>
+                    </flexTableColumn>
+                    <flexTableSortInfo>
+                        <sortColumn
+            >tdc_tsw__Message__c.tdc_tsw__SMS_Template__c</sortColumn>
+                        <sortOrder>1</sortOrder>
+                    </flexTableSortInfo>
+                    <hideChatterPhotos>true</hideChatterPhotos>
+                </flexComponentProperties>
+                <footer
+        >Sent includes delivered and read; delivered includes read</footer>
+                <groupingSortProperties />
+                <header>Primary funnel by template</header>
+                <report>WA_Smart_Retry/WA_Primary_Funnel</report>
+            </dashboardComponent>
+            <rowIndex>6</rowIndex>
+            <rowSpan>8</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>6</colSpan>
+            <columnIndex>6</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <componentType>FlexTable</componentType>
+                <dashboardFilterColumns>
+                    <column
+          >tdc_tsw__Message__c.tdc_tsw__SMS_Template__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column
+          >tdc_tsw__Message__c.tdc_tsw__Created_Date__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>tdc_tsw__Message__c.WA_Message_State__c</column>
+                </dashboardFilterColumns>
+                <flexComponentProperties>
+                    <decimalPrecision>-1</decimalPrecision>
+                    <flexTableColumn>
+                        <reportColumn
+            >tdc_tsw__Message__c.tdc_tsw__Created_Date__c</reportColumn>
+                        <showSubTotal>false</showSubTotal>
+                        <showTotal>false</showTotal>
+                        <type>grouping</type>
+                    </flexTableColumn>
+                    <flexTableColumn>
+                        <reportColumn>RowCount</reportColumn>
+                        <showSubTotal>false</showSubTotal>
+                        <showTotal>true</showTotal>
+                        <type>aggregate</type>
+                    </flexTableColumn>
+                    <flexTableColumn>
+                        <reportColumn
+            >s!tdc_tsw__Message__c.WA_Is_Sent__c</reportColumn>
+                        <showSubTotal>false</showSubTotal>
+                        <showTotal>true</showTotal>
+                        <type>aggregate</type>
+                    </flexTableColumn>
+                    <flexTableColumn>
+                        <reportColumn
+            >s!tdc_tsw__Message__c.WA_Is_Delivered__c</reportColumn>
+                        <showSubTotal>false</showSubTotal>
+                        <showTotal>true</showTotal>
+                        <type>aggregate</type>
+                    </flexTableColumn>
+                    <flexTableColumn>
+                        <reportColumn
+            >s!tdc_tsw__Message__c.WA_Is_Read__c</reportColumn>
+                        <showSubTotal>false</showSubTotal>
+                        <showTotal>true</showTotal>
+                        <type>aggregate</type>
+                    </flexTableColumn>
+                    <flexTableColumn>
+                        <reportColumn>FORMULA2</reportColumn>
+                        <showSubTotal>false</showSubTotal>
+                        <showTotal>true</showTotal>
+                        <type>aggregate</type>
+                    </flexTableColumn>
+                    <flexTableColumn>
+                        <reportColumn>FORMULA3</reportColumn>
+                        <showSubTotal>false</showSubTotal>
+                        <showTotal>true</showTotal>
+                        <type>aggregate</type>
+                    </flexTableColumn>
+                    <flexTableSortInfo>
+                        <sortColumn
+            >tdc_tsw__Message__c.tdc_tsw__Created_Date__c</sortColumn>
+                        <sortOrder>2</sortOrder>
+                    </flexTableSortInfo>
+                    <hideChatterPhotos>true</hideChatterPhotos>
+                </flexComponentProperties>
+                <footer>Re-sent primary outcome is not tracked yet</footer>
+                <groupingSortProperties />
+                <header>Utility fallback funnel by day</header>
+                <report>WA_Smart_Retry/WA_Fallback_Funnel</report>
+            </dashboardComponent>
+            <rowIndex>6</rowIndex>
+            <rowSpan>8</rowSpan>
         </dashboardGridComponents>
         <dashboardGridComponents>
             <colSpan>4</colSpan>
@@ -241,7 +733,7 @@
                         <sortOrder>a</sortOrder>
                     </groupingSorts>
                 </groupingSortProperties>
-                <header>Final state</header>
+                <header>Final state (exclusive)</header>
                 <legendPosition>Right</legendPosition>
                 <report>WA_Smart_Retry/WA_Messages_Final_State</report>
                 <showPercentage>true</showPercentage>
@@ -250,11 +742,11 @@
                 <sortLegendValues>true</sortLegendValues>
                 <useReportChart>false</useReportChart>
             </dashboardComponent>
-            <rowIndex>4</rowIndex>
+            <rowIndex>14</rowIndex>
             <rowSpan>8</rowSpan>
         </dashboardGridComponents>
         <dashboardGridComponents>
-            <colSpan>8</colSpan>
+            <colSpan>4</colSpan>
             <columnIndex>4</columnIndex>
             <dashboardComponent>
                 <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
@@ -305,66 +797,12 @@
                 <sortLegendValues>true</sortLegendValues>
                 <useReportChart>false</useReportChart>
             </dashboardComponent>
-            <rowIndex>4</rowIndex>
+            <rowIndex>14</rowIndex>
             <rowSpan>8</rowSpan>
         </dashboardGridComponents>
         <dashboardGridComponents>
-            <colSpan>6</colSpan>
-            <columnIndex>0</columnIndex>
-            <dashboardComponent>
-                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
-                <chartAxisRange>Auto</chartAxisRange>
-                <chartSummary>
-                    <axisBinding>y</axisBinding>
-                    <column>RowCount</column>
-                </chartSummary>
-                <componentType>BarStacked</componentType>
-                <dashboardFilterColumns>
-                    <column
-          >tdc_tsw__Message__c.tdc_tsw__SMS_Template__c</column>
-                </dashboardFilterColumns>
-                <dashboardFilterColumns>
-                    <column
-          >tdc_tsw__Message__c.tdc_tsw__Created_Date__c</column>
-                </dashboardFilterColumns>
-                <dashboardFilterColumns>
-                    <column>tdc_tsw__Message__c.WA_Message_State__c</column>
-                </dashboardFilterColumns>
-                <decimalPrecision>-1</decimalPrecision>
-                <displayUnits>Integer</displayUnits>
-                <drillEnabled>false</drillEnabled>
-                <drillToDetailEnabled>true</drillToDetailEnabled>
-                <enableHover>true</enableHover>
-                <expandOthers>false</expandOthers>
-                <groupingColumn
-        >tdc_tsw__Message__c.tdc_tsw__SMS_Template__c</groupingColumn>
-                <groupingColumn
-        >tdc_tsw__Message__c.WA_Message_State__c</groupingColumn>
-                <groupingSortProperties>
-                    <groupingSorts>
-                        <groupingLevel>g1</groupingLevel>
-                        <sortOrder>a</sortOrder>
-                    </groupingSorts>
-                    <groupingSorts>
-                        <groupingLevel>g2</groupingLevel>
-                        <sortOrder>a</sortOrder>
-                    </groupingSorts>
-                </groupingSortProperties>
-                <header>Final state by template</header>
-                <legendPosition>Bottom</legendPosition>
-                <report>WA_Smart_Retry/WA_Final_State_By_Template</report>
-                <showPercentage>false</showPercentage>
-                <showValues>true</showValues>
-                <sortBy>RowLabelAscending</sortBy>
-                <sortLegendValues>true</sortLegendValues>
-                <useReportChart>false</useReportChart>
-            </dashboardComponent>
-            <rowIndex>12</rowIndex>
-            <rowSpan>9</rowSpan>
-        </dashboardGridComponents>
-        <dashboardGridComponents>
-            <colSpan>6</colSpan>
-            <columnIndex>6</columnIndex>
+            <colSpan>4</colSpan>
+            <columnIndex>8</columnIndex>
             <dashboardComponent>
                 <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
                 <chartAxisRange>Auto</chartAxisRange>
@@ -390,8 +828,7 @@
                 <drillToDetailEnabled>true</drillToDetailEnabled>
                 <enableHover>true</enableHover>
                 <expandOthers>false</expandOthers>
-                <footer
-        >Retried and Re-sent after reply are attempts a later one replaced</footer>
+                <footer>Includes attempts a retry or re-send replaced</footer>
                 <groupingColumn
         >tdc_tsw__Message__c.WA_Message_State__c</groupingColumn>
                 <groupingSortProperties>
@@ -409,8 +846,8 @@
                 <sortLegendValues>true</sortLegendValues>
                 <useReportChart>false</useReportChart>
             </dashboardComponent>
-            <rowIndex>12</rowIndex>
-            <rowSpan>9</rowSpan>
+            <rowIndex>14</rowIndex>
+            <rowSpan>8</rowSpan>
         </dashboardGridComponents>
         <dashboardGridComponents>
             <colSpan>12</colSpan>
@@ -504,7 +941,7 @@
                 <header>Message log (final state, newest first)</header>
                 <report>WA_Smart_Retry/WA_Message_Log</report>
             </dashboardComponent>
-            <rowIndex>21</rowIndex>
+            <rowIndex>22</rowIndex>
             <rowSpan>12</rowSpan>
         </dashboardGridComponents>
         <numberOfColumns>12</numberOfColumns>
@@ -512,7 +949,7 @@
     </dashboardGridLayout>
     <dashboardType>SpecifiedUser</dashboardType>
     <description
-  >WhatsApp messages counted once in their final state (Smart Retry). Filter by template, date and final state; the table lists the SMS History rows.</description>
+  >WhatsApp Smart Retry: primary and utility fallback funnels (sent, delivered, read, engaged; each stage includes the next), final states and the SMS History rows. Filter by template, date, final state.</description>
     <isGridLayout>true</isGridLayout>
     <runningUser>utkarsh.kala@360smsapp.com</runningUser>
     <textColor>#000000</textColor>
