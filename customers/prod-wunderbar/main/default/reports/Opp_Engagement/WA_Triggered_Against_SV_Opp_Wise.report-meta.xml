@@ -307,7 +307,7 @@
             <field>Opportunity.Activities$CreatedDate</field>
         </columns>
         <columns>
-            <field>Opportunity.Activities$CallType</field>
+            <field>Opportunity.Activities$Subject</field>
         </columns>
         <filter>
             <criteriaItems>
