@@ -122,8 +122,11 @@
         </connector>
     </assignments>
     <assignments>
+        <description
+    >The re-send goes to the record and number the fallback went to, not to whatever record the package linked the reply to.</description>
         <name>Assign_Resend_Template</name>
-        <label>Set original template (sent immediately)</label>
+        <label
+    >Set original template, record and number from the fallback</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
@@ -132,13 +135,139 @@
             <operator>Assign</operator>
             <value>
                 <elementReference
-        >Get_Replied_Scheduled_SMS.wa_utility_fallback_template__c</elementReference>
+        >varFallback.wa_utility_fallback_template__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ssToSend.Name</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varFallback.Name</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference
+      >ssToSend.tdc_tsw__Related_Object_Id__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference
+        >varFallback.tdc_tsw__Related_Object_Id__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference
+      >ssToSend.tdc_tsw__Opportunity__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference
+        >varFallback.tdc_tsw__Opportunity__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference
+      >ssToSend.tdc_tsw__Phone_Api__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference
+        >varFallback.tdc_tsw__Phone_Api__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference
+      >ssToSend.tdc_tsw__Sender_Number__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference
+        >varFallback.tdc_tsw__Sender_Number__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ssToSend.tdc_tsw__Channel__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference
+        >varFallback.tdc_tsw__Channel__c</elementReference>
             </value>
         </assignmentItems>
         <connector>
             <targetReference>Create_Resend</targetReference>
         </connector>
     </assignments>
+    <assignments>
+        <name>Assign_Fallback_From_Link</name>
+        <label>Use the fallback the reply is linked to</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varFallback</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Replied_Scheduled_SMS</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Unsubscribe_Keyword</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Fallback_From_Number</name>
+        <label>Use the latest fallback to this number</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varFallback</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference
+        >Get_Latest_Fallback_To_Number</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Unsubscribe_Keyword</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description
+    >A button tap is linked to the message whose button was tapped. A typed reply is linked to the latest outgoing message to the number, so when anything else went out after the fallback, the fallback is found by number instead.</description>
+        <name>Check_Linked_Fallback</name>
+        <label>Reply linked to a fallback, or typed?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel
+    >Button tap on another message (stop)</defaultConnectorLabel>
+        <rules>
+            <name>Linked_To_Fallback</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference
+        >Get_Replied_Scheduled_SMS</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Fallback_From_Link</targetReference>
+            </connector>
+            <label>Linked to a fallback</label>
+        </rules>
+        <rules>
+            <name>Typed_Reply</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference
+        >$Record.tdc_tsw__ContextId__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Latest_Fallback_To_Number</targetReference>
+            </connector>
+            <label>Typed reply</label>
+        </rules>
+    </decisions>
     <decisions>
         <description
     >To switch the feature off, deactivate this flow.</description>
@@ -261,8 +390,7 @@
             <name>Unlocks</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference
-        >Get_Replied_Scheduled_SMS</leftValueReference>
+                <leftValueReference>varFallback</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
@@ -334,7 +462,7 @@
         </rules>
     </decisions>
     <description
-  >When a customer replies to a utility fallback sent by WA_Smart_Retry_On_Failure, immediately re-sends the original template once, unless the reply is an SMS App unsubscribe keyword or not in Unlock_Reply_Values__c (when set). Also handles the test keyword test_utility_fallback from numbers in Test_Sender_Numbers__c. Runs on the async path so it never rolls back the SMS App save.</description>
+  >When a customer replies to a utility fallback sent by WA_Smart_Retry_On_Failure, immediately re-sends the original template once, (a typed reply is matched by number when it isn't linked to the fallback; only fallbacks from the last 72 hours), unless the reply is an SMS App unsubscribe keyword or not in Unlock_Reply_Values__c (when set). Also handles the test keyword test_utility_fallback from numbers in Test_Sender_Numbers__c. Runs on the async path so it never rolls back the SMS App save.</description>
     <environments>Default</environments>
     <formulas>
         <description
@@ -350,7 +478,14 @@
         <name>fxReplyUnlocks</name>
         <dataType>Boolean</dataType>
         <expression
-    >ISBLANK({!Get_Settings.Unlock_Reply_Values__c}) || CONTAINS(',' &amp; LOWER({!Get_Settings.Unlock_Reply_Values__c}) &amp; ',', ',' &amp; {!fxReplyText} &amp; ',')</expression>
+    >ISBLANK({!Get_Settings.Unlock_Reply_Values__c}) || CONTAINS(',' &amp; SUBSTITUTE(SUBSTITUTE(LOWER({!Get_Settings.Unlock_Reply_Values__c}), ', ', ','), ' ,', ',') &amp; ',', ',' &amp; {!fxReplyText} &amp; ',')</expression>
+    </formulas>
+    <formulas>
+        <description
+    >Only a fallback sent in the last 72 hours can be unlocked, so a message weeks later doesn't re-send an old campaign.</description>
+        <name>fxReplyWindowStart</name>
+        <dataType>DateTime</dataType>
+        <expression>NOW() - 3</expression>
     </formulas>
     <formulas>
         <description
@@ -507,13 +642,13 @@
     </recordLookups>
     <recordLookups>
         <name>Get_Replied_Scheduled_SMS</name>
-        <label>Get the utility fallback this reply answers</label>
+        <label>Get the utility fallback this reply is linked to</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound
     >false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Get_Unsubscribe_Keyword</targetReference>
+            <targetReference>Check_Linked_Fallback</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -538,8 +673,96 @@
                 <booleanValue>false</booleanValue>
             </value>
         </filters>
+        <filters>
+            <field>CreatedDate</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <elementReference>fxReplyWindowStart</elementReference>
+            </value>
+        </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>tdc_tsw__Scheduled_Sms__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <queriedFields>tdc_tsw__Related_Object_Id__c</queriedFields>
+        <queriedFields>tdc_tsw__Opportunity__c</queriedFields>
+        <queriedFields>tdc_tsw__Phone_Api__c</queriedFields>
+        <queriedFields>tdc_tsw__Sender_Number__c</queriedFields>
+        <queriedFields>tdc_tsw__Channel__c</queriedFields>
+        <queriedFields>wa_utility_fallback_template__c</queriedFields>
+        <queriedFields>wa_utility_fallback_source__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description
+    >Typed replies only. Same business number and customer number; live fallbacks only (they have a source message).</description>
+        <name>Get_Latest_Fallback_To_Number</name>
+        <label>Get the latest utility fallback to this number</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound
+    >false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assign_Fallback_From_Number</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>tdc_tsw__Phone_Api__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference
+        >$Record.tdc_tsw__Sender_Number__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>tdc_tsw__Sender_Number__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference
+        >$Record.tdc_tsw__ToNumber__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>wa_is_utility_fallback__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>wa_utility_fallback_template__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>wa_utility_fallback_source__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>CreatedDate</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <elementReference>fxReplyWindowStart</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>tdc_tsw__Scheduled_Sms__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <queriedFields>tdc_tsw__Related_Object_Id__c</queriedFields>
+        <queriedFields>tdc_tsw__Opportunity__c</queriedFields>
+        <queriedFields>tdc_tsw__Phone_Api__c</queriedFields>
+        <queriedFields>tdc_tsw__Sender_Number__c</queriedFields>
+        <queriedFields>tdc_tsw__Channel__c</queriedFields>
+        <queriedFields>wa_utility_fallback_template__c</queriedFields>
+        <queriedFields>wa_utility_fallback_source__c</queriedFields>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Desc</sortOrder>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
@@ -587,7 +810,7 @@
             <operator>EqualTo</operator>
             <value>
                 <elementReference
-        >Get_Replied_Scheduled_SMS.wa_utility_fallback_source__c</elementReference>
+        >varFallback.wa_utility_fallback_source__c</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -637,6 +860,16 @@
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
+    <variables>
+        <description
+    >The utility fallback being answered: the one the reply is linked to, or for a typed reply the latest one to this number.</description>
+        <name>varFallback</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>tdc_tsw__Scheduled_Sms__c</objectType>
+    </variables>
     <variables>
         <description
     >The Scheduled SMS (re-send of the original, or test fallback) this run creates.</description>

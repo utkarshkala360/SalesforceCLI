@@ -165,9 +165,9 @@
     </assignments>
     <decisions>
         <description
-    >To switch the feature off, deactivate this flow.</description>
+    >To switch the feature off, deactivate this flow. A message with no record or no template can't be chained or re-sent. The utility template is never retried: it stops a failed fallback even if its Scheduled SMS is gone (2026-09-02 loop).</description>
         <name>Check_Retryable</name>
-        <label>Settings found and retryable error?</label>
+        <label>Settings found, retryable error, template message?</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnectorLabel>Not retryable</defaultConnectorLabel>
@@ -186,6 +186,29 @@
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference
+        >$Record.tdc_tsw__Related_Object_Id__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference
+        >$Record.tdc_tsw__SMS_Template__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>fxIsUtilityTemplate</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -334,11 +357,19 @@
     </formulas>
     <formulas>
         <description
-    >Start of the retry-chain window (Lookback_Hours__c, default 24).</description>
+    >True when the failed message used the utility fallback template (Utility_Template_Id__c, 15- or 18-character Id).</description>
+        <name>fxIsUtilityTemplate</name>
+        <dataType>Boolean</dataType>
+        <expression
+    >NOT(ISBLANK({!Get_Settings.Utility_Template_Id__c})) &amp;&amp; LEFT({!$Record.tdc_tsw__SMS_Template__c}, 15) = LEFT(TRIM({!Get_Settings.Utility_Template_Id__c}), 15)</expression>
+    </formulas>
+    <formulas>
+        <description
+    >Start of the retry-chain window: Lookback_Hours__c (default 24), but never less than 2 x the retry delay + 1 hour. A window shorter than the delay can't see the previous failure, the count would reset to 0 on every failure, and retries would never stop.</description>
         <name>fxLookbackStart</name>
         <dataType>DateTime</dataType>
         <expression
-    >NOW() - BLANKVALUE({!Get_Settings.Lookback_Hours__c}, 24) / 24</expression>
+    >NOW() - MAX(BLANKVALUE({!Get_Settings.Lookback_Hours__c}, 24), 2 * MAX(1, BLANKVALUE({!Get_Settings.Retry_Delay_Hours__c}, 1)) + 1) / 24</expression>
     </formulas>
     <formulas>
         <description
@@ -502,10 +533,17 @@
             </value>
         </filters>
         <filters>
-            <field>tdc_tsw__Status__c</field>
+            <field>Name</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>failed</stringValue>
+                <stringValue>Outgoing</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>tdc_tsw__Error_Code__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
             </value>
         </filters>
         <filters>
@@ -597,13 +635,6 @@
             </value>
         </filters>
         <filters>
-            <field>tdc_tsw__Status__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>failed</stringValue>
-            </value>
-        </filters>
-        <filters>
             <field>tdc_tsw__Error_Code__c</field>
             <operator>IsNull</operator>
             <value>
@@ -611,7 +642,7 @@
             </value>
         </filters>
         <object>tdc_tsw__Message__c</object>
-        <recordTriggerType>Update</recordTriggerType>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <scheduledPaths>
             <connector>
                 <targetReference>Get_Settings</targetReference>
