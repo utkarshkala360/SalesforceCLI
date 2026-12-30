@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Alert_Emails__c</fullName>
+    <description
+  >For the WA Smart Retry flows: comma-separated email addresses that get an alert when a utility fallback has a problem (failed, treated as marketing by Meta, blocked, template not found). Normally help@360degreeapps.com. Blank = no email; the bell notification to SMS App users is sent either way.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText
+  >Comma-separated email addresses for utility fallback alerts, normally help@360degreeapps.com. Blank = no email (bell notifications still go to SMS App users).</inlineHelpText>
+    <label>Alert Emails</label>
+    <length>255</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

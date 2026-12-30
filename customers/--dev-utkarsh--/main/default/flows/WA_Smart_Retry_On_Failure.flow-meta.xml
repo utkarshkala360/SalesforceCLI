@@ -1,7 +1,330 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description
+    >Alert email (Alert_Emails__c, normally help@360degreeapps.com). On failure the bell notification is still sent.</description>
+        <name>Send_Alert_Email</name>
+        <label>Email the team</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <connector>
+            <targetReference>Get_Notification_Type</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Get_Notification_Type</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference
+        >Get_Settings.Alert_Emails__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>fxEmailSubject</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>ttEmailBody</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sendRichBody</name>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <description
+    >Bell and mobile notification (type WA_Smart_Retry_Alert), opening the SMS History record. Salesforce allows at most 500 recipients per notification.</description>
+        <name>Send_Bell</name>
+        <label>Bell notification to SMS App users</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>customNotificationAction</actionName>
+        <actionType>customNotificationAction</actionType>
+        <faultConnector>
+            <targetReference>Stamp_Bell_Failed</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>customNotifTypeId</name>
+            <value>
+                <elementReference>Get_Notification_Type.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>recipientIds</name>
+            <value>
+                <elementReference>colRecipientIds</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>title</name>
+            <value>
+                <elementReference>fxBellTitle</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>body</name>
+            <value>
+                <elementReference>fxBellBody</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>targetId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>customNotificationAction</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
     <apiVersion>67.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Alert_Failed</name>
+        <label>Alert: the utility fallback itself failed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varAlertKey</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fxFailedKey</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varAlertTitle</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fxFailedTitle</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varAlertMeaning</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fxErrorMeaning</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varAlertAction</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fxFailedAction</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varAlertTemplateId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference
+        >$Record.tdc_tsw__SMS_Template__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Alert_Template</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Alert_Not_Found</name>
+        <label>Alert: utility template not found</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varAlertKey</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Fallback template not found</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varAlertTitle</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue
+        >Utility fallback NOT sent: template not found</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varAlertMeaning</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue
+        >Retries ran out but no utility fallback was sent: Utility_Template_Id__c in WA Smart Retry Setting &quot;Default&quot; is blank, invalid, or not a template in this org.</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varAlertAction</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue
+        >Set Utility_Template_Id__c to the 18-character Id of an approved UTILITY template (Setup &gt; Custom Metadata Types &gt; WA Smart Retry Setting &gt; Default), or set Fallback_Enabled__c to false.</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varAlertTemplateId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference
+        >Get_Settings.Utility_Template_Id__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Alert_Template</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Alert_Blocked</name>
+        <label>Alert: utility template not usable (not sent)</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varAlertKey</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fxBlockedKey</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varAlertTitle</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fxBlockedTitle</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varAlertMeaning</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fxBlockedMeaning</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varAlertAction</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue
+        >Check the template in WhatsApp Manager. If Meta changed it to marketing, or it is paused or rejected, create a genuinely transactional utility template, get it approved, and put its Id in Utility_Template_Id__c. Until then no fallback is sent.</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varAlertTemplateId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Utility_Template.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Alert_Template</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Alert_Create_Error</name>
+        <label>Alert: fallback Scheduled SMS could not be created</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varAlertKey</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Fallback not created</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varAlertTitle</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue
+        >Utility fallback NOT sent: Salesforce error</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varAlertMeaning</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fxCreateErrorMeaning</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varAlertAction</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue
+        >The customer got no fallback. Check the error above, fix the cause (for example a validation rule or missing access on Scheduled SMS), then watch the next failures.</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varAlertTemplateId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Utility_Template.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Alert_Template</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Add_Seat_User</name>
+        <label>Add seat holder</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>colCandidateUserIds</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Loop_Seats.UserId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Seats</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Add_Permset_User</name>
+        <label>Add permission set user</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>colCandidateUserIds</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference
+        >Loop_Permset_Assignees.AssigneeId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Permset_Assignees</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Add_Recipient</name>
+        <label>Add recipient</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>colRecipientIds</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Loop_Recipients.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Recipients</targetReference>
+        </connector>
+    </assignments>
     <assignments>
         <name>Assign_Common_Fields</name>
         <label>Set recipient, sender and record</label>
@@ -165,6 +488,203 @@
     </assignments>
     <decisions>
         <description
+    >Checked before the retryable-code test, so a fallback failing with any error code alerts the team. A failed utility fallback is never retried and never falls back again (2026-09-02 loop: 180 sends).</description>
+        <name>Check_Fallback_Failed</name>
+        <label>Was this message itself a utility fallback?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Check_Retryable</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Normal message</defaultConnectorLabel>
+        <rules>
+            <name>Fallback_Failed</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Settings</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Sending_Fallback</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>fxIsUtilityTemplate</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Alert_Failed</targetReference>
+            </connector>
+            <label>Fallback failed (alert, never retried)</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description
+    >Never send a fallback that would go out as marketing. Uses the template's Meta category and status as stored in Salesforce (SMS Add-On I fields, set at creation and not always synced), so it catches only what Salesforce knows; Meta's live re-categorisation shows up as the fallback failing (131049).</description>
+        <name>Check_Template_Usable</name>
+        <label>Is the utility template usable?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Assign_Fallback_Fields</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Usable</defaultConnectorLabel>
+        <rules>
+            <name>Not_Usable</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>fxTemplateProblem</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Alert_Blocked</targetReference>
+            </connector>
+            <label>Not usable (don't send, alert)</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Recent_Alert</name>
+        <label>Same issue already alerted in the last 6 hours?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Stamp_Alert</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No (alert now)</defaultConnectorLabel>
+        <rules>
+            <name>Already_Alerted</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Recent_Alert</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Stamp_Grouped</targetReference>
+            </connector>
+            <label>Yes (group, no new alert)</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Alert_Emails</name>
+        <label>Alert emails set?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Get_Notification_Type</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No (bell only)</defaultConnectorLabel>
+        <rules>
+            <name>Has_Emails</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference
+        >Get_Settings.Alert_Emails__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_Alert_Email</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description
+    >Users with an SMS App licence: seat holders. Orgs with a site-wide licence have no seats, so use users with the package permission set SMS_App_Permission_Set.</description>
+        <name>Check_Seat_Holders</name>
+        <label>Does the SMS App use seats here?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Get_SMS_Permission_Set</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No seats (site licence)</defaultConnectorLabel>
+        <rules>
+            <name>Has_Seats</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Seat_Holders</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Loop_Seats</targetReference>
+            </connector>
+            <label>Seats assigned</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Permset_Assignees</name>
+        <label>Anyone with the SMS App permission set?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Nobody (no bell)</defaultConnectorLabel>
+        <rules>
+            <name>Has_Assignees</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Permset_Assignees</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Loop_Permset_Assignees</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Recipients</name>
+        <label>Active recipients and notification type found?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>No (no bell)</defaultConnectorLabel>
+        <rules>
+            <name>Can_Notify</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Active_Recipients</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Notification_Type</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Loop_Recipients</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description
     >To switch the feature off, deactivate this flow. A message with no record or no template can't be chained or re-sent. The utility template is never retried: it stops a failed fallback even if its Scheduled SMS is gone (2026-09-02 loop).</description>
         <name>Check_Retryable</name>
         <label>Settings found, retryable error, template message?</label>
@@ -212,33 +732,9 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Get_Sending_Fallback</targetReference>
+                <targetReference>Get_Previous_Failure</targetReference>
             </connector>
             <label>Retryable</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <description
-    >A failed utility fallback must never be retried or fall back again (2026-09-02 loop: 180 sends).</description>
-        <name>Check_Is_Fallback_Message</name>
-        <label>Was this message itself a utility fallback?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <defaultConnector>
-            <targetReference>Get_Previous_Failure</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Normal message</defaultConnectorLabel>
-        <rules>
-            <name>Is_Fallback_Message</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Get_Sending_Fallback</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <label>Is a fallback (stop: no loops)</label>
         </rules>
     </decisions>
     <decisions>
@@ -327,7 +823,11 @@
         <label>Utility template found?</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
-        <defaultConnectorLabel>Not found (no fallback)</defaultConnectorLabel>
+        <defaultConnector>
+            <targetReference>Assign_Alert_Not_Found</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel
+    >Not found (no fallback, alert)</defaultConnectorLabel>
         <rules>
             <name>Template_Found</name>
             <conditionLogic>and</conditionLogic>
@@ -339,14 +839,189 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Assign_Fallback_Fields</targetReference>
+                <targetReference>Check_Template_Usable</targetReference>
             </connector>
             <label>Found</label>
         </rules>
     </decisions>
     <description
-  >When an outgoing WhatsApp template fails with a retryable Meta error (settings: WA_Smart_Retry_Setting__mdt.Default), re-sends it up to Max_Retries__c times, Retry_Delay_Hours__c apart, then sends the utility template Utility_Template_Id__c. Runs on the async path so it never rolls back the SMS App save. Pair: WA_Utility_Fallback_On_Reply.</description>
+  >When an outgoing WhatsApp template fails with a retryable Meta error (settings: WA_Smart_Retry_Setting__mdt.Default), re-sends it up to Max_Retries__c times, Retry_Delay_Hours__c apart, then sends the utility template Utility_Template_Id__c. Runs on the async path so it never rolls back the SMS App save. Any utility fallback problem (the fallback failed, Meta treated it as marketing, the template is not usable or not found, the send could not be created) alerts the team: email to Alert_Emails__c and a bell notification to SMS App users, once per issue per 6 hours (WA_Fallback_Alert__c). Pair: WA_Utility_Fallback_On_Reply.</description>
     <environments>Default</environments>
+    <formulas>
+        <description
+    >True when the error means Meta treats the template as marketing: 131049 per-user marketing limit, 131050 recipient stopped marketing, 130472 marketing experiment. None of these applies to a real utility template.</description>
+        <name>fxIsMarketingSignal</name>
+        <dataType>Boolean</dataType>
+        <expression
+    >CONTAINS(',131049,131050,130472,', ',' &amp; TRIM({!$Record.tdc_tsw__Error_Code__c}) &amp; ',')</expression>
+    </formulas>
+    <formulas>
+        <description
+    >Plain-language meaning of the Meta error code on the failed fallback, for the alert.</description>
+        <name>fxErrorMeaning</name>
+        <dataType>String</dataType>
+        <expression>CASE(TRIM({!$Record.tdc_tsw__Error_Code__c}),
+'131049', 'Meta did not deliver it &quot;to maintain healthy ecosystem engagement&quot; (the per-user marketing limit). That limit only applies to marketing messages, so Meta now treats this utility template as MARKETING: it is charged at marketing rates and will keep failing for the same customers.',
+'131050', 'The customer has stopped marketing messages from this business. Meta treats this utility template as MARKETING.',
+'130472', 'The customer is in a Meta marketing-message experiment. Meta treats this utility template as MARKETING.',
+'132015', 'The template is PAUSED by Meta because of low quality (customer blocks or reports). Every fallback fails until it is unpaused.',
+'132016', 'The template is DISABLED by Meta (paused too often). Every fallback fails; it cannot be used again.',
+'132001', 'The template does not exist in this language or is not approved in WhatsApp Manager.',
+'132000', 'The number of variables sent does not match the template.',
+'132012', 'A variable does not match the format the template expects.',
+'132005', 'The text with variables filled in is too long.',
+'132007', 'The template content breaks WhatsApp policy.',
+'131026', 'Undeliverable to this customer (not on WhatsApp, old app version, or terms not accepted). A problem with this customer, not with the template.',
+'131056', 'Too many messages to this customer in a short time (pair rate limit).',
+'131048', 'Meta rate-limited the number for spam (too many blocks or reports).',
+'131042', 'Payment or eligibility problem on the WhatsApp Business account: no messages can be sent.',
+'131031', 'The WhatsApp Business account is locked.',
+'131045', 'The sender phone number is not correctly registered.',
+'133010', 'The sender phone number is not registered on the WhatsApp Business account.',
+'368', 'The account is temporarily blocked for policy violations.',
+'130429', 'Throughput limit reached on the sender number.',
+'131000', 'Unknown error at Meta.',
+'Meta error ' &amp; TRIM({!$Record.tdc_tsw__Error_Code__c}) &amp; ': see the error message below.')</expression>
+    </formulas>
+    <formulas>
+        <description
+    >Alert key for a failed fallback: one alert per error code per 6 hours.</description>
+        <name>fxFailedKey</name>
+        <dataType>String</dataType>
+        <expression
+    >'Fallback failed ' &amp; TRIM({!$Record.tdc_tsw__Error_Code__c})</expression>
+    </formulas>
+    <formulas>
+        <description>Alert title for a failed fallback.</description>
+        <name>fxFailedTitle</name>
+        <dataType>String</dataType>
+        <expression
+    >IF({!fxIsMarketingSignal}, 'Utility fallback treated as MARKETING by Meta (' &amp; TRIM({!$Record.tdc_tsw__Error_Code__c}) &amp; ')', 'Utility fallback failed (' &amp; TRIM({!$Record.tdc_tsw__Error_Code__c}) &amp; ')')</expression>
+    </formulas>
+    <formulas>
+        <description
+    >What to do, for the alert on a failed fallback.</description>
+        <name>fxFailedAction</name>
+        <dataType>String</dataType>
+        <expression
+    >IF({!fxIsMarketingSignal}, 'Stop using this template as the fallback: each fallback now costs a marketing message and hits the same limit. Create a genuinely transactional utility template, get it approved, and put its Id in Utility_Template_Id__c, or set Fallback_Enabled__c to false.',
+IF(CONTAINS(',132015,132016,132001,132000,132005,132007,132012,132068,132069,', ',' &amp; TRIM({!$Record.tdc_tsw__Error_Code__c}) &amp; ','), 'Fix or replace the template in WhatsApp Manager, and update Utility_Template_Id__c if it changes. Until then every fallback fails.',
+IF(CONTAINS(',131042,131031,368,131045,133010,131048,', ',' &amp; TRIM({!$Record.tdc_tsw__Error_Code__c}) &amp; ','), 'Fix the WhatsApp Business account or sender number in Meta Business settings. All sends are affected, not only fallbacks.',
+'Check the error. If it is a problem with this one customer (for example 131026), nothing needs to change.')))</expression>
+    </formulas>
+    <formulas>
+        <description
+    >Why the utility template must not be sent, blank when it is usable. Blank category or PENDING status pass: the stored values are often not synced from Meta.</description>
+        <name>fxTemplateProblem</name>
+        <dataType>String</dataType>
+        <expression
+    >IF(AND(NOT(ISBLANK(TEXT({!Get_Utility_Template.x360I__Meta_Category__c}))), TEXT({!Get_Utility_Template.x360I__Meta_Category__c}) &lt;&gt; 'UTILITY'), 'Meta category in Salesforce is ' &amp; TEXT({!Get_Utility_Template.x360I__Meta_Category__c}),
+IF(CONTAINS(',REJECTED,PAUSED,DISABLED,DELETED,PENDING_DELETION,LIMIT_EXCEEDED,', ',' &amp; TEXT({!Get_Utility_Template.x360I__Meta_Status__c}) &amp; ','), 'Meta status in Salesforce is ' &amp; TEXT({!Get_Utility_Template.x360I__Meta_Status__c}),
+IF(TEXT({!Get_Utility_Template.tdc_tsw__Status__c}) = 'Inactive', 'Template is Inactive in the SMS App', '')))</expression>
+    </formulas>
+    <formulas>
+        <description
+    >Alert key when the fallback was not sent because the template is not usable.</description>
+        <name>fxBlockedKey</name>
+        <dataType>String</dataType>
+        <expression>'Fallback blocked: ' &amp; {!fxTemplateProblem}</expression>
+    </formulas>
+    <formulas>
+        <description>Alert title when the fallback was blocked.</description>
+        <name>fxBlockedTitle</name>
+        <dataType>String</dataType>
+        <expression
+    >'Utility fallback NOT sent: ' &amp; {!fxTemplateProblem}</expression>
+    </formulas>
+    <formulas>
+        <description>Alert meaning when the fallback was blocked.</description>
+        <name>fxBlockedMeaning</name>
+        <dataType>String</dataType>
+        <expression
+    >{!fxTemplateProblem} &amp; '. The fallback was not sent, so nothing was charged as marketing, but this customer got no fallback after the retries ran out. The same happens to every chain until the template is fixed.'</expression>
+    </formulas>
+    <formulas>
+        <description
+    >Alert meaning when creating the fallback failed.</description>
+        <name>fxCreateErrorMeaning</name>
+        <dataType>String</dataType>
+        <expression
+    >'Salesforce could not create the fallback Scheduled SMS: ' &amp; {!$Flow.FaultMessage}</expression>
+    </formulas>
+    <formulas>
+        <description
+    >Alerts for the same issue are grouped for 6 hours.</description>
+        <name>fxAlertWindowStart</name>
+        <dataType>DateTime</dataType>
+        <expression>NOW() - 6/24</expression>
+    </formulas>
+    <formulas>
+        <description
+    >Value stored on a message whose issue was already alerted.</description>
+        <name>fxGroupedValue</name>
+        <dataType>String</dataType>
+        <expression
+    >LEFT({!varAlertKey} &amp; ' (in earlier alert)', 255)</expression>
+    </formulas>
+    <formulas>
+        <description
+    >Value stored when the bell notification could not be sent.</description>
+        <name>fxBellFailedValue</name>
+        <dataType>String</dataType>
+        <expression
+    >LEFT({!varAlertKey} &amp; ' (bell failed: ' &amp; {!$Flow.FaultMessage} &amp; ')', 255)</expression>
+    </formulas>
+    <formulas>
+        <description
+    >This org's URL, for links in the alert. Not hardcoded.</description>
+        <name>fxOrgUrl</name>
+        <dataType>String</dataType>
+        <expression
+    >LEFT({!$Api.Partner_Server_URL_260}, FIND('/services', {!$Api.Partner_Server_URL_260}) - 1)</expression>
+    </formulas>
+    <formulas>
+        <description>Link to the SMS History record.</description>
+        <name>fxRecordUrl</name>
+        <dataType>String</dataType>
+        <expression
+    >IF(ISBLANK({!fxOrgUrl}), {!$Record.Id}, {!fxOrgUrl} &amp; '/' &amp; {!$Record.Id})</expression>
+    </formulas>
+    <formulas>
+        <description
+    >Only the last 4 digits of the customer's number go into the alert.</description>
+        <name>fxCustomerLast4</name>
+        <dataType>String</dataType>
+        <expression
+    >IF(ISBLANK({!$Record.tdc_tsw__ToNumber__c}), '', '...' &amp; RIGHT({!$Record.tdc_tsw__ToNumber__c}, 4))</expression>
+    </formulas>
+    <formulas>
+        <description>Template name for the alert.</description>
+        <name>fxTemplateName</name>
+        <dataType>String</dataType>
+        <expression
+    >BLANKVALUE({!Get_Alert_Template.Name}, '(not found)')</expression>
+    </formulas>
+    <formulas>
+        <description>Alert email subject.</description>
+        <name>fxEmailSubject</name>
+        <dataType>String</dataType>
+        <expression
+    >'[WA Smart Retry] ' &amp; {!varAlertTitle} &amp; ' - ' &amp; {!$Organization.Name}</expression>
+    </formulas>
+    <formulas>
+        <description>Bell title (Salesforce limit 250).</description>
+        <name>fxBellTitle</name>
+        <dataType>String</dataType>
+        <expression
+    >LEFT('WhatsApp utility fallback: ' &amp; {!varAlertTitle}, 250)</expression>
+    </formulas>
+    <formulas>
+        <description>Bell body (Salesforce limit 750).</description>
+        <name>fxBellBody</name>
+        <dataType>String</dataType>
+        <expression
+    >LEFT({!varAlertMeaning} &amp; ' Template: ' &amp; {!fxTemplateName} &amp; '. ' &amp; {!varAlertAction}, 750)</expression>
+    </formulas>
     <formulas>
         <description
     >True when the error code is in the settings list Retryable_Error_Codes__c.</description>
@@ -414,6 +1089,48 @@
     <interviewLabel
   >WA Smart Retry - On Failed Message {!$Flow.CurrentDateTime}</interviewLabel>
     <label>WA Smart Retry - On Failed Message</label>
+    <loops>
+        <name>Loop_Seats</name>
+        <label>Each seat holder</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Get_Seat_Holders</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Add_Seat_User</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Get_Active_Recipients</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>Loop_Permset_Assignees</name>
+        <label>Each permission set user</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Get_Permset_Assignees</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Add_Permset_User</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Get_Active_Recipients</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>Loop_Recipients</name>
+        <label>Each active recipient</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Get_Active_Recipients</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Add_Recipient</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Send_Bell</targetReference>
+        </noMoreValuesConnector>
+    </loops>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -451,8 +1168,227 @@
         <connector>
             <targetReference>Update_Fallback_Info</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Assign_Alert_Create_Error</targetReference>
+        </faultConnector>
         <inputReference>ssToSend</inputReference>
     </recordCreates>
+    <recordLookups>
+        <name>Get_Alert_Template</name>
+        <label>Get template for the alert</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound
+    >false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Recent_Alert</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Get_Recent_Alert</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>varAlertTemplateId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>tdc_tsw__Message_Template__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Recent_Alert</name>
+        <label>Get earlier alert for the same issue (6 hours)</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound
+    >false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Recent_Alert</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>WA_Fallback_Alert__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>varAlertKey</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>CreatedDate</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <elementReference>fxAlertWindowStart</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>tdc_tsw__Message__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Notification_Type</name>
+        <label>Get bell notification type</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound
+    >false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_SMS_Package_License</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Get_SMS_Package_License</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>WA_Smart_Retry_Alert</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>CustomNotificationType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_SMS_Package_License</name>
+        <label>Get SMS App licence</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound
+    >false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Seat_Holders</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Get_SMS_Permission_Set</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>NamespacePrefix</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>tdc_tsw</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>PackageLicense</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Seat_Holders</name>
+        <label>Get SMS App seat holders</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound
+    >false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Seat_Holders</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Get_SMS_Permission_Set</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>PackageLicenseId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_SMS_Package_License.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>UserPackageLicense</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_SMS_Permission_Set</name>
+        <label>Get SMS App permission set</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound
+    >false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Permset_Assignees</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>SMS_App_Permission_Set</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>NamespacePrefix</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>tdc_tsw</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>PermissionSet</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Permset_Assignees</name>
+        <label>Get users with the SMS App permission set</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound
+    >false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Permset_Assignees</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>PermissionSetId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_SMS_Permission_Set.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>PermissionSetAssignment</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Active_Recipients</name>
+        <label>Get active users among them</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound
+    >false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Recipients</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>In</operator>
+            <value>
+                <elementReference>colCandidateUserIds</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IsActive</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>User</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordLookups>
         <name>Get_Settings</name>
         <label>Get Smart Retry Settings</label>
@@ -461,7 +1397,7 @@
         <assignNullValuesIfNoRecordsFound
     >false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Check_Retryable</targetReference>
+            <targetReference>Get_Sending_Fallback</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -483,7 +1419,7 @@
         <assignNullValuesIfNoRecordsFound
     >false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Check_Is_Fallback_Message</targetReference>
+            <targetReference>Check_Fallback_Failed</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -576,6 +1512,9 @@
         <connector>
             <targetReference>Check_Utility_Template_Found</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Assign_Alert_Not_Found</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -589,6 +1528,50 @@
         <object>tdc_tsw__Message_Template__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordUpdates>
+        <description
+    >Stamped before sending, so a second failure of the same issue groups under this alert.</description>
+        <name>Stamp_Alert</name>
+        <label>Mark message as alerted</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Alert_Emails</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>WA_Fallback_Alert__c</field>
+            <value>
+                <elementReference>varAlertKey</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Stamp_Grouped</name>
+        <label>Mark message as part of an earlier alert</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>WA_Fallback_Alert__c</field>
+            <value>
+                <elementReference>fxGroupedValue</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Stamp_Bell_Failed</name>
+        <label>Note that the bell notification failed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>WA_Fallback_Alert__c</field>
+            <value>
+                <elementReference>fxBellFailedValue</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
     <recordUpdates>
         <name>Update_Retry_Info</name>
         <label>Record retry on failed message</label>
@@ -652,6 +1635,100 @@
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
+    <textTemplates>
+        <description>Alert email body.</description>
+        <name>ttEmailBody</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text
+    >A WhatsApp utility fallback in a customer Salesforce org has a problem.
+
+Issue: {!varAlertTitle}
+What it means: {!varAlertMeaning}
+What to do: {!varAlertAction}
+
+Org name: {!$Organization.Name}
+Org Id: {!$Organization.Id}
+Org URL: {!fxOrgUrl}
+
+Utility template: {!fxTemplateName}
+Template Id: {!varAlertTemplateId}
+Meta category stored in Salesforce: {!Get_Alert_Template.x360I__Meta_Category__c}
+Meta status stored in Salesforce: {!Get_Alert_Template.x360I__Meta_Status__c}
+SMS App template status: {!Get_Alert_Template.tdc_tsw__Status__c}
+(The stored Meta values are set when the template is created and are often out of date. Check WhatsApp Manager for the live category.)
+
+Message (SMS History): {!fxRecordUrl}
+Error code: {!$Record.tdc_tsw__Error_Code__c}
+Error message: {!$Record.tdc_tsw__Error_Message__c}
+Status: {!$Record.tdc_tsw__Status__c}
+Created: {!$Record.CreatedDate}
+Business number: {!$Record.tdc_tsw__Sender_Number__c}
+Customer number ends: {!fxCustomerLast4}
+Related record Id: {!$Record.tdc_tsw__Related_Object_Id__c}
+
+Settings (WA Smart Retry Setting &quot;Default&quot;): max retries {!Get_Settings.Max_Retries__c}, retry delay {!Get_Settings.Retry_Delay_Hours__c} h, fallback enabled {!Get_Settings.Fallback_Enabled__c}, utility template Id {!Get_Settings.Utility_Template_Id__c}.
+
+The same issue is not emailed again for 6 hours. Affected messages have &quot;Fallback Alert&quot; filled in on SMS History.
+Sent by the flow &quot;WA Smart Retry - On Failed Message&quot;.</text>
+    </textTemplates>
+    <variables>
+        <description
+    >Issue key, stored in WA_Fallback_Alert__c and used to group alerts.</description>
+        <name>varAlertKey</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Alert title.</description>
+        <name>varAlertTitle</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>What the issue means.</description>
+        <name>varAlertMeaning</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>What to do.</description>
+        <name>varAlertAction</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Template the alert is about.</description>
+        <name>varAlertTemplateId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description
+    >Users with an SMS App seat, or the SMS App permission set.</description>
+        <name>colCandidateUserIds</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Active users who get the bell notification.</description>
+        <name>colRecipientIds</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
     <variables>
         <description
     >The Scheduled SMS (retry or utility fallback) this run creates. Creating it is how the SMS App sends.</description>

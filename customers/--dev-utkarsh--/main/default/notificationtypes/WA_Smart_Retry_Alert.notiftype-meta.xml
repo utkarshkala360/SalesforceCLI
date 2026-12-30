@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomNotificationType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customNotifTypeName>WA Smart Retry Alert</customNotifTypeName>
+    <description
+  >Bell and mobile notification sent by the flow WA_Smart_Retry_On_Failure to SMS App users when a WhatsApp utility fallback has a problem (failed, treated as marketing, blocked, template not found).</description>
+    <desktop>true</desktop>
+    <masterLabel>WA Smart Retry Alert</masterLabel>
+    <mobile>true</mobile>
+</CustomNotificationType>

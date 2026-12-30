@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WA_Fallback_Alert__c</fullName>
+    <description
+  >For WA Smart Retry: set by the flow WA_Smart_Retry_On_Failure when this message had a utility fallback problem (the fallback failed, was blocked, wasn't found or couldn't be created). Holds the issue, for example "Fallback failed 131049". The first message of an issue alerts the team; the same issue within 6 hours gets "(in earlier alert)" appended and no new alert. Blank = no fallback problem.</description>
+    <externalId>false</externalId>
+    <label>Fallback Alert</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -38,4 +38,8 @@
         <field>Test_Sender_Numbers__c</field>
         <value xsi:nil="true" />
     </values>
+    <values>
+        <field>Alert_Emails__c</field>
+        <value xsi:type="xsd:string">help@360degreeapps.com</value>
+    </values>
 </CustomMetadata>
