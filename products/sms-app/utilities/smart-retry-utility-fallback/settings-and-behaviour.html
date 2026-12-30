@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WA Smart Retry settings</title>
-<meta name="claude:search" content="Reference for the eight Custom Metadata settings that control the WhatsApp Smart Retry and Utility Fallback flows of the 360 SMS App on Salesforce, what is fixed in the flows, every exit of each flow, and the reports that count each message once in its final state, with links. A metro-line diagram shows a message going from failure through retry, utility fallback and re-send, with a retry-timing calculator.">
+<meta name="claude:search" content="Setup guide for administrators of the WhatsApp Smart Retry add-on for 360 SMS App on Salesforce: the eight Custom Metadata settings with recommended values, do and don't guidelines, built-in behaviour, every check each flow makes, and the reports that count each message once in its final state. A flowchart shows which fields each step reads and writes, and a metro-line diagram shows a message going from failure through retry, utility fallback and re-send, with a retry-timing calculator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111418,#e8ebf0);--mute:light-dark(#525a66,#9aa3b2);--rule:light-dark(#dde1e7,#2a313c);--panel:light-dark(#f4f6f9,#161b23);
---red:#e6261f;--blue:light-dark(#0a5cff,#4d8bff);--amber:#ffb400;--green:light-dark(#00a05a,#2fc27f);--black:light-dark(#111418,#e8ebf0)}
+--red:#e6261f;--blue:light-dark(#0a5cff,#4d8bff);--amber:#ffb400;--green:light-dark(#00a05a,#2fc27f);--amberink:light-dark(#8a5a00,#ffc94d);--amberfill:#b37700;--black:light-dark(#111418,#e8ebf0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -93,61 +93,98 @@ footer{border-top:1px solid var(--rule)}
 
 <header class="band">
 <div class="wrap">
-<h1>WA Smart Retry settings</h1>
-<p class="lede">Eight settings on one Custom Metadata record, <code>WA_Smart_Retry_Setting.Default</code>, control the retry and fallback. Everything else is fixed in the two flows. Change a value in Setup and the next failed or incoming message uses it, with no new flow version.</p>
+<h1>WhatsApp Smart Retry settings</h1>
+<p class="lede">When Meta blocks a WhatsApp marketing template because the customer has reached their marketing message limit, Smart Retry sends it again later. If it still can't get through, Smart Retry sends an approved utility message instead, and re-sends the original as soon as the customer replies. Eight settings on one record control it.</p>
 
-<ol class="metro" aria-label="How one message moves through the flows">
-<li style="--c:var(--black)"><b>Template send fails</b><span>Outgoing SMS History turns <code>failed</code> with a retryable code, such as 131049.</span><small>Code not in the list: nothing happens</small></li>
-<li style="--c:var(--blue)"><b>Retry the same template</b><span>Up to <b style="display:inline;font-size:inherit">Max Retries</b> times, <b style="display:inline;font-size:inherit">Retry Delay (Hours)</b> after each failure.</span><small>Max Retries 0: go straight to the fallback</small></li>
-<li style="--c:var(--amber)"><b>Utility fallback</b><span>The one utility template goes out 1 minute after the last failure.</span><small>A fallback that fails is never retried</small></li>
-<li style="--c:var(--green)"><b>Customer replies</b><span>Any reply, typed or a button tap, whatever the label.</span><small>Stop, Unsubscribe, Cancel (SMS App keywords): no re-send</small></li>
+<ol class="metro" aria-label="How one message moves through Smart Retry">
+<li style="--c:var(--black)"><b>Template send fails</b><span>Meta returns a retryable error, such as 131049 (the customer's marketing limit).</span><small>Other errors: nothing happens</small></li>
+<li style="--c:var(--blue)"><b>Retry the same template</b><span>Up to <b style="display:inline;font-size:inherit">Max Retries</b> times, <b style="display:inline;font-size:inherit">Retry Delay (Hours)</b> apart.</span><small>Max Retries 0: go straight to the fallback</small></li>
+<li style="--c:var(--amber)"><b>Utility fallback</b><span>Your utility template goes out 1 minute after the last failed attempt.</span><small>A failed fallback is never retried</small></li>
+<li style="--c:var(--green)"><b>Customer replies</b><span>Any reply, typed or a button tap.</span><small>Unsubscribe keywords: no re-send</small></li>
 <li style="--c:var(--green)"><b>Original re-sent</b><span>The template that failed goes out again immediately, once.</span></li>
 </ol>
 
 <div class="must">
 <div><strong>Where</strong><p>Setup → Custom Metadata Types → WA Smart Retry Setting → Manage Records → <b>Default</b> → Edit</p></div>
-<div><strong>Switch off</strong><p>Deactivate the two flows. There is no master switch.</p></div>
-<div><strong>State in Utkarsh - Dev (2026-12-21)</strong><p>Both flows <b class="on">Active</b>, test numbers <b class="warn">empty</b>, reports live</p></div>
+<div><strong>Before going live</strong><p>Set <b>Utility Template Id</b> to your approved utility template, and assign the report permission set.</p></div>
+<div><strong>Switch off</strong><p>Deactivate the two WA Smart Retry flows. There is no separate on/off setting.</p></div>
 </div>
 </div>
 </header>
 
 <nav class="scroll band" style="padding-block:10px" aria-label="Sections">
-<a href="#edit">Where to edit</a><a href="#settings">Settings</a><a href="#fixed">Fixed behaviour</a><a href="#timing">Retry timing</a><a href="#guards">When flows stop</a><a href="#reports">Reports</a><a href="#writes">Fields written</a><a href="#send">Send timing rule</a><a href="#gotchas">Gotchas</a>
+<a href="#flow">Flowchart</a><a href="#edit">Where to edit</a><a href="#settings">Settings</a><a href="#guidelines">Guidelines</a><a href="#fixed">Built-in behaviour</a><a href="#timing">Retry timing</a><a href="#guards">When it stops</a><a href="#reports">Reports</a><a href="#writes">Fields</a><a href="#send">Scheduled sends</a>
 </nav>
+
+<section class="band" id="flow">
+<div class="wrap">
+<h2>Flowchart: which fields each step reads and writes</h2>
+<p>Field names are shown without the SMS App's <code>tdc_tsw__</code> prefix. Blue fields are your settings; the others are filled in by the SMS App or by the two flows.</p>
+<figure style="margin:18px 0 0">
+<div class="scroll">
+<svg viewBox="0 0 1200 1597" fill="currentColor" role="img" aria-label="Flowchart: a failed WhatsApp template send is retried up to Max Retries times, then a utility fallback is scheduled; a reply to the fallback re-sends the original once. Each step shows the fields it reads and writes." style="width:100%;min-width:900px;height:auto;display:block;color:var(--ink);font-family:Figtree,system-ui,sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<g font-size="12.5"><text x="40" y="26" font-weight="800">Field colours:</text>
+<rect x="140" y="16" width="12" height="12" rx="2" style="fill:var(--blue)"/><text x="158" y="26">WA Smart Retry Setting (Default)</text>
+<rect x="370" y="16" width="12" height="12" rx="2" fill="currentColor"/><text x="388" y="26">SMS History (Message)</text>
+<rect x="550" y="16" width="12" height="12" rx="2" style="fill:var(--amberink)"/><text x="568" y="26">Scheduled SMS</text>
+<rect x="680" y="16" width="12" height="12" rx="2" style="fill:var(--mute)"/><text x="698" y="26">other SMS App object</text>
+<rect x="860" y="15" width="22" height="14" rx="4" fill="none" stroke="currentColor" stroke-dasharray="4 3"/><text x="890" y="26">done by the SMS App</text></g>
+<rect x="40" y="70" width="390" height="59" rx="8" fill="var(--bg)" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/><text x="418" y="92" font-size="11" text-anchor="end" style="fill:var(--mute)">SMS App</text><text x="54" y="94" font-size="14.5" font-weight="800">1 · Template send fails</text><text x="54" y="116" font-size="12.5"><tspan>SMS App writes </tspan><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Status__c</tspan><tspan> = failed and </tspan><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Error_Code__c</tspan></text><rect x="40" y="175" width="390" height="76" rx="8" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><text x="54" y="199" font-size="14.5" font-weight="800">2 · Flow “On Failed Message” starts</text><text x="54" y="221" font-size="12.5"><tspan>when </tspan><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Name</tspan><tspan> = Outgoing, </tspan><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Status__c</tspan><tspan> = failed,</tspan></text><text x="54" y="238" font-size="12.5"><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Error_Code__c</tspan><tspan> not blank (after save, async)</tspan></text><rect x="40" y="297" width="390" height="76" rx="8" fill="var(--panel)" stroke="currentColor" stroke-width="2.5"/><polygon points="60,309 67,316 60,323 53,316" style="fill:var(--amber)"/><text x="74" y="321" font-size="14.5" font-weight="800">Error code retryable?</text><text x="54" y="343" font-size="12.5"><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Error_Code__c</tspan><tspan> is in </tspan><tspan style="fill:var(--blue)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Retryable_Error_Codes__c</tspan></text><text x="54" y="360" font-size="12.5"><tspan>(and the settings record Default exists)</tspan></text><rect x="40" y="419" width="390" height="59" rx="8" fill="var(--panel)" stroke="currentColor" stroke-width="2.5"/><polygon points="60,431 67,438 60,445 53,438" style="fill:var(--amber)"/><text x="74" y="443" font-size="14.5" font-weight="800">Was the failed message a fallback?</text><text x="54" y="465" font-size="12.5"><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Scheduled_SMS__c</tspan><tspan> → </tspan><tspan style="fill:var(--amberink)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">wa_is_utility_fallback__c</tspan></text><rect x="40" y="524" width="390" height="76" rx="8" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><text x="54" y="548" font-size="14.5" font-weight="800">Find the previous failure in the chain</text><text x="54" y="570" font-size="12.5"><tspan>same </tspan><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Related_Object_Id__c</tspan><tspan> and </tspan><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">SMS_Template__c</tspan><tspan>,</tspan></text><text x="54" y="587" font-size="12.5"><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Status__c</tspan><tspan> = failed, within </tspan><tspan style="fill:var(--blue)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Lookback_Hours__c</tspan></text><rect x="40" y="646" width="390" height="59" rx="8" fill="var(--panel)" stroke="currentColor" stroke-width="2.5"/><polygon points="60,658 67,665 60,672 53,665" style="fill:var(--amber)"/><text x="74" y="670" font-size="14.5" font-weight="800">Chain already fell back?</text><text x="54" y="692" font-size="12.5"><tspan>previous </tspan><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">wa_utility_fallback_initiated__c</tspan></text><rect x="40" y="751" width="390" height="76" rx="8" fill="var(--panel)" stroke="currentColor" stroke-width="2.5"/><polygon points="60,763 67,770 60,777 53,770" style="fill:var(--amber)"/><text x="74" y="775" font-size="14.5" font-weight="800">Retries so far &lt; Max Retries?</text><text x="54" y="797" font-size="12.5"><tspan>previous </tspan><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">wa_retry_count__c</tspan><tspan> (blank = 0)</tspan></text><text x="54" y="814" font-size="12.5"><tspan>compared with </tspan><tspan style="fill:var(--blue)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Max_Retries__c</tspan></text><rect x="40" y="873" width="390" height="110" rx="8" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><text x="54" y="897" font-size="14.5" font-weight="800">Schedule a retry of the same template</text><text x="54" y="919" font-size="12.5"><tspan>new Scheduled SMS: </tspan><tspan style="fill:var(--amberink)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">SMS_Template__c</tspan><tspan> = same,</tspan></text><text x="54" y="936" font-size="12.5"><tspan style="fill:var(--amberink)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Scheduled_Time__c</tspan><tspan> = now + </tspan><tspan style="fill:var(--blue)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Retry_Delay_Hours__c</tspan></text><text x="54" y="953" font-size="12.5"><tspan>this message: </tspan><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">wa_retry_count__c</tspan><tspan> = n + 1,</tspan></text><text x="54" y="970" font-size="12.5"><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">wa_retry_scheduled__c</tspan><tspan> = true</tspan></text><rect x="40" y="1029" width="390" height="76" rx="8" fill="var(--panel)" stroke="currentColor" stroke-width="2.5"/><polygon points="60,1041 67,1048 60,1055 53,1048" style="fill:var(--amber)"/><text x="74" y="1053" font-size="14.5" font-weight="800">Fallback on?</text><text x="54" y="1075" font-size="12.5"><tspan style="fill:var(--blue)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Fallback_Enabled__c</tspan><tspan> = true and the template</tspan></text><text x="54" y="1092" font-size="12.5"><tspan>in </tspan><tspan style="fill:var(--blue)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Utility_Template_Id__c</tspan><tspan> exists</tspan></text><rect x="40" y="1151" width="390" height="161" rx="8" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><text x="54" y="1175" font-size="14.5" font-weight="800">Schedule the utility fallback</text><text x="54" y="1197" font-size="12.5"><tspan>new Scheduled SMS, </tspan><tspan style="fill:var(--amberink)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Scheduled_Time__c</tspan><tspan> = now + 1 min:</tspan></text><text x="54" y="1214" font-size="12.5"><tspan style="fill:var(--amberink)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">SMS_Template__c</tspan><tspan> = </tspan><tspan style="fill:var(--blue)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Utility_Template_Id__c</tspan></text><text x="54" y="1231" font-size="12.5"><tspan style="fill:var(--amberink)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">wa_is_utility_fallback__c</tspan><tspan> = true</tspan></text><text x="54" y="1248" font-size="12.5"><tspan style="fill:var(--amberink)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">wa_utility_fallback_source__c</tspan><tspan> = this message</tspan></text><text x="54" y="1265" font-size="12.5"><tspan style="fill:var(--amberink)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">wa_utility_fallback_template__c</tspan><tspan> = its template</tspan></text><text x="54" y="1282" font-size="12.5"><tspan>this message:</tspan></text><text x="54" y="1299" font-size="12.5"><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">wa_utility_fallback_initiated__c</tspan><tspan> = true</tspan></text><rect x="650" y="70" width="390" height="76" rx="8" fill="var(--bg)" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/><text x="1028" y="92" font-size="11" text-anchor="end" style="fill:var(--mute)">SMS App</text><text x="664" y="94" font-size="14.5" font-weight="800">3 · Fallback sent, customer replies</text><text x="664" y="116" font-size="12.5"><tspan>fallback message: </tspan><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Scheduled_SMS__c</tspan><tspan> = its record</tspan></text><text x="664" y="133" font-size="12.5"><tspan>reply (Incoming): </tspan><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Message__c</tspan><tspan> = the fallback message</tspan></text><rect x="650" y="192" width="390" height="59" rx="8" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><text x="664" y="216" font-size="14.5" font-weight="800">4 · Flow “Utility Fallback Reply” starts</text><text x="664" y="238" font-size="12.5"><tspan>when an Incoming message is created (async)</tspan></text><rect x="650" y="297" width="390" height="76" rx="8" fill="var(--panel)" stroke="currentColor" stroke-width="2.5"/><polygon points="670,309 677,316 670,323 663,316" style="fill:var(--amber)"/><text x="684" y="321" font-size="14.5" font-weight="800">Test request?</text><text x="664" y="343" font-size="12.5"><tspan>text = test_utility_fallback and </tspan><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Sender_Number__c</tspan></text><text x="664" y="360" font-size="12.5"><tspan>is in </tspan><tspan style="fill:var(--blue)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Test_Sender_Numbers__c</tspan></text><rect x="650" y="419" width="390" height="93" rx="8" fill="var(--panel)" stroke="currentColor" stroke-width="2.5"/><polygon points="670,431 677,438 670,445 663,438" style="fill:var(--amber)"/><text x="684" y="443" font-size="14.5" font-weight="800">Reply to a Smart Retry fallback?</text><text x="664" y="465" font-size="12.5"><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Message__c</tspan><tspan> → </tspan><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Scheduled_SMS__c</tspan><tspan> →</tspan></text><text x="664" y="482" font-size="12.5"><tspan style="fill:var(--amberink)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">wa_is_utility_fallback__c</tspan><tspan> = true and</tspan></text><text x="664" y="499" font-size="12.5"><tspan style="fill:var(--amberink)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">wa_utility_fallback_template__c</tspan><tspan> is set</tspan></text><rect x="650" y="558" width="390" height="76" rx="8" fill="var(--panel)" stroke="currentColor" stroke-width="2.5"/><polygon points="670,570 677,577 670,584 663,577" style="fill:var(--amber)"/><text x="684" y="582" font-size="14.5" font-weight="800">Unsubscribe, or not an unlock reply?</text><text x="664" y="604" font-size="12.5"><tspan>reply is an Unsubscribe keyword (</tspan><tspan style="fill:var(--mute)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">General_Setup__c</tspan><tspan>)</tspan></text><text x="664" y="621" font-size="12.5"><tspan>or not in </tspan><tspan style="fill:var(--blue)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Unlock_Reply_Values__c</tspan><tspan> (when set)</tspan></text><rect x="650" y="680" width="390" height="76" rx="8" fill="var(--panel)" stroke="currentColor" stroke-width="2.5"/><polygon points="670,692 677,699 670,706 663,699" style="fill:var(--amber)"/><text x="684" y="704" font-size="14.5" font-weight="800">Original already re-sent?</text><text x="664" y="726" font-size="12.5"><tspan style="fill:var(--amberink)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">wa_utility_fallback_source__c</tspan><tspan> →</tspan></text><text x="664" y="743" font-size="12.5"><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">wa_utility_fallback_processed__c</tspan></text><rect x="650" y="802" width="390" height="110" rx="8" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><text x="664" y="826" font-size="14.5" font-weight="800">Re-send the original, immediately</text><text x="664" y="848" font-size="12.5"><tspan>new Scheduled SMS without a send time:</tspan></text><text x="664" y="865" font-size="12.5"><tspan style="fill:var(--amberink)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">SMS_Template__c</tspan><tspan> = </tspan><tspan style="fill:var(--amberink)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">wa_utility_fallback_template__c</tspan></text><text x="664" y="882" font-size="12.5"><tspan>source message:</tspan></text><text x="664" y="899" font-size="12.5"><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">wa_utility_fallback_processed__c</tspan><tspan> = true</tspan></text><rect x="650" y="958" width="390" height="93" rx="8" fill="var(--bg)" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/><text x="664" y="982" font-size="14.5" font-weight="800" style="fill:var(--mute)">Re-sent message is not linked back</text><text x="664" y="1004" font-size="12.5"><tspan>The SMS App deletes an immediate Scheduled SMS,</tspan></text><text x="664" y="1021" font-size="12.5"><tspan>so the new message has no </tspan><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Scheduled_SMS__c</tspan><tspan>:</tspan></text><text x="664" y="1038" font-size="12.5"><tspan>its delivery isn’t tracked in the reports.</tspan></text><rect x="40" y="1382" width="313.3333333333333" height="195" rx="8" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><text x="54" y="1406" font-size="14.5" font-weight="800">WA_Message_State__c</text><text x="54" y="1428" font-size="12.5"><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Name</tspan><tspan> = Incoming → Incoming</tspan></text><text x="54" y="1445" font-size="12.5"><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">wa_retry_scheduled__c</tspan><tspan> → Retried</tspan></text><text x="54" y="1462" font-size="12.5"><tspan>initiated + processed → Re-sent after reply</tspan></text><text x="54" y="1479" font-size="12.5"><tspan style="fill:var(--amberink)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">wa_is_utility_fallback__c</tspan><tspan> on its</tspan></text><text x="54" y="1496" font-size="12.5"><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Scheduled_SMS__c</tspan><tspan> → Utility fallback: …</tspan></text><text x="54" y="1513" font-size="12.5"><tspan>initiated only → Failed - fallback sent</tspan></text><text x="54" y="1530" font-size="12.5"><tspan>else </tspan><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Delivered__c</tspan><tspan>, </tspan><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Read__c</tspan><tspan>, </tspan><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Status__c</tspan><tspan>,</tspan></text><text x="54" y="1547" font-size="12.5"><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Error_Code__c</tspan><tspan> → Read, Delivered, Sent</tspan></text><text x="54" y="1564" font-size="12.5"><tspan>or Failed</tspan></text><rect x="383.3333333333333" y="1382" width="313.3333333333333" height="195" rx="8" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><text x="397.3333333333333" y="1406" font-size="14.5" font-weight="800">WA_Is_Sent / Delivered / Read__c</text><text x="397.3333333333333" y="1428" font-size="12.5"><tspan>Outgoing only, from </tspan><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Delivered__c</tspan><tspan>,</tspan></text><text x="397.3333333333333" y="1445" font-size="12.5"><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Read__c</tspan><tspan>, </tspan><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Status__c</tspan><tspan> and </tspan><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Error_Code__c</tspan></text><text x="397.3333333333333" y="1462" font-size="12.5"><tspan>Read counts as delivered and sent,</tspan></text><text x="397.3333333333333" y="1479" font-size="12.5"><tspan>delivered counts as sent: the funnels</tspan></text><text x="397.3333333333333" y="1496" font-size="12.5"><tspan>add them up.</tspan></text><rect x="726.6666666666666" y="1382" width="313.3333333333333" height="195" rx="8" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><text x="740.6666666666666" y="1406" font-size="14.5" font-weight="800">Engaged (report filter)</text><text x="740.6666666666666" y="1428" font-size="12.5"><tspan>the message has an Incoming reply</tspan></text><text x="740.6666666666666" y="1445" font-size="12.5"><tspan>whose </tspan><tspan style="fill:currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">Message__c</tspan><tspan> points to it</tspan></text><text x="740.6666666666666" y="1462" font-size="12.5"><tspan>counted once, however many replies</tspan></text>
+<polyline points="235.0,129 235.0,172" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><polyline points="235.0,251 235.0,294" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><polyline points="235.0,373 235.0,416" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><text x="243.0" y="400.0" font-size="12" font-weight="700" text-anchor="start">Yes</text><polyline points="235.0,478 235.0,521" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><text x="243.0" y="505.0" font-size="12" font-weight="700" text-anchor="start">No</text><polyline points="235.0,600 235.0,643" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><polyline points="235.0,705 235.0,748" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><text x="243.0" y="732.0" font-size="12" font-weight="700" text-anchor="start">No</text><polyline points="235.0,827 235.0,870" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><text x="243.0" y="854.0" font-size="12" font-weight="700" text-anchor="start">Yes</text><polyline points="430,335.0 507,335.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><text x="436" y="328.0" font-size="12" font-weight="700" text-anchor="start">No</text><rect x="510" y="321.0" width="64" height="28" rx="14" style="fill:var(--red)"/><text x="542.0" y="339.5" font-size="12.5" font-weight="800" text-anchor="middle" fill="#fff">Stop</text><polyline points="430,448.5 507,448.5" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><text x="436" y="441.5" font-size="12" font-weight="700" text-anchor="start">Yes</text><rect x="510" y="434.5" width="64" height="28" rx="14" style="fill:var(--red)"/><text x="542.0" y="453.0" font-size="12.5" font-weight="800" text-anchor="middle" fill="#fff">Stop</text><polyline points="430,675.5 507,675.5" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><text x="436" y="668.5" font-size="12" font-weight="700" text-anchor="start">Yes</text><rect x="510" y="661.5" width="64" height="28" rx="14" style="fill:var(--red)"/><text x="542.0" y="680.0" font-size="12.5" font-weight="800" text-anchor="middle" fill="#fff">Stop</text><polyline points="430,789.0 482,789.0 482,1009 235.0,1009 235.0,1026" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><text x="436" y="782.0" font-size="12" font-weight="700" text-anchor="start">No</text><polyline points="430,1067.0 507,1067.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><text x="436" y="1060.0" font-size="12" font-weight="700" text-anchor="start">No</text><rect x="510" y="1053.0" width="64" height="28" rx="14" style="fill:var(--red)"/><text x="542.0" y="1071.5" font-size="12.5" font-weight="800" text-anchor="middle" fill="#fff">Stop</text><polyline points="235.0,1105 235.0,1148" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><text x="243.0" y="1132.0" font-size="12" font-weight="700" text-anchor="start">Yes</text><polyline points="40,928.0 24,928.0 24,99.5 37,99.5" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)" stroke-dasharray="5 4"/><text transform="translate(17,513.75) rotate(-90)" font-size="12" font-weight="700" text-anchor="middle">retry sent at its time; if it fails, back to 1</text><polyline points="430,1231.5 610.0,1231.5 610.0,108.0 647,108.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)" stroke-dasharray="5 4"/><text x="438" y="1223.5" font-size="12" font-weight="700" text-anchor="start">fallback sent after 1 min</text><polyline points="845.0,146 845.0,189" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><polyline points="845.0,251 845.0,294" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><polyline points="845.0,373 845.0,416" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><text x="853.0" y="400.0" font-size="12" font-weight="700" text-anchor="start">No</text><polyline points="845.0,512 845.0,555" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><text x="853.0" y="539.0" font-size="12" font-weight="700" text-anchor="start">Yes</text><polyline points="845.0,634 845.0,677" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><text x="853.0" y="661.0" font-size="12" font-weight="700" text-anchor="start">No</text><polyline points="845.0,756 845.0,799" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><text x="853.0" y="783.0" font-size="12" font-weight="700" text-anchor="start">No</text><polyline points="845.0,912 845.0,955" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)" stroke-dasharray="5 4"/><polyline points="1040,335.0 1101,335.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><text x="1046" y="328.0" font-size="12" font-weight="700" text-anchor="start">Yes</text><rect x="1104" y="321.0" width="87" height="28" rx="14" style="fill:var(--amberfill)"/><text x="1147.5" y="339.5" font-size="12.5" font-weight="800" text-anchor="middle" fill="#fff">Test send</text><polyline points="1040,465.5 1101,465.5" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><text x="1046" y="458.5" font-size="12" font-weight="700" text-anchor="start">No</text><rect x="1104" y="451.5" width="64" height="28" rx="14" style="fill:var(--red)"/><text x="1136.0" y="470.0" font-size="12.5" font-weight="800" text-anchor="middle" fill="#fff">Stop</text><polyline points="1040,596.0 1101,596.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><text x="1046" y="589.0" font-size="12" font-weight="700" text-anchor="start">Yes</text><rect x="1104" y="582.0" width="64" height="28" rx="14" style="fill:var(--red)"/><text x="1136.0" y="600.5" font-size="12.5" font-weight="800" text-anchor="middle" fill="#fff">Stop</text><polyline points="1040,718.0 1101,718.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/><text x="1046" y="711.0" font-size="12" font-weight="700" text-anchor="start">Yes</text><rect x="1104" y="704.0" width="64" height="28" rx="14" style="fill:var(--red)"/><text x="1136.0" y="722.5" font-size="12.5" font-weight="800" text-anchor="middle" fill="#fff">Stop</text><text x="40" y="1364" font-size="15" font-weight="800">5 · Reports read these fields (formulas, no flow involved)</text>
+</svg>
+</div>
+<figcaption class="mute" style="margin-top:10px;max-width:80ch">A failed send is retried until Retries so far reaches Max Retries. Each retry is a new send that comes back to step 1 if it fails. The chain is linked through <code>wa_retry_count__c</code> on the previous failure. After the last retry, the utility fallback is scheduled. A reply to the fallback re-sends the original template once, found through <code>wa_utility_fallback_source__c</code> and <code>wa_utility_fallback_template__c</code> on the fallback's Scheduled SMS.</figcaption>
+</figure>
+</div>
+</section>
 
 <section class="band panelband" id="edit">
 <div class="wrap">
-<h2>Edit settings in Setup, then sync the repo</h2>
-<p>The type is Subscriber Controlled, so admins can edit the record in production without a deploy.</p>
+<h2>Change settings in Setup, no deployment needed</h2>
 <ol class="steps">
 <li><div><b>Open the type.</b> Setup → Quick Find “Custom Metadata Types” → <b>WA Smart Retry Setting</b> → Manage Records.</div></li>
-<li><div><b>Edit the Default record.</b> The flows read only the record named <code>Default</code>. Hover the ⓘ next to a field for its help text.</div></li>
-<li><div><b>Save.</b> The change applies to the next message the flows process. Sends already scheduled keep the time they were given.</div></li>
-<li><div><b>Bring the repo back in line.</b> Retrieve the record into <code>customers/&lt;customer&gt;/main/default/customMetadata/</code>, then publish it:<br><code>node scripts/sync/repo-sync.mjs publish customers/&lt;customer&gt;/main/default/customMetadata -m "retrieve(&lt;customer&gt;): smart retry settings"</code></div></li>
+<li><div><b>Edit the Default record.</b> Smart Retry reads only the record named <code>Default</code>. Hover the ⓘ next to a field for its help text.</div></li>
+<li><div><b>Save.</b> The next failed or incoming message uses the new values. Sends that are already scheduled keep their time.</div></li>
+<li><div><b>Find your utility template's Id.</b> Open the template under SMS Templates; the 18-character Id is in the address bar, after <code>/tdc_tsw__Message_Template__c/</code>.</div></li>
 </ol>
 </div>
 </section>
 
 <section class="band" id="settings">
 <div class="wrap">
-<h2>WA Smart Retry Setting: 8 fields on one record</h2>
-<p>Values shown are the Utkarsh - Dev <code>Default</code> record.</p>
+<h2>Eight settings on one record</h2>
 <div class="scroll">
 <table class="stack">
-<thead><tr><th>Field</th><th>Type</th><th>Dev value</th><th>What it does</th></tr></thead>
+<thead><tr><th>Field</th><th>Type</th><th>Recommended</th><th>What it does</th></tr></thead>
 <tbody id="rows"></tbody>
 </table>
 </div>
 <div class="rulebox">
-<p><b>Lists.</b> Comma-separated, no spaces around commas. Reply matching is case-insensitive and against the <b>whole</b> reply, trimmed. Error codes may have spaces.</p>
+<p><b>Lists.</b> Separate values with commas, no spaces around them. Replies are matched against the whole message, ignoring case and surrounding spaces.</p>
 </div>
 </div>
 </section>
 
-<section class="band panelband" id="fixed">
+<section class="band panelband" id="guidelines">
 <div class="wrap">
-<h2>Fixed in the flows: not settings, on purpose</h2>
+<h2>Guidelines for a safe setup</h2>
+<div class="cols">
+<div>
+<h3 class="on">Do</h3>
+<ul class="stop" id="doList" style="--c:var(--green)"></ul>
+</div>
+<div>
+<h3 class="warn">Don't</h3>
+<ul class="stop" id="dontList" style="--c:var(--red)"></ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="fixed">
+<div class="wrap">
+<h2>Built-in behaviour you don't need to configure</h2>
 <div class="scroll">
 <table class="stack">
 <thead><tr><th>Behaviour</th><th>Value</th><th>Why</th></tr></thead>
@@ -157,53 +194,61 @@ footer{border-top:1px solid var(--rule)}
 </div>
 </section>
 
-<section class="band" id="timing">
+<section class="band panelband" id="timing">
 <div class="wrap">
 <h2>Retry timing: each wait starts when the previous attempt fails</h2>
-<p>Every retry waits <code>Retry Delay (Hours)</code>, at least 1 hour. The fallback goes 1 minute after the last failure. The async path adds a few seconds to a minute on top. Try values:</p>
+<p>Every retry waits <code>Retry Delay (Hours)</code>, at least 1 hour. The fallback goes 1 minute after the last failure. Allow up to a minute of processing on top. Try your values:</p>
 <div class="calc">
 <form id="calcf" autocomplete="off">
-<div class="f"><label for="cMax">Max Retries</label><input type="number" id="cMax" min="0" max="48" step="1" value="24"></div>
+<div class="f"><label for="cMax">Max Retries</label><input type="number" id="cMax" min="0" max="48" step="1" value="1"></div>
 <div class="f"><label for="cDelay">Retry Delay (hours)</label><input type="number" id="cDelay" min="1" step="1" value="1"></div>
 <div class="f"><label for="cLb">Look-back (hours)</label><input type="number" id="cLb" min="1" step="1" value="24"></div>
 <div class="f"><label class="chk"><input type="checkbox" id="cFbOn" checked> Fallback enabled</label></div>
 </form>
 <div>
-<p class="big" id="calcSum">With these settings, a failed send gets 24 retries, then the utility fallback.</p>
+<p class="big" id="calcSum">With these settings, a failed send gets 1 retry, then the utility fallback.</p>
 <ul class="tl" id="tl" aria-live="polite"></ul>
-<p class="mute" style="margin-top:12px">Starts with the values in Utkarsh - Dev. Assumes every attempt fails with a retryable code.</p>
+<p class="mute" style="margin-top:12px">Assumes every attempt fails with a retryable code. If any attempt is delivered, the chain stops there.</p>
 </div>
 </div>
 </div>
 </section>
 
-<section class="band panelband" id="guards">
+<section class="band" id="guards">
 <div class="wrap">
-<h2>When the flows stop: every exit, in order</h2>
+<h2>When Smart Retry stops: every check, in order</h2>
 <div class="cols">
 <div>
-<h3>WA Smart Retry - On Failed Message</h3>
-<p class="mute">Runs when an Outgoing SMS History is updated to <code>failed</code> with an error code (only on the update that makes it match), on the async path outside the package's save.</p>
+<h3>When a message fails</h3>
+<p class="mute">Flow “WA Smart Retry - On Failed Message”. Runs after the SMS App has saved the failure, in its own transaction.</p>
 <ul class="stop" id="stopA"></ul>
 </div>
 <div>
-<h3>WA Smart Retry - Utility Fallback Reply</h3>
-<p class="mute">Runs when an Incoming SMS History is created, on the async path.</p>
+<h3>When the customer replies</h3>
+<p class="mute">Flow “WA Smart Retry - Utility Fallback Reply”. Runs after each incoming message is saved, in its own transaction.</p>
 <ul class="stop" id="stopB"></ul>
 </div>
 </div>
 </div>
 </section>
 
-<section class="band" id="reports">
+<section class="band panelband" id="reports">
 <div class="wrap">
 <h2>Reports count each message once, in its final state</h2>
-<p>Every retry, fallback and re-send is its own SMS History row. The SMS App's managed reports count them all, so a message that failed 4 times shows 4 failures. 11 of those 20 reports also filter Channel = SMS and show nothing for WhatsApp. Our reports use the formula <code>WA_Message_State__c</code> and leave out the attempts a later row replaced.</p>
+<p>Every retry, fallback and re-send is saved as its own SMS History record. Standard SMS History reports therefore count each attempt: a message tried 4 times shows as 4. The Smart Retry reports use the field <code>WA Message State</code> and leave out attempts that a later one replaced.</p>
 <div class="cols" style="margin-top:18px">
 <div>
-<h3>Reports in Utkarsh - Dev</h3>
+<h3>Dashboard and reports (folder “WA Smart Retry”)</h3>
+<p>The <b>WhatsApp Smart Retry</b> dashboard opens with two funnels, then charts and a message log table. Filter it by <b>template</b>, <b>date</b> and <b>final state</b>. Each report shows its chart on top and the SMS History rows below; change date, template or state under Filters.</p>
+<p><b>The funnels are cumulative:</b> each stage includes the next. A read message counts as read, delivered and sent.</p>
+<ul class="stop" style="--c:var(--blue)">
+<li><b>Primary messages</b>: messages → sent (accepted by WhatsApp) → delivered → read → engaged (the recipient replied: button tap or text), plus failed. Each message counts once, in its final state.</li>
+<li><b>Utility fallback</b>: fallbacks → sent → delivered → read → engaged (any reply, unsubscribe replies included), plus <b>primary re-sent</b>: originals sent again after a reply.</li>
+<li><b>Not shown yet:</b> whether a re-sent primary message was delivered or read. The re-send goes out immediately, so it isn't linked to the fallback. Look it up in the message log by number and template.</li>
+<li><b>Engaged means replied.</b> Link clicks aren't counted.</li>
+</ul>
 <ul class="stop" id="reportList" style="--c:var(--blue)"></ul>
-<p class="mute">Folder: <a href="https://utkarshkala-dev-ed.develop.lightning.force.com/lightning/r/ReportFolder/00ldN00000CibRZQAZ/view">WA Smart Retry</a>. Links work for Utkarsh - Dev only; report Ids differ per org. Users need the permission set <code>WA_Smart_Retry_Reports</code> to see the fields.</p>
+<p class="mute">Assign the permission set <b>WA Smart Retry Reports</b> to everyone who runs them. Without it, the Smart Retry fields show blank, even for administrators.</p>
 </div>
 <div>
 <h3>WA Message State values</h3>
@@ -215,42 +260,33 @@ footer{border-top:1px solid var(--rule)}
 </div>
 </div>
 </div>
-<p class="big" style="margin-top:22px">Check on 2026-12-21: 2 real failures, each retried once and failed again, are 4 failed rows. The final-state reports show 2 Failed.</p>
 </div>
 </section>
 
-<section class="band panelband" id="writes">
+<section class="band" id="writes">
 <div class="wrap">
-<h2>Fields the flows write: the audit trail per message</h2>
-<p>The flows reuse the <code>wa_*</code> fields from the prototype. <code>WA_Message_State__c</code> is computed from them.</p>
+<h2>Fields Smart Retry fills in</h2>
+<p>Read-only for users. Smart Retry uses them to track each chain, and WA Message State is calculated from them.</p>
 <div class="scroll">
 <table class="stack">
-<thead><tr><th>Field</th><th>Object</th><th>Set by</th><th>Meaning</th></tr></thead>
+<thead><tr><th>Field</th><th>Object</th><th>Set when</th><th>Meaning</th></tr></thead>
 <tbody id="wrows"></tbody>
 </table>
 </div>
 </div>
 </section>
 
-<section class="band" id="send">
+<section class="band panelband" id="send">
 <div class="wrap">
-<h2>The fallback must be scheduled; the re-send goes immediately</h2>
-<p class="big">A Scheduled SMS with both date fields blank is sent right away and then <span class="warn">deleted by the package</span>. With both set, even only 1 minute ahead, the record is kept.</p>
-<p>The reply flow finds the fallback through Incoming → replied Outgoing → its Scheduled SMS. If that Scheduled SMS were deleted, the reply couldn't be matched, so the fallback is always scheduled 1 minute ahead and retries at least 1 hour ahead. The flows set <code>tdc_tsw__Scheduled_Time__c</code> and <code>tdc_tsw__Next_SMS_Send_Date__c</code> to the same time; the package truncates it to the minute.</p>
-<p>The re-send after the reply goes out immediately, inside the 24-hour window the reply opens. Its Scheduled SMS is deleted, which is fine because nothing has to match it later; its SMS History row still shows the outcome.</p>
-</div>
-</section>
-
-<section class="band panelband" id="gotchas">
-<div class="wrap">
-<h2>Gotchas before changing values</h2>
-<ul class="stop" id="gotchaList" style="--c:var(--amber)"></ul>
+<h2>Why the fallback is always scheduled</h2>
+<p class="big">The SMS App removes a Scheduled SMS once it has sent an immediate message. A message scheduled even one minute ahead keeps its record.</p>
+<p>Smart Retry recognises a reply to the fallback through that Scheduled SMS record, so the fallback is always scheduled 1 minute ahead and retries at least 1 hour ahead. The re-send after the customer's reply goes out immediately, while the conversation is open; its SMS History record still shows how it went.</p>
 </div>
 </section>
 
 <footer class="band">
 <div class="wrap mute">
-<p>Source: the deployed metadata in <code>customers/--dev-utkarsh--/main/default/</code>: flows <code>WA_Smart_Retry_On_Failure</code> (v3) and <code>WA_Utility_Fallback_On_Reply</code> (v4), type <code>WA_Smart_Retry_Setting__mdt</code>, formula <code>WA_Message_State__c</code>, reports in <code>reports/WA_Smart_Retry</code>, permission set <code>WA_Smart_Retry_Reports</code>. Full KB: <code>products/sms-app/utilities/smart-retry-utility-fallback/</code>, page 06. The fallback, reply and re-send haven't yet run end to end on this version.</p>
+<p>WhatsApp Smart Retry for 360 SMS App. Components: flows WA Smart Retry - On Failed Message and WA Smart Retry - Utility Fallback Reply, custom metadata type WA Smart Retry Setting, SMS History fields WA Message State, WA Sent, WA Delivered and WA Read, report folder WA Smart Retry, permission set WA Smart Retry Reports.</p>
 </div>
 </footer>
 
@@ -259,91 +295,106 @@ footer{border-top:1px solid var(--rule)}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const groups=[
  {g:'Retry',c:'var(--blue)',f:[
-  ['Max Retries','Max_Retries__c','Number(3,0)','24 <span class="mute">(dev testing; was 1)</span>','Retries of the same template to the same record before the fallback. 0 = no retries, straight to the fallback.'],
-  ['Retry Delay (Hours)','Retry_Delay_Hours__c','Number(4,0)','1','Hours after each failure before the next retry. Minimum 1; blank = 1. Same wait for every retry.'],
-  ['Retryable Error Codes','Retryable_Error_Codes__c','Text 255','131049','Meta error codes that start a retry or fallback. 131049 is the per-user marketing limit. <span class="warn">Never add 131026 (undeliverable): it caused the 180-send loop of 2026-09-02.</span>'],
-  ['Look-back (Hours)','Lookback_Hours__c','Number(4,0)','24','How far back to look for the previous failure of the same template to the same record. Each failure links only to the one before it, so it must be longer than Retry Delay (Hours). Within this window after a chain fell back, the same template to that record isn\u2019t retried again. Blank = 24.']]},
+  ['Max Retries','Max_Retries__c','Number','1 to 3','Times the same template is re-sent to the same person before the fallback. 0 = no retries, straight to the fallback.'],
+  ['Retry Delay (Hours)','Retry_Delay_Hours__c','Number','1 or more','Hours after each failure before the next retry. Minimum 1; blank = 1. Every retry waits the same time.'],
+  ['Retryable Error Codes','Retryable_Error_Codes__c','Text','131049','Meta error codes that start a retry or fallback. List only temporary errors; see the guidelines.'],
+  ['Look-back (Hours)','Lookback_Hours__c','Number','24','How far back Smart Retry looks for the previous failed attempt of the same template to the same person. Must be longer than Retry Delay. Also: for this long after a fallback, the same template to that person isn’t retried again. Blank = 24.']]},
  {g:'Fallback',c:'var(--amber)',f:[
-  ['Fallback Enabled','Fallback_Enabled__c','Checkbox','true','When retries run out, send the utility template. Off = the chain ends.'],
-  ['Utility Template Id','Utility_Template_Id__c','Text 18','a0EdN000003YjU1UAK','Id of the one approved utility template (dev: status_update_v1 • English), used for every failed template and the test keyword. Ids differ per org: set it in each org. Not found = no fallback.']]},
+  ['Fallback Enabled','Fallback_Enabled__c','Checkbox','On','When retries run out, send the utility template. Off = Smart Retry only retries.'],
+  ['Utility Template Id','Utility_Template_Id__c','Text 18','Your template’s Id','Record Id of your approved UTILITY template, sent as the fallback for any failed template. If it’s blank or wrong, no fallback is sent.']]},
  {g:'Reply',c:'var(--green)',f:[
-  ['Unlock Reply Values','Unlock_Reply_Values__c','Text 255','<span class="mute">blank</span>','Optional filter on the reply text. Blank = any reply, typed or a button tap with any label, re-sends the original. If set, only these replies do.']]},
+  ['Unlock Reply Values','Unlock_Reply_Values__c','Text','Blank','Optional. Blank = any reply re-sends the original. To accept only certain replies, list them, e.g. the button text of your utility template.']]},
  {g:'Testing',c:'var(--red)',f:[
-  ['Test Sender Numbers','Test_Sender_Numbers__c','Text 255','<span class="warn">blank</span>','WhatsApp numbers allowed to send the keyword test_utility_fallback, with country code, + optional. Blank = testing off.']]}
+  ['Test Sender Numbers','Test_Sender_Numbers__c','Text','Blank in daily use','WhatsApp numbers (with country code) that may send test_utility_fallback to trigger a test fallback. Blank = testing off.']]}
 ];
-document.getElementById('rows').innerHTML=groups.map(g=>`<tr class="grp"><td colspan="4" style="--c:${g.c}"><span></span>${g.g}</td></tr>`+g.f.map(r=>`<tr><td><b>${r[0]}</b><code>${r[1]}</code></td><td>${r[2]}</td><td class="val${r[3]==='true'?' on':''}">${r[3]}</td><td>${r[4]}</td></tr>`).join('')).join('');
+document.getElementById('rows').innerHTML=groups.map(g=>`<tr class="grp"><td colspan="4" style="--c:${g.c}"><span></span>${g.g}</td></tr>`+g.f.map(r=>`<tr><td><b>${r[0]}</b><code>${r[1]}</code></td><td>${r[2]}</td><td class="val">${r[3]}</td><td>${r[4]}</td></tr>`).join('')).join('');
+
+const dos=[
+ '<b>Use an approved UTILITY template with a quick-reply button</b> for the fallback, for example “Tap to receive your update”. A reply is what lets Smart Retry re-send the original.',
+ '<b>Keep Max Retries small (1 to 3) with at least an hour between tries.</b> The marketing limit is per customer and eases over time, so quick repeats rarely help.',
+ '<b>Maintain unsubscribe keywords in the SMS App.</b> Smart Retry uses the same Unsubscribe keywords, so a customer who replies with one never gets the original again.',
+ '<b>Test with your own number first.</b> Add it to Test Sender Numbers, send test_utility_fallback from WhatsApp, reply to the utility message, and check the original arrives. Then clear the field.',
+ '<b>Assign the WA Smart Retry Reports permission set</b> to everyone who reports on WhatsApp messages.',
+ '<b>Check a retry that doesn’t arrive</b> on its Scheduled SMS record: Status and Next SMS Send Date show whether it is still waiting.'
+];
+const donts=[
+ '<b>Don’t list permanent errors</b> such as 131026 (message undeliverable) or invalid-number errors in Retryable Error Codes. Retrying them only sends more messages that can’t arrive.',
+ '<b>Don’t set Look-back shorter than Retry Delay.</b> Each failure would miss the one before it, and the chain would never end.',
+ '<b>Don’t use the utility template for your campaigns</b> while it is the fallback template, so a fallback is always a different message from the one that failed.',
+ '<b>Don’t leave numbers in Test Sender Numbers</b> after testing. Use full numbers with country code: the match is “contains”, so a short entry can match other customers.',
+ '<b>Don’t judge results from standard SMS reports alone.</b> They count every attempt; use the WA Smart Retry reports for one row per message.',
+ '<b>Don’t change settings mid-campaign</b> and expect scheduled retries to move: sends already scheduled keep their time.'
+];
+const li2=a=>a.map(t=>`<li>${t}</li>`).join('');
+document.getElementById('doList').innerHTML=li2(dos);
+document.getElementById('dontList').innerHTML=li2(donts);
 
 const fixed=[
- ['Fallback send time','1 minute after the last failure','Must be a scheduled send, or the package deletes the Scheduled SMS and the reply can’t be matched.'],
- ['Re-send of the original','Immediately after the reply','The reply opens the 24-hour window. If the re-send fails again, the chain already fell back, so it stops.'],
- ['Which template is re-sent','The one that failed','Taken from the failed message and stored on the fallback’s Scheduled SMS. No mapping table.'],
- ['Unsubscribe check','SMS App keywords','SMS Setting records of type Unsubscribe (dev: Stop, Unsubscribe, Cancel). Add keywords in the SMS App.'],
- ['Test keyword','test_utility_fallback','Only from numbers in Test Sender Numbers. Sends the utility template a minute later; replying re-sends the last non-utility template sent to that record.'],
- ['Fallbacks per chain','One','Same record and template within Look-back.'],
- ['Re-sends per fallback','One','The original failure is marked processed.']
+ ['Fallback send time','1 minute after the last failure','Must be a scheduled send so the reply can be matched to it.'],
+ ['Re-send of the original','Immediately after the reply','The customer has just replied, so the conversation is open.'],
+ ['Which template is re-sent','The one that failed','Taken from the failed message. No mapping to maintain.'],
+ ['Unsubscribe check','SMS App Unsubscribe keywords','The same keywords the SMS App already uses.'],
+ ['Fallbacks per chain','One','For the same template and person within Look-back.'],
+ ['Re-sends per fallback','One','Further replies don’t send it again.'],
+ ['Test keyword','test_utility_fallback','Only from numbers in Test Sender Numbers.']
 ];
 document.getElementById('frows').innerHTML=fixed.map(r=>`<tr><td><b>${r[0]}</b></td><td class="val">${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 
 const stopA=[
- ['Settings record Default missing, or error code not in Retryable Error Codes','var(--black)'],
- ['The failed message was itself a utility fallback (its Scheduled SMS has wa_is_utility_fallback__c). Never retried, never falls back again.','var(--amber)'],
- ['The previous failure of this template to this record (within Look-back) already started a fallback: one fallback per chain','var(--amber)'],
+ ['Settings record Default missing, or the error code isn’t in Retryable Error Codes','var(--black)'],
+ ['The failed message was itself a utility fallback: never retried, never falls back again','var(--amber)'],
+ ['The previous failed attempt of this template to this person (within Look-back) already led to a fallback: one fallback per chain','var(--amber)'],
  ['Retries so far &lt; Max Retries → <b>schedule a retry</b> Retry Delay (Hours) later','var(--blue)'],
- ['Otherwise, Fallback Enabled and the Utility Template Id exists → <b>schedule the fallback</b> 1 minute later','var(--amber)'],
- ['Otherwise → chain ends','var(--red)']
+ ['Otherwise, Fallback Enabled and the Utility Template Id is valid → <b>schedule the fallback</b> 1 minute later','var(--amber)'],
+ ['Otherwise → the chain ends','var(--red)']
 ];
 const stopB=[
  ['Settings record Default missing','var(--black)'],
- ['Text is test_utility_fallback from a number in Test Sender Numbers → <b>schedule a test fallback</b>','var(--red)'],
- ['The replied-to message was not sent by a fallback Scheduled SMS','var(--amber)'],
- ['Reply is an SMS App unsubscribe keyword, or isn’t in Unlock Reply Values (only when that list is set)','var(--green)'],
- ['Original failure already marked processed: the original is re-sent only once','var(--green)'],
- ['Otherwise → <b>re-send the original template immediately</b> and mark the original failure processed','var(--green)']
+ ['Text is test_utility_fallback from a number in Test Sender Numbers → <b>send a test fallback</b>','var(--red)'],
+ ['The message being replied to isn’t a Smart Retry fallback','var(--amber)'],
+ ['Reply is an Unsubscribe keyword, or isn’t in Unlock Reply Values (only when that list is set)','var(--green)'],
+ ['The original was already re-sent once','var(--green)'],
+ ['Otherwise → <b>re-send the original template immediately</b>','var(--green)']
 ];
 const li=a=>a.map(([t,c])=>`<li style="--c:${c}">${t}</li>`).join('');
 document.getElementById('stopA').innerHTML=li(stopA);
 document.getElementById('stopB').innerHTML=li(stopB);
 
-const base='https://utkarshkala-dev-ed.develop.lightning.force.com/lightning/r/Report/';
 const reports=[
- ['00OdN00000DCheQUAT','WhatsApp messages - final state','Each outgoing message once, by final state (donut). Leaves out Retried and Re-sent after reply.'],
- ['00OdN00000DChePUAT','WhatsApp failures per day - final state','States containing “Failed”, per day. 4 failed attempts = 1. Replaces Failed SMS Per Day for WhatsApp.'],
- ['00OdN00000DCheRUAT','Smart Retry - all attempts by state','Every outgoing row, replaced attempts included: retry and fallback traffic. Don’t use it to count messages.']
+ ['WhatsApp messages - final state','Each outgoing message once, by its final state. Use it to see how many messages reached customers.'],
+ ['WhatsApp failures per day - final state','Messages whose final state is a failure, per day. A message that failed 4 times counts once.'],
+ ['Smart Retry - all attempts by state','Every attempt, including those Smart Retry replaced: shows how much retry and fallback traffic there was. Not for counting messages.'],
+ ['WhatsApp final state by template','Each message once, grouped by template and final state.'],
+ ['WhatsApp message log - final state','One row per message, newest first.'],
+ ['WhatsApp funnel - primary messages','Primary messages by template: sent, delivered and read counts with rates. Each stage includes the next.'],
+ ['WhatsApp engaged - primary messages','Primary messages that got at least one reply.'],
+ ['WhatsApp failed - primary messages','Primary messages that WhatsApp did not accept, including those that got a utility fallback.'],
+ ['WhatsApp funnel - utility fallback','Utility fallbacks per day: sent, delivered and read, with rates.'],
+ ['WhatsApp engaged - utility fallback','Utility fallbacks that got at least one reply.'],
+ ['WhatsApp primary re-sent after fallback','Failed primary messages sent again because the recipient replied to the fallback, by original template.']
 ];
-document.getElementById('reportList').innerHTML=reports.map(r=>`<li><a href="${base}${r[0]}/view"><b>${r[1]}</b></a><br>${r[2]}</li>`).join('');
+document.getElementById('reportList').innerHTML=reports.map(r=>`<li><b>${r[0]}</b><br>${r[1]}</li>`).join('');
 
 const states=[
  ['Retried','No','This attempt failed and a retry followed'],
  ['Re-sent after reply','No','Failed, fallback sent, customer replied, original re-sent'],
  ['Failed - fallback sent','Yes','Utility fallback sent, no reply yet'],
  ['Utility fallback: Read / Delivered / Sent / Failed','Yes','The fallback message itself'],
- ['Read / Delivered / Sent / Failed','Yes','Any other outgoing message. Any error code = Failed, including status Send with error 131056.'],
- ['Incoming','—','A reply']
+ ['Read / Delivered / Sent / Failed','Yes','Any other outgoing message. Any Meta error counts as Failed.'],
+ ['Incoming','—','A reply from the customer']
 ];
 document.getElementById('srows').innerHTML=states.map(r=>`<tr><td><b>${r[0]}</b></td><td class="val${r[1]==='Yes'?' on':''}">${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 
 const writes=[
- ['wa_retry_count__c','SMS History','Retry flow','Retry number this failure started (1, 2, …). The next failure reads it to count the chain.'],
- ['wa_retry_scheduled__c','SMS History','Retry flow','True when a retry was scheduled from this failure. Makes the state Retried.'],
- ['wa_utility_fallback_initiated__c','SMS History','Retry flow','True when a fallback was sent from this failure. Blocks a second fallback in the chain.'],
- ['wa_utility_fallback_processed__c','SMS History','Reply flow','True once the customer replied and the original was re-sent. Blocks a second re-send. Not set for test fallbacks.'],
- ['wa_is_utility_fallback__c','Scheduled SMS','Both flows','Marks the send as a utility fallback. Stops retries of fallbacks and lets replies be matched.'],
- ['wa_utility_fallback_source__c','Scheduled SMS','Retry flow','The failed SMS History that caused the fallback.'],
- ['wa_utility_fallback_template__c','Scheduled SMS','Both flows','The template to re-send when the customer replies.']
+ ['Retry Count','SMS History','A retry is scheduled','Which retry this failure started (1, 2, …).'],
+ ['Retry Scheduled','SMS History','A retry is scheduled','This failure was followed by a retry.'],
+ ['Utility Fallback Initiated','SMS History','The fallback is scheduled','This failure led to the utility fallback.'],
+ ['Utility Fallback Processed','SMS History','The original is re-sent','The customer replied and the original went out again.'],
+ ['Is Utility Fallback','Scheduled SMS','The fallback is scheduled','Marks the send as a Smart Retry fallback.'],
+ ['Utility Fallback Source','Scheduled SMS','The fallback is scheduled','The failed message that led to the fallback.'],
+ ['Utility Fallback Template','Scheduled SMS','The fallback is scheduled','The template to re-send when the customer replies.']
 ];
-document.getElementById('wrows').innerHTML=writes.map(r=>`<tr><td><code>${r[0]}</code></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
-
-const gotchas=[
- '<b>Any reply re-sends.</b> With Unlock Reply Values blank, “ok”, “thanks” or a button tap all re-send the original. Only the SMS App unsubscribe keywords stop it, and only as the whole reply: “Stop” is blocked, “stop please” isn’t.',
- '<b>Utility Template Id is per org.</b> Copy it from the template record in each org. A wrong Id means a silent skip: no fallback, no error.',
- '<b>Test numbers use a “contains” match.</b> A short entry like <code>91</code> matches almost everyone. Enter full numbers.',
- '<b>Look-back must be longer than Retry Delay.</b> Otherwise each failure misses the one before it, counts from 0 again and keeps retrying forever.',
- '<b>Waiting retries vanish from the final-state count.</b> For up to Retry Delay (Hours), the first attempt is Retried and the retry’s row doesn’t exist yet.',
- '<b>Report users need the permission set.</b> WA_Smart_Retry_Reports grants read on the wa_* fields and the state; without it even admins see blanks.',
- '<b>Changing values mid-chain.</b> Sends already scheduled keep their time. New values apply from the next failure or reply.',
- '<b>Stuck sends exist.</b> 13 Scheduled SMS in Utkarsh - Dev have blank Status and a send date still set (cause unknown). If a retry never arrives, check its Status.'
-];
-document.getElementById('gotchaList').innerHTML=gotchas.map(g=>`<li>${g}</li>`).join('');
+document.getElementById('wrows').innerHTML=writes.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
 
 const $=id=>document.getElementById(id);
 const num=(id,d)=>{const v=parseFloat($(id).value);return isNaN(v)?d:v};

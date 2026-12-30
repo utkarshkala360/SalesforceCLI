@@ -19,6 +19,7 @@ These add to `critical-instructions/`; they come from incidents on Call Anchor w
 - Never rename keys in the webhook response. The app relies on them.
 - Permission sets list activity fields as `Task.X` and `Event.X`, never `Activity.X`.
 - Tests on new fields `System.runAs` a user holding the feature permission set.
+- Before creating or changing Call Anchor reports or dashboards, read that customer's Call Anchor class end to end. Note which objects it links calls to, which Task and parent fields it writes, how it stores follow-ups and who owns the Tasks. Build the reports from those notes, not from another customer's template. See `kb/05-reports-and-dashboards.md` §0.
 
 ## Knowledge base
 
@@ -28,6 +29,7 @@ These add to `critical-instructions/`; they come from incidents on Call Anchor w
 | [`kb/02-build-checklist.md`](kb/02-build-checklist.md) | New customer or change: fields, permission set, record types, agent mapping, tests, deploy order, prod checks |
 | [`kb/03-troubleshooting.md`](kb/03-troubleshooting.md) | Symptom → cause → fix |
 | [`kb/04-managed-package.md`](kb/04-managed-package.md) | Decisions for the `x360_callanchor` package (for new customers) |
+| [`kb/05-reports-and-dashboards.md`](kb/05-reports-and-dashboards.md) | Standard report pack and dashboard: field map, metric definitions, key reports, layout, build steps |
 
 ## Customers
 
@@ -36,9 +38,9 @@ These add to `critical-instructions/`; they come from incidents on Call Anchor w
 | `CallAnchorWebhookService` (newer webhook, `/CallAnchorWebhook/*`) | prod-elegant-altima, prod-elephantine, prod-kohinoor-pune, prod-wunderbar, sandbox-govche, sandbox-naiknavare, sandbox-wunderbar, dev-shalu, --dev-utkarsh-- |
 | `CallAnchorWebService` (older webhook) | prod-manish-minerals, prod-rudra-motors, sandbox-manish-minerals, sandbox-rudra-motors, sandbox-runwal, dev-giftedson, --prod-hr-org-- |
 | `CallAnchorWebServiceRuparel` | prod-ruparel |
-| `LeadCallLogWebhookService` (`/LeadCallLogWebhook/*`) | prod-elegant-altima |
+| `LeadCallLogWebhookService` (`/LeadCallLogWebhook/*`) | prod-elegant-altima (not in the folder or the org's ApexClass list on 2026-12-10; Elegant uses `CallAnchorWebhookService`) |
 | `CallAnchorRecordingController` + `callAnchorTaskPlayer` LWC | prod-wunderbar, prod-etha-realty, prod-elephantine, sandbox-runwal, sandbox-wunderbar, sandbox-naiknavare, dev-shalu, --dev-utkarsh-- |
 | `CallAnchorRecordingLinker` + `CallAnchorFileLinkTrigger` (older, trigger-based) | sandbox-runwal |
-| Call log reports / dashboards (`CallAnchor` folders) | prod-wunderbar, prod-manish-minerals |
+| Call log reports / dashboards (`CallAnchor` folders) | prod-wunderbar, prod-manish-minerals, prod-elegant-altima (Lead-only variant, see `customers/prod-elegant-altima/docs/callanchor/reports.md`) |
 
 This table was built from file names on 2026-12-04; re-check with `find customers -iname "*callanchor*"`.

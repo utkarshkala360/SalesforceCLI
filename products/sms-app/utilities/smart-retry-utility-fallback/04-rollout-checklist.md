@@ -19,7 +19,7 @@ Use this when installing Smart Retry + Utility Fallback in a customer org. Globa
 
 - [ ] Fields from `reference/fields/`, with `description` and help text added.
 - [ ] Config Custom Metadata `WA_Smart_Retry_Setting__mdt` with its `Default` record. Set `Utility_Template_Id__c` to **this org's** utility template Id. Deploy the flows **inactive** first (they have no master switch).
-- [ ] Formula `WA_Message_State__c`, report folder WA Smart Retry, permission set `WA_Smart_Retry_Reports`; assign the permission set to report users.
+- [ ] Formulas `WA_Message_State__c` and `WA_Is_Sent__c` / `WA_Is_Delivered__c` / `WA_Is_Read__c` (deploy before the reports), report folder WA Smart Retry, dashboard WA Smart Retry (set its running user and template filter values per org), permission set `WA_Smart_Retry_Reports`; assign the permission set to report users.
 - [ ] Flows rebuilt from `reference/flows/`, with: settings read from CMDT (no overwriting Assignments), no hardcoded Ids, the test branch removed, a working delay decision, the processed/opt-out/reply-allow-list checks, an explicit "is this already a fallback?" check, and a `description` on each flow.
 - [ ] A permission set granting read on the new fields only.
 - [ ] Deploy with `node scripts/sync/deploy.mjs customers/<customer>/…`. Flows deploy as new versions; activate them deliberately.

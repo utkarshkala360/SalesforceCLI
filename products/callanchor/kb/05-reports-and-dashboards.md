@@ -68,8 +68,8 @@ Use the token in the column for the customer's webhook. Field tokens are for the
 | --- | --- | --- | --- |
 | Call ID | `Activity.Call_Anchor_Call_Id__c` | same | Use it to count calls: `Unique` aggregate |
 | Call start (date axis) | `Activity.Task_Time__c` ("Start Time", an existing Wunderbar field) | `Activity.Call_Anchor_Call_Started_At__c` | Webhook writes `call.startedAt`. **Never use CreatedDate**: retries and backfills shift it |
-| Call type | `Activity.Call_Anchor_Call_Type__c` | same | Restricted picklist: `Outgoing`, `Incoming`, `Missed`, `Rejected` |
-| Duration (seconds) | `CALLDURATION` (standard `CallDurationInSeconds`) | same | 0 for missed, rejected and unanswered calls |
+| Call type | `Activity.Call_Anchor_Call_Type__c` | same | Restricted picklist: `Outgoing`, `Incoming`, `Missed`, `Rejected`. Missed = incoming call not picked up (rang out, or the caller hung up while ringing); Rejected = incoming call the agent explicitly declined. Definitions: `01-how-it-works.md` |
+| Duration (seconds) | `CALLDURATION` (standard `CallDurationInSeconds`) | same | 0 for missed and unanswered calls; rejected calls can carry a 1-second placeholder. Exclude by call type, not only by duration |
 | Call result / disposition | `CALLDISPOSITION` (standard `CallDisposition`) | `Activity.Call_Anchor_Disposition__c` | Outcome the agent picks in the app |
 | Disposition note | `Activity.Remarks__c` (255 characters; the full note is in Description) | `Activity.Call_Anchor_Disposition_Note__c` | |
 | Agent (app user) | `Activity.Call_Anchor_Agent_Name__c` | same | Name as typed in the Call Anchor portal. Can be blank |
@@ -111,6 +111,10 @@ Use the token in the column for the customer's webhook. Field tokens are for the
    </aggregates>
    ```
    Average: `CALLDURATION:AVG / 60`, with `CALLDURATION greaterThan 0` and call type `notEqual Missed,Rejected`. Zero-second calls would drag the average down.
+   - **The denominator is connected calls only, not total calls:** average = total seconds of connected calls ÷ number of connected calls ÷ 60. Missed calls, rejected calls and unanswered outgoing calls (duration 0) are out of both the sum and the count. Example: 10 calls, 4 connected for 2, 3, 4 and 5 min → average 14 ÷ 4 = 3.50 min, not 14 ÷ 10 = 1.40 min. Total talk time is 14 min either way.
+   - Keep both filters. Rejected calls can carry a 1-second placeholder duration, so `duration > 0` alone would let them in.
+   - `AVG` counts Tasks, not unique Call IDs. A call with two Tasks would count twice (rare: the same call ID updates its existing Task).
+   - Verified on 2026-12-29 in every customer's `CA_Avg_Talk_Time_By_Agent_Minutes` (prod-wunderbar, prod-manish-minerals, prod-elegant-altima, --prod-hr-org--, --dev-utkarsh--).
 7. **Test data:** exclude test agents (`Call_Anchor_Agent_Name__c notEqual "Alex Agent"` on Manish Minerals).
 8. **Descriptions are required.** Say what is counted, call or follow-up, which date field, and any exclusions. Dashboard footers repeat the important caveat ("Distinct call IDs", "Top 20 shown").
 9. **Naming:** folder `CallAnchor`, API name `CA_<What>_By_<Dimension>`, label `CA - <What> by <Dimension>`. Segment packs get a prefix: `CA_Presales_*` / `CA Presales - …`.

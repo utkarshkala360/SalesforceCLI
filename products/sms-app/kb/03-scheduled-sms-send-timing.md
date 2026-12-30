@@ -39,3 +39,9 @@ Always set **both** date fields to the same value. Every insert we've seen that 
 ## Telling a button tap from a typed reply
 
 On an incoming SMS History (`Name = 'Incoming'`), `tdc_tsw__ContextId__c` is filled when the customer **tapped a quick-reply button**, whatever the button's text. It's blank when they **typed** the message. In Utkarsh - Dev (Sep–Dec 2026), 8 of 8 button replies ("Approve!", "View Order") had it and 5 of 5 typed messages didn't. `tdc_tsw__Message__c` (the message being replied to) is set for both. Use ContextId when automation must react to any button and not depend on its label. The Smart Retry reply flow used it briefly on 2026-12-18; it now accepts any reply, typed or button. Not yet checked: a typed swipe-reply (quoting a message) might also set it, so keep an opt-out check as well.
+
+**What `tdc_tsw__Message__c` points to differs** (checked 2026-12-22, 55 incoming in Utkarsh - Dev): for a button tap it's the message whose button was tapped, even an older one. For a typed reply it's the **latest outgoing message to that number**, whatever the customer meant. Automation that matches a reply to a specific sent message only works for typed replies if nothing else was sent to that number in between.
+
+## Status values on outgoing SMS History
+
+`tdc_tsw__Status__c` isn't consistent: `failed`, `Failed`, `Send`, `Delivered`, `delivered` all occur. A WhatsApp error can be saved with status **`Send`** and an error code, with no later update to `failed` (2 of 8 131049 failures in one bulk send on 2026-12-21, plus 29 rows with 131056). To catch every failure, test `tdc_tsw__Error_Code__c` not blank, not `Status = 'failed'`.

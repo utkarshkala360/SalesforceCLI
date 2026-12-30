@@ -37,7 +37,7 @@ public with sharing class LAPAppFormEntityDataSet {
     /** Newest live "Customer photograph" image per person: key = applicant Account Id or Guarantor_Co_Applicant__c Id. */
     private static Map<Id, String> photoByPerson = new Map<Id, String>();
     /** Fixed photo slots per individual section (InstantDocs %Img only reads top-level values, never loop rows). */
-    private static final Integer PHOTO_SLOTS = 5;
+    private static final Integer PHOTO_SLOTS = 20;
 
     // Keys Conga rendered with \* Upper, per data-set key (generated from the template build report)
     private static final Map<String, Set<String>> UPPER = new Map<String, Set<String>>{
@@ -205,7 +205,7 @@ public with sharing class LAPAppFormEntityDataSet {
         }
         out.put('guaCoApp', sig);
 
-        // ---- photo slots: X360ID.coAppInd1..5 / guarantorInd1..5 (one row each) + X360ID.coAppIndPhoto1..5 ----
+        // ---- photo slots: X360ID.coAppInd1..20 / guarantorInd1..20 (one row each) + X360ID.coAppIndPhoto1..20 ----
         for (String sec : new List<String>{ 'coAppInd', 'guarantorInd' }) {
             List<Object> rows = (List<Object>) out.get(sec);
             for (Integer k = 1; k <= PHOTO_SLOTS; k++) {

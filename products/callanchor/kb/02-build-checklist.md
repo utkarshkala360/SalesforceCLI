@@ -40,5 +40,5 @@
 
 ## Reports and dashboards
 
-- Call log reports are Task-based (`reports/CallAnchor/CA_*`). Templates: prod-wunderbar, prod-manish-minerals.
+- Call log reports are Task-based (`reports/CallAnchor/CA_*`). Templates: prod-wunderbar, prod-manish-minerals. Read the customer's Call Anchor class first, then follow `05-reports-and-dashboards.md` (standard pack, definitions, build steps).
 - Report XML gotchas (column tokens, buckets, matrix columns): see `03-troubleshooting.md`.

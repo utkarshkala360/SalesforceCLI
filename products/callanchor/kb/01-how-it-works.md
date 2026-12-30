@@ -7,6 +7,15 @@
 - Our class matches the customer number to a record (Lead / Opportunity / Contact, per customer), finds the agent's Salesforce user, writes a closed Task for the call and, when the disposition asks for one, an open follow-up Task.
 - Every Task of one call carries `Call_Anchor_Call_Id__c`. The same call id arriving again updates the existing Task; it doesn't create a duplicate.
 
+## Call types
+
+The app sends one of four call types (`Call_Anchor_Call_Type__c`: `Outgoing`, `Incoming`, `Missed`, `Rejected`).
+
+- **Missed:** an incoming call the agent did not pick up. Either it rang out, or the caller hung up before it stopped ringing.
+- **Rejected:** an incoming call the agent explicitly declined.
+
+Both are incoming calls with no talk time and no recording. The standard `CallType` mapping for them differs per customer (see `05-reports-and-dashboards.md`), so report on `Call_Anchor_Call_Type__c`.
+
 ## Which user it runs as
 
 - The Call Anchor External Client App uses authorization code + PKCE (`permittedUsersPolicyType = AllSelfAuthorized`, no client-credentials user).

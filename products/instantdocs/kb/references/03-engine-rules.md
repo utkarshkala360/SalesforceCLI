@@ -33,7 +33,7 @@ Re-verify in each new org with a scratch template before relying on a rule for a
 | Date offset | `{Date__c | addDays:30}`, `{Date__c | subtractDays:14}` | Chain before `formatDate` [Official docs, verify] |
 | Number format | `{Amount | toFixed:2}`, `{Amount | format:2:'1,00,000':'₹'}` | Patterns `'10,000.5'` US, `'10.000,5'` EU, `'10 000,5'` Intl, `'1,00,000'` Indian. Could replace Apex formatting for record fields; wrapper values are already strings [Official docs, verify] |
 | Inline if/else | `{Amount > 10000 ? "High" : "Standard"}` | Values may be quoted text or field names. Operators `== != > < >= <=`, `contains`, `startsWith`, `endsWith`, `&&`, `||` [Official docs] |
-| Child totals / maths | `{Rel__r | sumBy:'Field__c'}`, `{Rel__r | calc:'length'}`, `{Rel__r | calc:'Price - $1':Discount__c}` | `calc` reaches parent values only as `$1`, `$2` arguments [Official docs, verify] |
+| Child totals / maths | `{Rel__r | sumBy:'Field__c'}`, `{Rel__r | calc:'length'}`, `{Rel__r | calc:'Price - $1':Discount__c}` | `calc` reaches parent values only as `$1`, `$2` arguments [Official docs, verify]. Division of two fields of a one-row child list works: `{Financial_Info_s__r | calc:'A__c / B__c' | toFixed:2}` (field names are summed over all child rows first, so only safe with one row) [Century, Dec 2026] |
 | Global values | `{TODAY}`, `{YESTERDAY}`, `{THIS_MONTH}`, `{CURRENT_YEAR}`, `{User.FirstName}`, `{Organization.Name}` | Running user / org. Check `formatDate` can produce the old tool's format before replacing wrapper dates (`04` §2) [Official docs, verify] |
 | Sort / first N | `{#Rel__r | orderBy:'CreatedDate':'desc' | limit:1}` | Worked on standard children; failed ("Multi error") on a managed-package files relationship [Hero] |
 | Filter in loop | `| filter:"…"` **fails** ("scope parser failed to compile") | Use `{#cond}…{/}` inside the loop, or Apex [Hero] |
@@ -59,6 +59,12 @@ Re-verify in each new org with a scratch template before relying on a rule for a
   sometimes leaves out fields used only in conditions → rebuild it with `scripts/make_query.py` [Hero].
 
 ## 4. Apex data sets (wrappers)
+
+Also called **wrappers** or **custom variables**: every `X360ID.*` value Apex passes in. Two carriers, both JSON strings
+in the dispatch map: `listOfObjectFields` (`Map<String,String>`, scalars: text or a ContentDocument Id for
+`{#Pages}` / `{:appendPdf}`) and `listOfWrapper` (`Map<String,Object>`, a scalar or a `List<Map<String,String>>` table
+whose row keys are the column tags). Live example: Century `InstantDocsBulkGenerationController.generateDocuments`
+(`X360ID.annexureDoc`, `X360ID.bookingImage`, `X360ID.paymentSchedule`) ⇄ template "AFS- Sereya Phase 2".
 
 - Call shape (one map per document):
   ```apex

@@ -2,7 +2,7 @@
 
 This is a multi-customer Salesforce DX repo. Each customer org has its own package directory, `customers/{env}-{alias}/`, which is mapped to its org in `customers/customers.json`. `force-app/` is intentionally empty. See README.md for the Org Guard workflow.
 
-Knowledge about the 360 products we install (InstantDocs, Call Anchor, SMS App, …) lives in `products/<product>/`. See `products/README.md`.
+Knowledge about the 360 products we install (InstantDocs, Call Anchor, SMS App, 360 CTI, …) lives in `products/<product>/`. See `products/README.md`.
 
 The rules live in `critical-instructions/`. Edit them there, not here. Follow them every time you create or change metadata, or run a deploy or data operation.
 

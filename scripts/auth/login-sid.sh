@@ -73,6 +73,14 @@ if ! SF_ACCESS_TOKEN="$SID" sf org login access-token \
     echo "CLI login failed; saving the session directly instead."
     rest() { curl -sf -H "Authorization: Bearer $SID" "$INSTANCE_URL/services/data/v62.0/$1"; }
     USERNAME="$(rest chatter/users/me | jq -r '.username // empty')" || true
+    if [[ -z "$USERNAME" ]]; then
+        # Chatter is off in some orgs (FUNCTIONALITY_NOT_ENABLED). Read the username from a
+        # failing assert in anonymous Apex instead: read-only, no DML, nothing fires.
+        USERNAME="$(curl -sf -G -H "Authorization: Bearer $SID" \
+            "$INSTANCE_URL/services/data/v62.0/tooling/executeAnonymous/" \
+            --data-urlencode "anonymousBody=System.assert(false, 'USER:' + UserInfo.getUserName());" \
+            | jq -r '.exceptionMessage // empty' | sed -n 's/.*USER://p')" || true
+    fi
     ORG18="$(rest 'query?q=SELECT+Id+FROM+Organization' | jq -r '.records[0].Id // empty')" || true
     if [[ -z "$USERNAME" || -z "$ORG18" ]]; then
         echo "The API rejected the sid. Use the sid from the my.salesforce.com cookie, not lightning.force.com." >&2

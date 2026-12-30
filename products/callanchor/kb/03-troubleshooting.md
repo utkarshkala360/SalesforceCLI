@@ -22,3 +22,10 @@
 - Remove `<language>` from `<filter>`. Booleans come back as `0`/`1`.
 - On prod, `--dry-run` can't use `NoTestRun`; leave out `--test-level` for metadata-only deploys.
 - After deploying, run each report via `/analytics/reports/<id>?includeDetails=false` to confirm it returns rows.
+- Row-level formulas (`customDetailFormulas`) are rejected on "A with or without B" (outer-join) report types: `columns-field: Invalid value specified: CDF1`. Use an inner-join type.
+- At most 2 row-level formulas per report (`cannot exceed 2 custom detail fields`).
+- Grouping by a row-level formula fails (`Grouping: Invalid value specified: CDF1`) when the formula reads child-object fields, or when the report is a matrix and the formula is a column grouping. Group by real fields and sum a numeric formula instead.
+- Report `description` max 255 characters.
+- Date values in filter `criteriaItems` use the deploying user's locale (`12/14/2026` on Wunderbar), not ISO; `timeFrameFilter` start/end dates stay ISO.
+- Joined reports (`MultiBlock`) can mix standard and custom report types on the same base object (Opportunity): blocks on the standard type use `joinTable` `o`, custom types `Opportunity`; common grouping `STAGE_NAME` / `OPPORTUNITY_NAME`. Cross-block formula: `B1#RowCount + B2#RowCount`.
+- SMS History: SMS/MMS bulk sends also carry `tdc_tsw__Batch_Job_ID__c`; filter on Channel = WhatsApp when counting bulk WhatsApp.

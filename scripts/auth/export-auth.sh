@@ -43,8 +43,12 @@ DISPLAY_JSON="$(sf org display --target-org "$TARGET" --verbose --json 2>/dev/nu
     || { echo "sf org display failed for '$TARGET'." >&2; exit 1; }
 
 # --json skips the confirmation prompt on both commands
-TOKEN_JSON="$(sf org auth show-access-token --target-org "$TARGET" --json 2>/dev/null || echo '{}')"
-URL_JSON="$(sf org auth show-sfdx-auth-url --target-org "$TARGET" --json 2>/dev/null || echo '{}')"
+# On failure sf still prints a JSON error, so don't append a fallback to it: that
+# would make two JSON documents. Keep the output only if it parses.
+TOKEN_JSON="$(sf org auth show-access-token --target-org "$TARGET" --json 2>/dev/null)" || true
+URL_JSON="$(sf org auth show-sfdx-auth-url --target-org "$TARGET" --json 2>/dev/null)" || true
+jq -e . >/dev/null 2>&1 <<<"$TOKEN_JSON" || TOKEN_JSON='{}'
+jq -e . >/dev/null 2>&1 <<<"$URL_JSON" || URL_JSON='{}'
 
 printf '%s' "$DISPLAY_JSON" | jq --argjson t "$TOKEN_JSON" --argjson u "$URL_JSON" \
     '.result += (($t.result // {}) + ($u.result // {}))' > "$OUT"
