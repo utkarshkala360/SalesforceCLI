@@ -1,0 +1,64 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "x360dc__Template__c",
+          "url": "/services/data/v68.0/sobjects/x360dc__Template__c/a4mBg00000029f7IAA"
+        },
+        "Id": "a4mBg00000029f7IAA",
+        "OwnerId": "005Bg00000BmLwfIAF",
+        "IsDeleted": false,
+        "Name": "App Form Individual V3 UBL",
+        "RecordTypeId": null,
+        "CreatedDate": "2026-11-28T06:49:53.000+0000",
+        "CreatedById": "005Bg00000BmLwfIAF",
+        "LastModifiedDate": "2026-12-17T11:33:51.000+0000",
+        "LastModifiedById": "005Bg00000BmLwfIAF",
+        "SystemModstamp": "2026-12-17T11:33:51.000+0000",
+        "LastViewedDate": "2026-12-28T09:01:19.000+0000",
+        "LastReferencedDate": "2026-12-28T09:01:19.000+0000",
+        "x360dc__Active_Version_Id__c": "068Bg00000FAoNtIAL",
+        "x360dc__Document_Name__c": "App Form - {Application_Number_Text__c}-HFCL",
+        "x360dc__Document_Type__c": "DOCX",
+        "x360dc__IsActive__c": true,
+        "x360dc__Object_Query__c": "SELECT Application_Form_Date__c,\n  Application_Number_Text__c,\n  Lead_Source_Code__c,\n  Emp_Id__c,\n  DSA_Name__c,\n  LeadSource,\n  Product_Line__c,\n  Product__c,\n  Company_Name__c,\n  Vernacular_Language__c,\n  Witness_Name__c,\n  Witness_Address__c,\n  RM_Name__c,\n  Relationship_Officer__r.Name,\n  Account.Type1__c,\n  Account.Residential_Status__c,\n  Account.Customer_Photo_URL__c,\n  Account.Salutation,\n  Account.Name,\n  Account.Father_s_Name__pc,\n  Account.Mother_Maiden_Name__c,\n  Account.OVDPinCode__c,\n  Account.OVDAddress__c,\n  Account.OVDAddressLine2__c,\n  Account.Preferred_Communication_Pincode__c,\n  Account.Preferred_Communication__c,\n  Account.OfficePinCode__c,\n  Account.OfficeAddress__c,\n  Account.OfficeAddressLine2__c,\n  Account.DOB__pc,\n  Account.Gender__c,\n  Account.Passport_No__pc,\n  Account.ExpiryDate__pc,\n  Account.Preferred_Language__c,\n  Account.DL_Expiry_Date__pc,\n  Account.Aadhar_Number_LMS__c,\n  Account.PAN__c,\n  Account.Voter_Id_No__pc,\n  Account.DL_No__pc,\n  Account.PersonMobilePhone,\n  Account.PersonEmail,\n  Account.Alternate_Phone_Number__c,\n  Account.GSTIN__c,\n  Account.CKYC_No__c,\n  Account.Tan_Number__c,\n  Account.Udyam_Registration_Number__c,\n  Account.PEP_Politically_Exposed_Person__c,\n  Account.UDID_Number__c,\n  Account.Differently_Abled_Status__c,\n  Account.OTP_Consent_Date__c,\n  Owner.Phone,\n  (SELECT Secuerd_unsecured__c, Borrowing_Purpose__c, Purpose_Sub_Classification__c, Required_Loan_Amount__c, Credit_Application__r.Requested_ROI__c, Credit_Application__r.Tenure_In_Months__c FROM Credit_Facilities__r),\n  (SELECT Type__c, Name, Director_Identification_Number__c, Relationship_With_Applicant__c, Co_Applicant_Applicant__c, Total_Aggregate_Exposures__c, Legal_Entity_Identifier__c, Next_Renewal_Date__c, Customer_Type__c, Status__c, Customer__r.Name_as_per_Aadhar__c, Customer__r.Customer_Photo_URL__c, Customer__r.Salutation, Customer__r.Father_s_Name__pc, Customer__r.Mother_Maiden_Name__c, Customer__r.OVDPinCode__c, Customer__r.OVDAddress__c, Customer__r.OVDAddressLine2__c, Customer__r.DOB__pc, Customer__r.Gender__c, Customer__r.Aadhar_Number_LMS__c, Customer__r.Phone, Customer__r.PAN__pc, Customer__r.DL_No__pc, Customer__r.PersonMobilePhone, Customer__r.Voter_Id_No__pc, Customer__r.ExpiryDate__pc, Customer__r.Passport_No__pc, Customer__r.CKYC_No__c, Customer__r.PersonEmail, Customer__r.PEP_Politically_Exposed_Person__c, Customer__r.UDID_Number__c, Customer__r.Differently_Abled_Status__c, Customer__r.Organization_constitution__c, Customer__r.Name, Customer__r.Date_of_Incorporation__c, Customer__r.Contact_Person_Email__c, Customer__r.Nature_of_business__c, Customer__r.Contact_Person_Name__c, Customer__r.Contact_Person_Mobile__c, Customer__r.DL_Expiry_Date__pc, Credit_Application__r.LeadId__c, Credit_Application__r.Account.PAN__c, Credit_Application__r.Account.Passport_File_No__c, Credit_Application__r.Account.Alternate_Phone_Number__c FROM Guarantor_Co_Applicants__r),\n  (SELECT Relationship_with_Applicant__c, Name, Address__c, Pin_Code__c, City__c, State__c, Mobile__c FROM Customer_References__r)\nFROM Opportunity",
+        "x360dc__Organization_Query__c": null,
+        "x360dc__Recipeint_Input_Field_Details__c": null,
+        "x360dc__SObject_Name__c": "Opportunity",
+        "x360dc__User_Query__c": null
+      },
+      {
+        "attributes": {
+          "type": "x360dc__Template__c",
+          "url": "/services/data/v68.0/sobjects/x360dc__Template__c/a4mBg0000002A6XIAU"
+        },
+        "Id": "a4mBg0000002A6XIAU",
+        "OwnerId": "005Bg00000BmLwfIAF",
+        "IsDeleted": false,
+        "Name": "APP Form Entity V2-HFCL UBL",
+        "RecordTypeId": null,
+        "CreatedDate": "2026-11-28T20:38:57.000+0000",
+        "CreatedById": "005Bg00000BmLwfIAF",
+        "LastModifiedDate": "2026-12-17T11:53:17.000+0000",
+        "LastModifiedById": "005Bg00000BmLwfIAF",
+        "SystemModstamp": "2026-12-17T11:53:17.000+0000",
+        "LastViewedDate": "2026-12-28T09:01:20.000+0000",
+        "LastReferencedDate": "2026-12-28T09:01:20.000+0000",
+        "x360dc__Active_Version_Id__c": "068Bg00000FAnEwIAL",
+        "x360dc__Document_Name__c": "Application Form Entity -{Name}-HFCL",
+        "x360dc__Document_Type__c": "DOCX",
+        "x360dc__IsActive__c": true,
+        "x360dc__Object_Query__c": "SELECT Application_Form_Date__c,\n  Application_Number_Text__c,\n  Lead_Source_Code__c,\n  Emp_Id__c,\n  DSA_Name__c,\n  LeadSource,\n  Product_Line__c,\n  Product__c,\n  Tenure_In_Months__c,\n  Vernacular_Language__c,\n  Witness_Name__c,\n  Witness_Address__c,\n  RM_Name__c,\n  Relationship_Officer__r.Name,\n  Account.Organization_constitution__c,\n  Account.Nature_of_business__c,\n  Account.Name,\n  Account.PAN__c,\n  Account.GSTIN__c,\n  Account.Date_of_Incorporation__c,\n  Account.Tan_Number__c,\n  Account.Udyam_Registration_Number__c,\n  Account.Contact_Person_Email__c,\n  Account.Contact_Person_Mobile__c,\n  Account.Contact_Person_Designation__c,\n  Account.Contact_Person_Name__c,\n  Account.Alternate_Phone_Number__c,\n  Account.Registration_No__c,\n  Account.CKYC_No__c,\n  Account.Business_Vintage_Years__c,\n  Account.Preferred_Language__c,\n  Account.OTP_Consent_Date__c,\n  Account.Registration_Status__c,\n  Owner.Phone,\n  (SELECT Secuerd_unsecured__c, Required_Loan_Amount__c, Borrowing_Purpose__c, Purpose_Sub_Classification__c, Loan_Purpose_Sub_Classification_Remarks__c, Credit_Application__r.Requested_ROI__c FROM Credit_Facilities__r),\n  (SELECT Legal_Entity_Identifier__c, Next_Renewal_Date__c, Total_Aggregate_Exposures__c FROM Primary_Applicants__r),\n  (SELECT CreatedDate, E_mail_address__c, Director_Identification_Number_DIN__c, Designation_of_Authorized_Signatory__c, Contact_Number__c, Name FROM AuthorizedSignatories__r),\n  (SELECT Id, Type__c, Relationship_With_Applicant__c, Total_Aggregate_Exposures__c, Next_Renewal_Date__c, Legal_Entity_Identifier__c, Director_Identification_Number__c, Customer__r.Name_as_per_Aadhar__c, Customer__r.Customer_Photo_URL__c, Customer__r.Name, Customer__r.Salutation, Customer__r.Father_s_Name__pc, Customer__r.Mother_Maiden_Name__c, Customer__r.OVDPinCode__c, Customer__r.OVDAddress__c, Customer__r.OVDAddressLine2__c, Customer__r.Preferred_Communication__c, Customer__r.Preferred_Communication_Pincode__c, Customer__r.DOB__pc, Customer__r.Gender__c, Customer__r.Aadhar_Number_LMS__c, Customer__r.PersonMobilePhone, Customer__r.PAN__pc, Customer__r.DL_Expiry_Date__pc, Customer__r.DL_No__pc, Customer__r.Voter_Id_No__pc, Customer__r.ExpiryDate__pc, Customer__r.Passport_No__pc, Customer__r.CKYC_No__c, Customer__r.PersonEmail, Customer__r.DIN__c, Customer__r.Alternate_Phone_Number__c, Customer__r.PEP_Politically_Exposed_Person__c, Customer__r.UDID_Number__c, Customer__r.Differently_Abled_Status__c, Customer__r.Type1__c, Customer__r.Organization_constitution__c, Customer__r.PAN__c, Customer__r.Date_of_Incorporation__c, Customer__r.Contact_Person_Email__c, Customer__r.Nature_of_business__c, Customer__r.Contact_Person_Name__c, Customer__r.Contact_Person_Mobile__c, Customer__r.Registration_No__c, Customer__r.Name_of_Authorized_Signatory__c, Customer__r.Disgnation_of_Authorized_Signatory__c, Customer__r.Registered_Address__c, Customer__r.Registration_Status__c, Customer__r.Preferred_Communication_State__c, Customer__r.Preferred_Communication_City__c, Customer__r.Preferred_Communication_Landmark__c, Credit_Application__r.LeadId__c FROM Guarantor_Co_Applicants__r),\n  (SELECT Name, Relationship_with_Applicant__c, Address__c, City__c, State__c, Pin_Code__c, Mobile__c FROM Customer_References__r)\nFROM Opportunity",
+        "x360dc__Organization_Query__c": null,
+        "x360dc__Recipeint_Input_Field_Details__c": null,
+        "x360dc__SObject_Name__c": "Opportunity",
+        "x360dc__User_Query__c": null
+      }
+    ],
+    "totalSize": 2,
+    "done": true
+  },
+  "warnings": []
+}

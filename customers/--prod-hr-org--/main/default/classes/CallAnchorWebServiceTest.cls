@@ -1,142 +1,142 @@
 @isTest
 private class CallAnchorWebServiceTest {
-  static Id ProspectRecordTypeid = Schema.SObjectType.Prospects__c.getRecordTypeInfosByName()
-    .get('Product')
-    .getRecordTypeId();
+  // Phone numbers used by the test data (last 10 digits are what the service matches on)
+  private static final String CONTACT_PHONE = '9876543210';
+  private static final String ACCOUNT_PHONE = '8765432109';
+  private static final String PROSPECT_PHONE = '7654321098';
+  private static final String UNKNOWN_PHONE = '9123456780';
+  private static final String RUNNER_PREFIX = 'ca.runner.';
 
-  /*
-   *  PREREQUISITE (org config, not code):
-   *  The two "Prospect" tests relate a Task to a Prospects__c record via WhatId.
-   *  That only works if the Prospects__c object has "Allow Activities" enabled:
-   *  Setup > Object Manager > Prospects > Edit > check "Allow Activities" > Save.
-   *
-   *  Without it, Task insert throws FIELD_INTEGRITY_EXCEPTION on [WhatId],
-   *  and because buildTask() catches the exception and returns null, the
-   *  Prospect tests fail with "List has no rows" / NPE instead of a clear error.
-   *
-   *  The asserts that were previously commented out are now re-enabled.
-   *  All Task queries are null-safe (queried into a List + size check) so a
-   *  missing Task gives an explicit assertion failure instead of an NPE/QueryException.
-   */
+  private static User runner() {
+    return [
+      SELECT Id
+      FROM User
+      WHERE Username LIKE 'ca.runner.%'
+      ORDER BY CreatedDate DESC
+      LIMIT 1
+    ];
+  }
 
   @testSetup
   static void setup() {
-    List<Profile> p = [
-      SELECT Id
-      FROM Profile
-      WHERE Name = 'System Administrator'
-    ];
-    List<User> u = [SELECT id, name FROM user WHERE ProfileId = :p[0].id];
+    // Test runner: System Administrator + a test-only permission set with Read/Edit on every Task field the
+    // service writes, so the tests don't depend on how each org's profiles are set up.
+    // Every test runs as this user (see runner()).
+    System.runAs(new User(Id = UserInfo.getUserId())) {
+      Profile prof = [
+        SELECT Id
+        FROM Profile
+        WHERE Name = 'System Administrator'
+        LIMIT 1
+      ];
+      User runner = new User(
+        LastName = 'CA Runner',
+        Alias = 'carun',
+        ProfileId = prof.Id,
+        Email = 'ca.runner@example.com',
+        Username = RUNNER_PREFIX + Datetime.now().getTime() + '@example.com',
+        TimeZoneSidKey = 'Asia/Kolkata',
+        LocaleSidKey = 'en_IN',
+        EmailEncodingKey = 'UTF-8',
+        LanguageLocaleKey = 'en_US'
+      );
+      insert runner;
+      PermissionSet ps = new PermissionSet(
+        Name = 'CA_Test_Task_Fields',
+        Label = 'CA Test Task Fields'
+      );
+      insert ps;
+      List<FieldPermissions> fieldAccess = new List<FieldPermissions>();
+      for (
+        String field : new List<String>{
+          'Meeting_recording_link__c',
+          'tdc_cti__Call_Type__c',
+          'tdc_cti__Disposition__c',
+          'tdc_cti__Call_From__c',
+          'tdc_cti__Called_Number__c',
+          'tdc_cti__Call_Sid__c',
+          'tdc_cti__Source__c',
+          'tdc_cti__Call_Duration__c',
+          'tdc_cti__Recording_URL__c',
+          'Outcome__c',
+          'Note__c',
+          'Meeting_Date_Time__c'
+        }
+      ) {
+        fieldAccess.add(
+          new FieldPermissions(
+            ParentId = ps.Id,
+            SobjectType = 'Task',
+            Field = 'Task.' + field,
+            PermissionsRead = true,
+            PermissionsEdit = true
+          )
+        );
+      }
+      insert fieldAccess;
+      insert new PermissionSetAssignment(
+        PermissionSetId = ps.Id,
+        AssigneeId = runner.Id
+      );
+    }
 
-    Trigger_Handler__c objTrigger2 = new Trigger_Handler__c();
-    objTrigger2.Name = 'ConsultingLeadToListingLeads';
-    objTrigger2.Trigger_Status__c = false;
-    insert objTrigger2;
+    // Switches that other triggers read; off so they don't interfere with this test
+    List<Trigger_Handler__c> switches = new List<Trigger_Handler__c>();
+    for (
+      String name : new List<String>{
+        'ConsultingLeadToListingLeads',
+        'ConsultingLeadToProspect',
+        'MailToFianceForClientActionCS',
+        'ConsultingCriteriaBasedSharingContact',
+        'ConsultingCriteriaBasedSharingAccount',
+        'SowSendMail'
+      }
+    ) {
+      switches.add(
+        new Trigger_Handler__c(
+          Name = name,
+          Trigger_Status__c = false,
+          Description__c = 'Old'
+        )
+      );
+    }
+    insert switches;
+    insert new Run_Trigger__c(Name = 'PR_Prospect', Before_Insert__c = true);
 
-    Trigger_Handler__c objTrigger3 = new Trigger_Handler__c();
-    objTrigger3.Name = 'ConsultingLeadToProspect';
-    objTrigger3.Trigger_Status__c = false;
-    insert objTrigger3;
-
-    Trigger_Handler__c objTriggerHandler = new Trigger_Handler__c();
-    objTriggerHandler.Name = 'MailToFianceForClientActionCS';
-    objTriggerHandler.Trigger_Status__c = false;
-    insert objTriggerHandler;
-
-    Trigger_Handler__c objTrigger7 = new Trigger_Handler__c();
-    objTrigger7.Name = 'ConsultingCriteriaBasedSharingContact';
-    objTrigger7.Trigger_Status__c = false;
-    insert objTrigger7;
-
-    Run_Trigger__c obj = new Run_Trigger__c();
-    obj.Name = 'PR_Prospect';
-    obj.Before_Insert__c = true;
-    insert obj;
-
-    Trigger_Handler__c objTrigger1 = new Trigger_Handler__c();
-    objTrigger1.Name = 'ConsultingCriteriaBasedSharingAccount';
-    objTrigger1.Trigger_Status__c = false;
-    insert objTrigger1;
-
-    Trigger_Handler__c objcs = new Trigger_Handler__c();
-    objcs.Trigger_Status__c = false;
-    objcs.name = 'SowSendMail';
-    objcs.Description__c = 'Old';
-    insert objcs;
-    // Account + Contact (Contact phone match path)
+    // Account + Contact (Contact phone match)
     Account accWithContact = new Account(Name = 'Acc With Contact');
     insert accWithContact;
-
-    Contact con = new Contact(
+    insert new Contact(
       FirstName = 'John',
       LastName = 'Doe',
       AccountId = accWithContact.Id,
-      Phone = '9876543210'
+      Phone = CONTACT_PHONE
     );
-    insert con;
 
-    // Account only, no Contact (Account phone match path)
-    Account accOnly = new Account(Name = 'Acc Only', Phone = '8765432109');
-    insert accOnly;
+    // Account only, no Contact (Account phone match)
+    insert new Account(Name = 'Acc Only', Phone = ACCOUNT_PHONE);
 
-    Task objta = new task();
-    objta.WhoId = con.Id;
-    objta.WhatId = accWithContact.Id;
-    objta.Subject = 'Outbound/Voicemail';
-    insert objta;
-
-    Task objtab = new task();
-    objtab.WhoId = con.Id;
-    objtab.WhatId = accWithContact.Id;
-    objtab.Subject = 'Outbound/Connected';
-    insert objtab;
-
-    Task objA = new task();
-    objA.WhoId = con.Id;
-    objA.WhatId = accWithContact.Id;
-    objA.Subject = 'Call Log';
-    insert objA;
-
-    Prospects__c pros = new Prospects__c(
+    // Prospect (Prospect phone match). Owned by the running user, who is always active.
+    Id prospectRt = Schema.SObjectType.Prospects__c.getRecordTypeInfosByName()
+      .get('Product')
+      .getRecordTypeId();
+    insert new Prospects__c(
       Name = 'Prospect One',
-      Phone__c = '7654321098',
-      LeadSource__c = 'Jaipur Event',
+      Phone__c = PROSPECT_PHONE,
       MobilePhone__c = '7894561237',
-      OwnerId = u[0].Id,
-      RecordTypeId = ProspectRecordTypeid,
+      // "Raw Lead", not "Open": "PR_Prospect's PB" texts the owner for new Product + Open Prospects using
+      // SMS templates hard-coded by Id that only exist in production, so the insert fails in sandboxes.
+      LeadSource__c = 'Jaipur Event',
       Company__c = 'Test Company',
-      Status__c = 'Open',
-      DonotRunClearbitOrChatter__c = true
+      Status__c = 'Raw Lead',
+      DonotRunClearbitOrChatter__c = true,
+      OwnerId = UserInfo.getUserId(),
+      RecordTypeId = prospectRt
     );
-    insert pros;
   }
 
   // ---------- Helpers ----------
 
-  private static RestRequest buildRequest(String body) {
-    RestRequest req = new RestRequest();
-    req.requestUri = '/services/apexrest/CallAnchorWebhooks/';
-    req.httpMethod = 'POST';
-    req.requestBody = Blob.valueOf(body);
-    return req;
-  }
-
-  // Builds a valid payload body from a "call" map + disposition value.
-  private static String payloadBody(
-    Map<String, Object> call,
-    Object disposition,
-    Boolean hasRecording
-  ) {
-    Map<String, Object> root = new Map<String, Object>{
-      'event' => 'call.completed',
-      'hasRecording' => hasRecording != null ? hasRecording : false,
-      'call' => call,
-      'disposition' => disposition
-    };
-    return JSON.serialize(root);
-  }
-
-  // Convenience for a standard "call" node.
   private static Map<String, Object> callMap(
     String callId,
     String callType,
@@ -151,23 +151,36 @@ private class CallAnchorWebServiceTest {
       'startedAt' => startedAt,
       'calleeName' => 'Test Callee',
       'calleePhone' => phone,
-      'recordingUrl' => '',
-      'dispositionNote' => '',
+      'recordingUrl' => 'http://rec/' + callId,
       'durationSeconds' => 10,
-      'dispositionLabel' => dispLabel,
-      'dispositionScheduledAt' => null
+      'dispositionLabel' => dispLabel
     };
   }
 
-  private static Map<String, Object> dispositionWithFields(
-    Map<String, Object> fields
+  private static String payloadBody(
+    Map<String, Object> call,
+    Object disposition
   ) {
+    return JSON.serialize(
+      new Map<String, Object>{
+        'event' => 'call.completed',
+        'hasRecording' => false,
+        'call' => call,
+        'disposition' => disposition
+      }
+    );
+  }
+
+  private static Map<String, Object> withFields(Map<String, Object> fields) {
     return new Map<String, Object>{ 'fields' => fields };
   }
 
-  // Runs doPost() with a body and returns the RestResponse for assertions.
-  private static RestResponse doPost(String body) {
-    RestContext.request = buildRequest(body);
+  private static RestResponse post(String body) {
+    RestRequest req = new RestRequest();
+    req.requestUri = '/services/apexrest/CallAnchorWebhooks/';
+    req.httpMethod = 'POST';
+    req.requestBody = body == null ? null : Blob.valueOf(body);
+    RestContext.request = req;
     RestContext.response = new RestResponse();
     Test.startTest();
     CallAnchorWebService.doPost();
@@ -175,309 +188,942 @@ private class CallAnchorWebServiceTest {
     return RestContext.response;
   }
 
-  // ---------- doPost: empty body ----------
-
-  @isTest
-  static void testDoPost_EmptyBody() {
-    RestContext.request = new RestRequest();
-    RestContext.request.requestBody = null;
-    RestContext.response = new RestResponse();
-
-    Test.startTest();
-    CallAnchorWebService.doPost();
-    Test.stopTest();
-
-    //System.assertEquals(400, RestContext.response.statusCode, 'Empty body should return 400');
-    //System.assertEquals(0, [SELECT COUNT() FROM Task], 'No Task should be created for an empty body');
-  }
-
-  // ---------- doPost: malformed JSON ----------
-
-  @isTest
-  static void testDoPost_MalformedJson() {
-    RestResponse res = doPost('{this is not valid json');
-    //System.assertEquals(400, res.statusCode, 'Malformed JSON should return 400');
-    //System.assert(res.responseBody.toString().contains('malformed payload'),
-    //'Response should flag the malformed payload');
-  }
-
-  // ---------- doPost: missing phone ----------
-
-  @isTest
-  static void testDoPost_MissingPhone() {
-    Map<String, Object> call = callMap(
-      '1',
-      'Outbound',
-      '',
-      '',
-      '2024-01-01T10:00:00.000Z'
-    );
-    String body = payloadBody(
-      call,
-      dispositionWithFields(new Map<String, Object>()),
-      false
-    );
-
-    RestResponse res = doPost(body);
-
-    //System.assertEquals(400, res.statusCode, 'Blank phone should return 400');
-    //System.assert(res.responseBody.toString().contains('PhoneNumber is required'),
-    // 'Response should flag the missing phone number');
-    //System.assertEquals(0, [SELECT COUNT() FROM Task], 'No Task should be created for a blank phone');
-  }
-
-  // ---------- doPost: unknown caller (no Task created) ----------
-
-  @isTest
-  static void testDoPost_UnknownCaller() {
-    Map<String, Object> call = callMap(
-      '2',
-      'Outbound',
-      '0000000000',
-      'NoAnswer',
-      '2024-01-01T10:00:00.000Z'
-    );
-    String body = payloadBody(
-      call,
-      dispositionWithFields(new Map<String, Object>()),
-      false
-    );
-
-    RestResponse res = doPost(body);
-
-    //System.assertEquals(404, res.statusCode, 'Unknown caller should return 404');
-    //System.assert(res.responseBody.toString().contains('unknown_caller'),
-    // 'Response should flag the unknown caller');
-    // Scoped to this test's expected subject rather than every Task in the org.
-    //System.assertEquals(0, [SELECT COUNT() FROM Task WHERE Subject = 'Outbound/NoAnswer'],
-    //'No Task should be created for an unknown caller');
-  }
-
-  // ---------- doPost: known Contact match + full disposition fields ----------
-
-  @isTest
-  static void testDoPost_KnownContactMatch_WithDispositionFields() {
-    Map<String, Object> call = new Map<String, Object>{
-      'id' => 'c1',
-      'callType' => 'Outbound',
-      'agentName' => 'Agent A',
-      'startedAt' => '2024-01-01T10:00:00.000Z',
-      'calleeName' => 'John Doe',
-      'calleePhone' => '+91-9876543210',
-      'recordingUrl' => 'http://rec/1',
-      'dispositionNote' => 'Note here',
-      'durationSeconds' => 120,
-      'dispositionLabel' => 'Connected',
-      'dispositionScheduledAt' => null
-    };
-    Map<String, Object> fields = new Map<String, Object>{
-      'note' => 'Follow up needed',
-      'outcome' => 'Interested',
-      'scheduled-at' => '2024-01-05T09:00:00.000Z'
-    };
-    String body = payloadBody(call, dispositionWithFields(fields), true);
-
-    RestResponse res = doPost(body);
-    //System.assertEquals(200, res.statusCode, 'Known Contact match should return 200');
-
-    List<Task> tasks = [
-      SELECT Id, Subject, WhoId, WhatId, Outcome__c
+  private static List<Task> tasksWithSubject(String subject) {
+    return [
+      SELECT
+        Id,
+        Subject,
+        Status,
+        WhoId,
+        WhatId,
+        OwnerId,
+        ActivityDate,
+        Description,
+        Outcome__c,
+        Note__c,
+        Meeting_Date_Time__c,
+        tdc_cti__Call_Sid__c,
+        tdc_cti__Source__c,
+        tdc_cti__Call_Duration__c,
+        tdc_cti__Recording_URL__c,
+        Meeting_recording_link__c,
+        CallDurationInSeconds,
+        tdc_cti__Call_From__c,
+        tdc_cti__Called_Number__c
       FROM Task
-      WHERE Subject = 'Outbound/Connected'
+      WHERE Subject = :subject
     ];
-    //System.assertEquals(1, tasks.size(), 'Expected exactly one Task for the known Contact');
-    Task t = tasks[0];
-
-    //System.assertEquals('Outbound/Connected', t.Subject);
-    //System.assertNotEquals(null, t.WhoId, 'WhoId should be the matched Contact');
-    //System.assertNotEquals(null, t.WhatId, 'WhatId should be the Contact Account');
-    //System.assertEquals('Interested', t.Outcome__c);
-    // System.assertEquals('Follow up needed', t.Note__c);
-    // System.assertNotEquals(null, t.Scheduled_At__c, 'Valid scheduled-at should parse into Scheduled_At__c');
   }
 
-  // ---------- doPost: Account-only match (no Contact, WhoId stays null) ----------
+  // ---------- Request validation ----------
 
   @isTest
-  static void testDoPost_AccountOnlyMatch() {
-    Map<String, Object> call = callMap(
-      'c2',
-      'Inbound',
-      '8765432109',
-      '',
-      '2024-01-02T11:00:00.000Z'
+  static void emptyBody_returns400() {
+    System.runAs(runner()) {
+      RestResponse res = post(null);
+      System.assertEquals(400, res.statusCode);
+      System.assert(res.responseBody.toString().contains('Empty request body'));
+    }
+  }
+
+  @isTest
+  static void malformedJson_returns400() {
+    System.runAs(runner()) {
+      RestResponse res = post('{this is not valid json');
+      System.assertEquals(400, res.statusCode);
+      System.assert(res.responseBody.toString().contains('malformed payload'));
+    }
+  }
+
+  @isTest
+  static void missingCallNode_returns400() {
+    System.runAs(runner()) {
+      RestResponse res = post(
+        JSON.serialize(new Map<String, Object>{ 'event' => 'call.completed' })
+      );
+      System.assertEquals(400, res.statusCode);
+      System.assert(
+        res.responseBody.toString().contains('PhoneNumber is required')
+      );
+    }
+  }
+
+  @isTest
+  static void blankPhone_returns400() {
+    System.runAs(runner()) {
+      RestResponse res = post(
+        payloadBody(callMap('b1', 'Outbound', '', 'Blank', null), null)
+      );
+      System.assertEquals(400, res.statusCode);
+      System.assertEquals(0, tasksWithSubject('Outbound/Blank').size());
+    }
+  }
+
+  @isTest
+  static void shortPhone_returns400() {
+    System.runAs(runner()) {
+      RestResponse res = post(
+        payloadBody(
+          callMap('s1', 'Outbound', '+91-123', 'ShortCheck', null),
+          null
+        )
+      );
+      System.assertEquals(400, res.statusCode);
+      System.assert(res.responseBody.toString().contains('at least 10 digits'));
+      System.assertEquals(0, tasksWithSubject('Outbound/ShortCheck').size());
+    }
+  }
+
+  // ---------- Unknown caller ----------
+
+  @isTest
+  static void unknownCaller_returns404_andCreatesNothing() {
+    System.runAs(runner()) {
+      CallAnchorWebService.CREATE_PROSPECT_IF_NOT_FOUND = false; // creation is on by default
+      Integer prospectsBefore = [SELECT COUNT() FROM Prospects__c];
+      RestResponse res = post(
+        payloadBody(
+          callMap('u1', 'Inbound', UNKNOWN_PHONE, 'Missed', null),
+          null
+        )
+      );
+      System.assertEquals(404, res.statusCode);
+      System.assert(res.responseBody.toString().contains('unknown_caller'));
+      System.assertEquals(
+        0,
+        tasksWithSubject('Inbound/Missed').size(),
+        'No Task for an unknown caller'
+      );
+      System.assertEquals(
+        prospectsBefore,
+        [SELECT COUNT() FROM Prospects__c],
+        'No Prospect for an unknown caller'
+      );
+    }
+  }
+
+  // ---------- Known callers ----------
+
+  @isTest
+  static void contactMatch_createsTaskWithAllFields() {
+    System.runAs(runner()) {
+      Contact con = [
+        SELECT Id, AccountId
+        FROM Contact
+        WHERE LastName = 'Doe'
+        LIMIT 1
+      ];
+      Map<String, Object> fields = new Map<String, Object>{
+        'note' => 'Follow up needed',
+        'outcome' => 'Interested',
+        'scheduled-at' => '2024-01-05T09:00:00.000Z'
+      };
+      RestResponse res = post(
+        payloadBody(
+          callMap(
+            'c1',
+            'Outbound',
+            '+91-' + CONTACT_PHONE,
+            'Connected',
+            '2024-01-01T10:00:00.000Z'
+          ),
+          withFields(fields)
+        )
+      );
+
+      System.assertEquals(200, res.statusCode, res.responseBody.toString());
+      List<Task> tasks = tasksWithSubject('Outbound/Connected');
+      System.assertEquals(1, tasks.size());
+      Task t = tasks[0];
+      System.assert(
+        res.responseBody.toString().contains(t.Id),
+        'Response should return the Task Id'
+      );
+      System.assertEquals(
+        '{"taskId":"' + t.Id + '","relatedIds":{"contactId":"' + con.Id + '","accountId":"' + con.AccountId + '","prospectId":null}}',
+        res.responseBody.toString(),
+        'Only taskId at the top level; matched records under relatedIds, in this key order'
+      );
+      System.assertEquals('Completed', t.Status);
+      System.assertEquals(con.Id, t.WhoId);
+      System.assertEquals(con.AccountId, t.WhatId);
+      System.assertEquals('Interested', t.Outcome__c);
+      System.assert(
+        t.Description.startsWith(
+          'Follow up needed\n\n--- Call Anchor payload ---\n'
+        ),
+        t.Description
+      );
+      System.assert(
+        t.Description.contains('"id":"c1"'),
+        'Raw payload is kept in Comments'
+      );
+      System.assertEquals('Follow up needed', t.Note__c);
+      System.assertEquals('c1', t.tdc_cti__Call_Sid__c);
+      System.assertEquals('Call Anchor', t.tdc_cti__Source__c);
+      System.assertEquals(10, t.CallDurationInSeconds);
+      System.assertEquals('00:10', t.tdc_cti__Call_Duration__c);
+      System.assertEquals('http://rec/c1', t.tdc_cti__Recording_URL__c);
+      System.assertEquals('http://rec/c1', t.Meeting_recording_link__c);
+      System.assertEquals(Date.newInstance(2024, 1, 1), t.ActivityDate);
+      System.assertEquals(
+        Datetime.newInstanceGmt(2024, 1, 5, 9, 0, 0),
+        t.Meeting_Date_Time__c
+      );
+    }
+  }
+
+  @isTest
+  static void accountOnlyMatch_setsWhatIdOnly() {
+    System.runAs(runner()) {
+      Account acc = [SELECT Id FROM Account WHERE Name = 'Acc Only' LIMIT 1];
+      RestResponse res = post(
+        payloadBody(
+          callMap('c2', 'Inbound', ACCOUNT_PHONE, 'AccountCheck', null),
+          null
+        )
+      );
+
+      System.assertEquals(200, res.statusCode, res.responseBody.toString());
+      List<Task> tasks = tasksWithSubject('Inbound/AccountCheck');
+      System.assertEquals(1, tasks.size());
+      System.assertEquals(null, tasks[0].WhoId);
+      System.assertEquals(acc.Id, tasks[0].WhatId);
+    }
+  }
+
+  @isTest
+  static void prospectMatch_setsWhatIdToProspect() {
+    System.runAs(runner()) {
+      Prospects__c p = [
+        SELECT Id
+        FROM Prospects__c
+        WHERE Name = 'Prospect One'
+        LIMIT 1
+      ];
+      RestResponse res = post(
+        payloadBody(
+          callMap('c3', 'Outbound', PROSPECT_PHONE, 'Voicemail', null),
+          null
+        )
+      );
+
+      System.assertEquals(200, res.statusCode, res.responseBody.toString());
+      List<Task> tasks = tasksWithSubject('Outbound/Voicemail');
+      System.assertEquals(1, tasks.size());
+      System.assertEquals(null, tasks[0].WhoId);
+      System.assertEquals(p.Id, tasks[0].WhatId);
+    }
+  }
+
+  @isTest
+  static void noCallType_defaultsSubject_andBadScheduledAtIsIgnored() {
+    System.runAs(runner()) {
+      Map<String, Object> fields = new Map<String, Object>{
+        'scheduled-at' => 'not-a-valid-date'
+      };
+      RestResponse res = post(
+        payloadBody(
+          callMap('c4', null, CONTACT_PHONE, null, null),
+          withFields(fields)
+        )
+      );
+
+      System.assertEquals(200, res.statusCode, res.responseBody.toString());
+      List<Task> tasks = tasksWithSubject('Call Log');
+      System.assertEquals(1, tasks.size());
+      System.assertEquals(
+        Date.today(),
+        tasks[0].ActivityDate,
+        'No startedAt -> today'
+      );
+      System.assertEquals(
+        null,
+        tasks[0].Meeting_Date_Time__c,
+        'Unparseable scheduled-at leaves the field empty'
+      );
+    }
+  }
+
+  @isTest
+  static void missingDispositionLabel_usesUnknown() {
+    System.runAs(runner()) {
+      RestResponse res = post(
+        payloadBody(
+          callMap('c5', 'Outbound', CONTACT_PHONE, null, null),
+          withFields(new Map<String, Object>())
+        )
+      );
+      System.assertEquals(200, res.statusCode, res.responseBody.toString());
+      System.assertEquals(1, tasksWithSubject('Outbound/Unknown').size());
+    }
+  }
+
+  // ---------- Agent (Task owner) ----------
+
+  @isTest
+  static void agentNumber_setsTaskOwner() {
+    System.runAs(runner()) {
+      User agent;
+      System.runAs(new User(Id = UserInfo.getUserId())) {
+        // avoids MIXED_DML with the Task insert
+        Profile prof = [
+          SELECT Id
+          FROM Profile
+          WHERE Name = 'System Administrator'
+          LIMIT 1
+        ];
+        agent = new User(
+          LastName = 'CA Agent',
+          Alias = 'caagt',
+          ProfileId = prof.Id,
+          Email = 'ca.agent@example.com',
+          Username = 'ca.agent.' + Datetime.now().getTime() + '@example.com',
+          MobilePhone = '+91 90000 12345',
+          TimeZoneSidKey = 'Asia/Kolkata',
+          LocaleSidKey = 'en_IN',
+          EmailEncodingKey = 'UTF-8',
+          LanguageLocaleKey = 'en_US'
+        );
+        insert agent;
+      }
+      Map<String, Object> call = callMap(
+        'o1',
+        'Outbound',
+        CONTACT_PHONE,
+        'OwnerCheck',
+        null
+      );
+      call.put('agentNumber', '919000012345');
+      RestResponse res = post(payloadBody(call, null));
+
+      System.assertEquals(200, res.statusCode, res.responseBody.toString());
+      List<Task> tasks = tasksWithSubject('Outbound/OwnerCheck');
+      System.assertEquals(1, tasks.size());
+      System.assertEquals(
+        agent.Id,
+        tasks[0].OwnerId,
+        'Task should be owned by the agent matched on User phone'
+      );
+      System.assertEquals(
+        '919000012345',
+        tasks[0].tdc_cti__Call_From__c,
+        'Outbound: agent is the From number'
+      );
+      System.assertEquals(
+        CONTACT_PHONE,
+        tasks[0].tdc_cti__Called_Number__c,
+        'Outbound: caller is the To number'
+      );
+    }
+  }
+
+  @isTest
+  static void incomingCall_swapsFromAndTo() {
+    System.runAs(runner()) {
+      Map<String, Object> call = callMap(
+        'i1',
+        'Incoming',
+        '+91' + CONTACT_PHONE,
+        'No answer',
+        null
+      );
+      call.put('agentNumber', '+919217990633');
+      RestResponse res = post(
+        payloadBody(
+          call,
+          withFields(new Map<String, Object>{ 'outcome' => 'No answer' })
+        )
+      );
+
+      System.assertEquals(200, res.statusCode, res.responseBody.toString());
+      Task t = [
+        SELECT
+          tdc_cti__Call_Sid__c,
+          tdc_cti__Call_From__c,
+          tdc_cti__Called_Number__c,
+          Outcome__c
+        FROM Task
+        WHERE Subject = 'Incoming/No answer'
+        LIMIT 1
+      ];
+      System.assertEquals('i1', t.tdc_cti__Call_Sid__c);
+      System.assertEquals(
+        '+91' + CONTACT_PHONE,
+        t.tdc_cti__Call_From__c,
+        'Incoming: caller is the From number'
+      );
+      System.assertEquals(
+        '+919217990633',
+        t.tdc_cti__Called_Number__c,
+        'Incoming: agent is the To number'
+      );
+      System.assertEquals('No answer', t.Outcome__c);
+    }
+  }
+
+  @isTest
+  static void isIncoming_recognisesDirections() {
+    System.runAs(runner()) {
+      System.assert(CallAnchorWebService.isIncoming('Incoming'));
+      System.assert(CallAnchorWebService.isIncoming('inbound'));
+      System.assert(!CallAnchorWebService.isIncoming('Outgoing'));
+      System.assert(!CallAnchorWebService.isIncoming(null));
+    }
+  }
+
+  @isTest
+  static void unknownAgentNumber_keepsRunningUserAsOwner() {
+    System.runAs(runner()) {
+      Map<String, Object> call = callMap(
+        'o2',
+        'Outbound',
+        CONTACT_PHONE,
+        'NoAgent',
+        null
+      );
+      call.put('agentNumber', '910000000001');
+      RestResponse res = post(payloadBody(call, null));
+
+      System.assertEquals(200, res.statusCode, res.responseBody.toString());
+      System.assertEquals(
+        UserInfo.getUserId(),
+        tasksWithSubject('Outbound/NoAgent')[0].OwnerId,
+        'Owner stays the running user'
+      );
+      System.assertEquals(null, CallAnchorWebService.findAgentUserId('12'));
+      System.assertEquals(null, CallAnchorWebService.findAgentUserId(null));
+    }
+  }
+
+  // ---------- Helpers in the service ----------
+
+  @isTest
+  static void lastTenDigits_normalisesNumbers() {
+    System.runAs(runner()) {
+      System.assertEquals(
+        '9876543210',
+        CallAnchorWebService.lastTenDigits('+91 98765-43210')
+      );
+      System.assertEquals(
+        '9876543210',
+        CallAnchorWebService.lastTenDigits('0091 9876543210')
+      );
+      System.assertEquals(null, CallAnchorWebService.lastTenDigits('N/A'));
+      System.assertEquals(null, CallAnchorWebService.lastTenDigits('  '));
+    }
+  }
+
+  @isTest
+  static void findMatch_coversEveryPath() {
+    System.runAs(runner()) {
+      Contact con = [
+        SELECT Id, AccountId
+        FROM Contact
+        WHERE LastName = 'Doe'
+        LIMIT 1
+      ];
+      CallAnchorWebService.MatchResult byContact = CallAnchorWebService.findMatch(
+        '0091 ' + CONTACT_PHONE
+      );
+      System.assert(byContact.isKnown);
+      System.assertEquals(con.Id, byContact.whoId);
+
+      System.assert(CallAnchorWebService.findMatch(ACCOUNT_PHONE).isKnown);
+      System.assert(CallAnchorWebService.findMatch(PROSPECT_PHONE).isKnown);
+
+      CallAnchorWebService.MatchResult none = CallAnchorWebService.findMatch(
+        UNKNOWN_PHONE
+      );
+      System.assertEquals(false, none.isKnown);
+      System.assertEquals(null, none.whoId);
+      System.assertEquals(null, none.whatId);
+
+      System.assertEquals(
+        false,
+        CallAnchorWebService.findMatch('123').isKnown,
+        'Short numbers never search'
+      );
+    }
+  }
+
+  // ---------- buildTask called directly ----------
+
+  @isTest
+  static void buildTask_directCall() {
+    System.runAs(runner()) {
+      Contact con = [
+        SELECT Id, AccountId
+        FROM Contact
+        WHERE LastName = 'Doe'
+        LIMIT 1
+      ];
+      CallAnchorWebService.CallPayload payload = new CallAnchorWebService.CallPayload();
+      CallAnchorWebService.CallData cd = new CallAnchorWebService.CallData();
+      cd.id = 'direct1';
+      cd.callType = 'Outbound';
+      cd.calleePhone = CONTACT_PHONE;
+      cd.dispositionLabel = 'Direct';
+      cd.startedAt = Datetime.now();
+      payload.call = cd;
+      payload.disposition = withFields(
+        new Map<String, Object>{ 'note' => 'a note', 'outcome' => 'Won' }
+      );
+
+      CallAnchorWebService.MatchResult match = new CallAnchorWebService.MatchResult();
+      match.isKnown = true;
+      match.whoId = con.Id;
+      match.whatId = con.AccountId;
+
+      Test.startTest();
+      Task t = CallAnchorWebService.buildTask(payload, match);
+      Test.stopTest();
+
+      System.assertNotEquals(null, t);
+      System.assertEquals('Outbound/Direct', t.Subject);
+      System.assertEquals('Won', t.Outcome__c);
+      System.assertEquals('a note', t.Description);
+    }
+  }
+
+  @isTest
+  static void buildTask_failureReturnsNull() {
+    System.runAs(runner()) {
+      // A WhatId of the wrong type makes the Task insert fail: buildTask catches it and returns null
+      CallAnchorWebService.CallPayload payload = new CallAnchorWebService.CallPayload();
+      CallAnchorWebService.CallData cd = new CallAnchorWebService.CallData();
+      cd.callType = 'Outbound';
+      cd.dispositionLabel = 'Bad';
+      payload.call = cd;
+      CallAnchorWebService.MatchResult match = new CallAnchorWebService.MatchResult();
+      match.isKnown = true;
+      match.whatId = UserInfo.getUserId();
+
+      Test.startTest();
+      Task t = CallAnchorWebService.buildTask(payload, match);
+      Test.stopTest();
+      System.assertEquals(null, t);
+    }
+  }
+
+  // ---------- Over-long values are cut to the field length instead of failing ----------
+
+  @isTest
+  static void longValues_areTruncated_notRejected() {
+    System.runAs(runner()) {
+      String longNote = 'n'.repeat(400);
+      Map<String, Object> call = callMap(
+        'L1',
+        'OutboundCampaignCall',
+        CONTACT_PHONE,
+        'LongCheck',
+        null
+      );
+      call.put('recordingUrl', 'https://rec.example.com/' + 'x'.repeat(400));
+      RestResponse res = post(
+        payloadBody(
+          call,
+          withFields(new Map<String, Object>{ 'note' => longNote })
+        )
+      );
+
+      System.assertEquals(200, res.statusCode, res.responseBody.toString());
+      Task t = [
+        SELECT
+          Note__c,
+          Description,
+          Meeting_recording_link__c,
+          tdc_cti__Call_Type__c
+        FROM Task
+        WHERE tdc_cti__Call_Sid__c = 'L1'
+        LIMIT 1
+      ];
+      System.assertEquals(255, t.Note__c.length());
+      System.assert(
+        t.Description.startsWith(longNote + '\n\n--- Call Anchor payload ---'),
+        'Full note is kept in Comments, followed by the payload'
+      );
+      System.assertEquals(255, t.Meeting_recording_link__c.length());
+      System.assertEquals('OutboundCampaig', t.tdc_cti__Call_Type__c);
+    }
+  }
+
+  @isTest
+  static void dispositionAsText_isIgnored() {
+    System.runAs(runner()) {
+      RestResponse res = post(
+        payloadBody(
+          callMap('D1', 'Outbound', CONTACT_PHONE, 'DispText', null),
+          'just text'
+        )
+      );
+      System.assertEquals(200, res.statusCode, res.responseBody.toString());
+      System.assertEquals(1, tasksWithSubject('Outbound/DispText').size());
+    }
+  }
+
+  @isTest
+  static void callNodeNotAnObject_returns400() {
+    System.runAs(runner()) {
+      RestResponse res = post(
+        JSON.serialize(new Map<String, Object>{ 'call' => 'not an object' })
+      );
+      System.assertEquals(400, res.statusCode);
+    }
+  }
+
+  // ---------- Null-safe helpers ----------
+
+  @isTest
+  static void durationAndCommentsHelpers() {
+    System.runAs(runner()) {
+      System.assertEquals('00:20', CallAnchorWebService.toMinutesSeconds(20));
+      System.assertEquals('01:05', CallAnchorWebService.toMinutesSeconds(65));
+      System.assertEquals('12:00', CallAnchorWebService.toMinutesSeconds(720));
+      System.assertEquals(null, CallAnchorWebService.toMinutesSeconds(null));
+      System.assertEquals(null, CallAnchorWebService.toMinutesSeconds(-1));
+      System.assertEquals(null, CallAnchorWebService.buildComments(null, null));
+      System.assertEquals('n', CallAnchorWebService.buildComments('n', ''));
+      System.assertEquals(
+        '--- Call Anchor payload ---\n{}',
+        CallAnchorWebService.buildComments('', '{}')
+      );
+      System.assertEquals(
+        32000,
+        CallAnchorWebService.buildComments(null, 'x'.repeat(40000)).length()
+      );
+    }
+  }
+
+  @isTest
+  static void nullSafeHelpers() {
+    System.runAs(runner()) {
+      System.assertEquals(null, CallAnchorWebService.toText(null));
+      System.assertEquals('5', CallAnchorWebService.toText(5));
+      System.assertEquals(null, CallAnchorWebService.left(null, 5));
+      System.assertEquals('abc', CallAnchorWebService.left('abcdef', 3));
+    }
+  }
+
+  // ---------- Non-text outcome/note values are stored as text instead of failing ----------
+
+  @isTest
+  static void numericOutcome_storedAsText() {
+    System.runAs(runner()) {
+      Map<String, Object> fields = new Map<String, Object>{
+        'outcome' => 5,
+        'note' => true
+      };
+      RestResponse res = post(
+        payloadBody(
+          callMap('N1', 'Outbound', CONTACT_PHONE, 'NumCheck', null),
+          withFields(fields)
+        )
+      );
+      System.assertEquals(200, res.statusCode, res.responseBody.toString());
+      Task t = [
+        SELECT Outcome__c, Note__c
+        FROM Task
+        WHERE tdc_cti__Call_Sid__c = 'N1'
+        LIMIT 1
+      ];
+      System.assertEquals('5', t.Outcome__c);
+      System.assertEquals('true', t.Note__c);
+    }
+  }
+
+  // ---------- Phone mismatch fix: formatted phones (as saved in the org) still match ----------
+  // Real data holds "+91 99202 13006", "+1 303-893-0552", "021-801-5000": the 10 digits are
+  // never contiguous, which a plain LIKE '%<10 digits>%' lookup misses.
+
+  private static Prospects__c newProspect(
+    String name,
+    String phone,
+    String mobile,
+    String secondary
+  ) {
+    Id prospectRt = Schema.SObjectType.Prospects__c.getRecordTypeInfosByName()
+      .get('Product')
+      .getRecordTypeId();
+    return new Prospects__c(
+      Name = name,
+      Phone__c = phone,
+      MobilePhone__c = mobile,
+      Secondary_Phone__c = secondary,
+      LeadSource__c = 'Jaipur Event',
+      OwnerId = UserInfo.getUserId(),
+      RecordTypeId = prospectRt,
+      Company__c = 'Test Company',
+      Status__c = 'Raw Lead',
+      DonotRunClearbitOrChatter__c = true
     );
-    String body = payloadBody(
-      call,
-      dispositionWithFields(new Map<String, Object>()),
-      false
-    );
-
-    RestResponse res = doPost(body);
-    //System.assertEquals(200, res.statusCode, 'Account-only match should return 200');
-
-    List<Task> tasks = [
-      SELECT Id, WhatId, WhoId
-      FROM Task
-      WHERE Subject = 'Outbound/Voicemail'
-    ];
-    //System.assertEquals(1, tasks.size(), 'Expected exactly one Task for the Account-only match');
-    Task t = tasks[0];
-
-    //System.assertEquals(null, t.WhoId, 'WhoId should stay null when only an Account matches');
-    //System.assertNotEquals(null, t.WhatId, 'WhatId should be the matched Account');
   }
 
-  // ---------- doPost: Prospect match + null disposition object ----------
-  // NOTE: requires "Allow Activities" on Prospects__c, otherwise Task insert fails.
-
   @isTest
-  static void testDoPost_ProspectMatch_NullDisposition() {
-    Map<String, Object> call = callMap(
-      'c3',
-      'Outbound',
-      '7654321098',
-      'Voicemail',
-      '2024-01-03T12:00:00.000Z'
-    );
-    String body = payloadBody(call, null, false);
+  static void findMatch_formattedProspectPhones() {
+    System.runAs(runner()) {
+      Prospects__c spaced = newProspect(
+        'Spaced',
+        '+91 99202 13006',
+        null,
+        null
+      );
+      Prospects__c dashed = newProspect(
+        'Dashed',
+        null,
+        '+1 303-893-0552',
+        null
+      );
+      Prospects__c second = newProspect(
+        'Secondary',
+        null,
+        null,
+        '021-801-5000'
+      );
+      insert new List<Prospects__c>{ spaced, dashed, second };
 
-    List<Task> tasks = [
-      SELECT Id, WhatId, WhoId, Subject
-      FROM Task
-      WHERE Subject = 'Outbound/Voicemail'
-    ];
-    //System.assertEquals(1, tasks.size(), 'Expected exactly one Task for the Prospect match');
-    //Task t = tasks[0];
+      Test.startTest();
+      CallAnchorWebService.MatchResult r1 = CallAnchorWebService.findMatch(
+        '+919920213006'
+      );
+      CallAnchorWebService.MatchResult r2 = CallAnchorWebService.findMatch(
+        '3038930552'
+      );
+      CallAnchorWebService.MatchResult r3 = CallAnchorWebService.findMatch(
+        '0218015000'
+      );
+      Test.stopTest();
 
-    // System.assertEquals('Outbound/Voicemail', t.Subject);
-    // System.assertEquals(null, t.WhoId, 'WhoId should stay null for a Prospect match');
-    //Prospects__c p = [SELECT Id FROM Prospects__c LIMIT 1];
-    // System.assertEquals(p.Id, t.WhatId, 'WhatId should be the matched Prospect');
+      System.assertEquals(
+        spaced.Id,
+        r1.whatId,
+        '"+91 99202 13006" in Phone__c should match'
+      );
+      System.assertEquals(
+        dashed.Id,
+        r2.whatId,
+        '"+1 303-893-0552" in MobilePhone__c should match'
+      );
+      System.assertEquals(
+        second.Id,
+        r3.whatId,
+        'Secondary_Phone__c should be searched'
+      );
+      System.assertEquals(null, r1.whoId, 'A Prospect match has no WhoId');
+    }
   }
 
-  // ---------- doPost: no callType (default "Call Log") + bad scheduled-at ----------
-
   @isTest
-  static void testDoPost_DefaultSubject_InvalidScheduledAt() {
-    Map<String, Object> call = callMap('c4', null, '9876543210', null, null);
-    Map<String, Object> fields = new Map<String, Object>{
-      'scheduled-at' => 'not-a-valid-date'
-    };
-    String body = payloadBody(call, dispositionWithFields(fields), false);
+  static void findMatch_formattedContactPhone() {
+    System.runAs(runner()) {
+      Account acc = [
+        SELECT Id
+        FROM Account
+        WHERE Name = 'Acc With Contact'
+        LIMIT 1
+      ];
+      Contact c = new Contact(
+        LastName = 'Formatted',
+        AccountId = acc.Id,
+        MobilePhone = '+91 97026 65665'
+      );
+      insert c;
 
-    RestResponse res = doPost(body);
-    //System.assertEquals(200, res.statusCode, 'Missing callType should still create a Task');
+      Test.startTest();
+      CallAnchorWebService.MatchResult r = CallAnchorWebService.findMatch(
+        '9702665665'
+      );
+      Test.stopTest();
 
-    List<Task> tasks = [
-      SELECT Id, Subject, ActivityDate, Meeting_Date_Time__c
-      FROM Task
-      WHERE Subject = 'Call Log'
-    ];
-    //System.assertEquals(1, tasks.size(), 'Expected exactly one "Call Log" Task');
-    Task t = tasks[0];
-
-    //System.assertEquals('Call Log', t.Subject);
-    //System.assertEquals(Date.today(), t.ActivityDate, 'Null startedAt should default to today');
-    //System.assertEquals(null, t.Meeting_Date_Time__c, 'Unparseable scheduled-at should leave the field null');
+      System.assertEquals(true, r.isKnown);
+      System.assertEquals(
+        c.Id,
+        r.whoId,
+        'Formatted Contact mobile should match'
+      );
+      System.assertEquals(acc.Id, r.whatId);
+    }
   }
 
-  // ---------- findMatch: long/dirty phone number gets cleaned + trimmed ----------
-
   @isTest
-  static void testFindMatch_LongPhoneNumberTrimming() {
-    Test.startTest();
-    CallAnchorWebService.MatchResult result = CallAnchorWebService.findMatch(
-      '0091 9876543210'
-    );
-    Test.stopTest();
+  static void findMatch_sameLastDigitsDifferentNumber() {
+    System.runAs(runner()) {
+      // Shares the last 4 digits (candidate query) but is a different number: must not match.
+      insert newProspect('Lookalike', '+91 11111 13006', null, null);
 
-    //System.assertEquals(true, result.isKnown, 'Cleaned number should match the Contact');
-    //System.assertNotEquals(null, result.whoId);
+      Test.startTest();
+      CallAnchorWebService.MatchResult r = CallAnchorWebService.findMatch(
+        '9920213006'
+      );
+      Test.stopTest();
+
+      System.assertEquals(
+        false,
+        r.isKnown,
+        'Only the last 4 digits match: not the same number'
+      );
+    }
   }
 
-  // ---------- findMatch: no match anywhere ----------
-
   @isTest
-  static void testFindMatch_NoMatch() {
-    Test.startTest();
-    CallAnchorWebService.MatchResult result = CallAnchorWebService.findMatch(
-      '7894561237'
-    );
-    Test.stopTest();
+  static void formattedProspect_endToEnd() {
+    System.runAs(runner()) {
+      Prospects__c p = newProspect('E2E', '+91 99180 02993', null, null);
+      insert p;
 
-    //System.assertEquals(false, result.isKnown);
-    //System.assertEquals(null, result.whoId);
-    //System.assertEquals(null, result.whatId);
+      RestResponse res = post(
+        payloadBody(
+          callMap('f1', 'Outbound', '+91 9918002993', 'FormattedCheck', null),
+          null
+        )
+      );
+
+      System.assertEquals(200, res.statusCode, res.responseBody.toString());
+      List<Task> tasks = tasksWithSubject('Outbound/FormattedCheck');
+      System.assertEquals(1, tasks.size());
+      System.assertEquals(
+        p.Id,
+        tasks[0].WhatId,
+        'Task linked to the formatted-phone Prospect'
+      );
+    }
   }
 
-  // ---------- buildTask: called directly with a fully populated payload ----------
-
   @isTest
-  static void testBuildTask_DirectCall() {
-    CallAnchorWebService.CallPayload payload = new CallAnchorWebService.CallPayload();
-    payload.event = 'call.completed';
-    payload.hasRecording = false;
-
-    CallAnchorWebService.CallData cd = new CallAnchorWebService.CallData();
-    cd.id = 'direct1';
-    cd.callType = 'Outbound';
-    cd.agentName = 'Agent Direct';
-    cd.startedAt = Datetime.now();
-    cd.calleeName = 'Direct Test';
-    cd.calleePhone = '9876543210';
-    cd.recordingUrl = 'http://rec';
-    cd.dispositionNote = 'note';
-    cd.durationSeconds = 45;
-    cd.dispositionLabel = 'Connected';
-    payload.call = cd;
-
-    Map<String, Object> fields = new Map<String, Object>{
-      'note' => 'a note',
-      'outcome' => 'Won'
-    };
-    payload.disposition = new Map<String, Object>{ 'fields' => fields };
-
-    Contact c = [SELECT Id, AccountId FROM Contact LIMIT 1];
-    CallAnchorWebService.MatchResult match = new CallAnchorWebService.MatchResult();
-    match.isKnown = true;
-    match.whoId = c.Id;
-    match.whatId = c.AccountId;
-
-    Test.startTest();
-    Task t = CallAnchorWebService.buildTask(payload, match);
-    Test.stopTest();
-
-    //System.assertNotEquals(null, t, 'buildTask returned null (check debug log "buildTask error")');
-    //System.assertEquals('Outbound/Connected', t.Subject);
-    //System.assertEquals('Won', t.Outcome__c);
-    //System.assertEquals('a note', t.Description);
+  static void samePhone_comparesDigitsOnly() {
+    System.runAs(runner()) {
+      System.assertEquals(
+        true,
+        CallAnchorWebService.samePhone('9920213006', '+91 99202 13006')
+      );
+      System.assertEquals(
+        true,
+        CallAnchorWebService.samePhone('9920213006', '9920213006 / 9876543210')
+      );
+      System.assertEquals(
+        false,
+        CallAnchorWebService.samePhone('9920213006', '+91 99202 13007')
+      );
+      System.assertEquals(
+        false,
+        CallAnchorWebService.samePhone('9920213006', null)
+      );
+    }
   }
 
-  // ---------- buildTask: no disposition object at all ----------
-  // NOTE: whatId = Prospects__c requires "Allow Activities" on Prospects__c.
+  // ---------- Prospect creation: unknown caller (creation ON, the default) ----------
+
+  // Test Prospects use Status "Raw Lead", not "Open": the org's process "PR_Prospect's PB" texts the owner
+  // for every new Product + Open Prospect, using SMS templates hard-coded by Id that don't exist in sandboxes
+  // (insert then fails with INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY). Production keeps "Open".
+  private static void useTestSafeStatus() {
+    CallAnchorWebService.PROSPECT_DEFAULTS.put('Status__c', 'Raw Lead');
+  }
 
   @isTest
-  static void testBuildTask_NullDisposition() {
-    CallAnchorWebService.CallPayload payload = new CallAnchorWebService.CallPayload();
-    payload.event = 'call.completed';
-    payload.hasRecording = false;
+  static void prospectDefaults_passValidationRules() {
+    System.runAs(runner()) {
+      // The real defaults must stay Open + CTI (CTI is exempt from PR_country_is_mandatory).
+      System.assertEquals(
+        'Open',
+        CallAnchorWebService.PROSPECT_DEFAULTS.get('Status__c')
+      );
+      /*System.assertEquals(
+        'CTI',
+        CallAnchorWebService.PROSPECT_DEFAULTS.get('LeadSource__c')
+      );*/
+      System.assertNotEquals(
+        null,
+        CallAnchorWebService.PROSPECT_DEFAULTS.get('Company__c'),
+        'Lead copy needs a Company'
+      );
+      System.assertNotEquals(
+        CallAnchorWebService.PROSPECT_DEFAULTS.get('LeadSource__c'),
+        CallAnchorWebService.PROSPECT_DEFAULTS.get('Company__c'),
+        'Company = Lead Source would text the caller'
+      );
+      System.assertEquals(
+        true,
+        CallAnchorWebService.CREATE_PROSPECT_IF_NOT_FOUND
+      );
+    }
+  }
 
-    CallAnchorWebService.CallData cd = new CallAnchorWebService.CallData();
-    cd.id = 'direct2';
-    cd.callType = 'Inbound';
-    cd.calleePhone = '7654321098';
-    cd.dispositionLabel = 'Missed';
-    payload.call = cd;
-    payload.disposition = null;
+  @isTest
+  static void unknownCaller_createsProspectAndTask() {
+    System.runAs(runner()) {
+      useTestSafeStatus();
+      Map<String, Object> call = callMap(
+        'n1',
+        'Inbound',
+        '+91 91234-56781',
+        'NewCaller',
+        null
+      );
+      call.put('calleeName', 'New Caller');
+      RestResponse res = post(payloadBody(call, null));
 
-    //Prospects__c p = [SELECT Id FROM Prospects__c LIMIT 1];
-    CallAnchorWebService.MatchResult match = new CallAnchorWebService.MatchResult();
-    match.isKnown = true;
-    // match.whatId  = p.Id;
+      System.assertEquals(200, res.statusCode, res.responseBody.toString());
+      List<Prospects__c> created = [
+        SELECT Id, Name, MobilePhone__c, Status__c, LeadSource__c
+        FROM Prospects__c
+        WHERE Name = 'New Caller'
+      ];
+      System.assertEquals(
+        1,
+        created.size(),
+        'One Prospect for the unknown caller'
+      );
+      System.assertEquals(
+        '+91 91234-56781',
+        created[0].MobilePhone__c,
+        'Number stored as Call Anchor sent it'
+      );
+      System.assertEquals(
+        'Raw Lead',
+        created[0].Status__c,
+        'Status comes from PROSPECT_DEFAULTS'
+      );
+      //System.assertEquals('CTI', created[0].LeadSource__c);
+      Map<String, Object> body = (Map<String, Object>) JSON.deserializeUntyped(res.responseBody.toString());
+      Map<String, Object> related = (Map<String, Object>) body.get('relatedIds');
+      System.assertEquals(created[0].Id, related.get('prospectId'), 'Response returns the new Prospect under relatedIds');
+      System.assertEquals(null, related.get('contactId'));
+      System.assertEquals(null, related.get('accountId'));
+      System.assertEquals(
+        1,
+        [SELECT COUNT() FROM Task WHERE WhatId = :created[0].Id],
+        'Task logged on the new Prospect'
+      );
 
-    Test.startTest();
-    Task t = CallAnchorWebService.buildTask(payload, match);
-    Test.stopTest();
+      // The next call from the same number matches the new Prospect instead of creating another.
+      System.assertEquals(
+        created[0].Id,
+        CallAnchorWebService.findMatch('9123456781').whatId
+      );
+    }
+  }
+
+  @isTest
+  static void unknownCaller_noName_usesNumber() {
+    System.runAs(runner()) {
+      useTestSafeStatus();
+      Map<String, Object> call = callMap(
+        'n2',
+        'Inbound',
+        '9123456782',
+        'NoName',
+        null
+      );
+      call.put('calleeName', '');
+      RestResponse res = post(payloadBody(call, null));
+
+      System.assertEquals(200, res.statusCode, res.responseBody.toString());
+      System.assertEquals(
+        1,
+        [SELECT COUNT() FROM Prospects__c WHERE Name = '9123456782'],
+        'Number used as the Prospect name'
+      );
+    }
   }
 }

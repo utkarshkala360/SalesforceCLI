@@ -1,0 +1,6 @@
+{
+ "Id": "a4EOW000000iKHZ2A2",
+ "Name": "AFS Checklist_APT",
+ "x360dc__Active_Version_Id__c": "068OW0000143XnpYAE",
+ "x360dc__Object_Query__c": "SELECT Name,\n  Booking_Date__c,\n  Project_Name__c,\n  Tower__c,\n  Possession_date_mentioned_in_Agreement__c,\n  Total_base_Rate_After_Discount__c,\n  Amount_Received_Exc_Debit__c,\n  Agreement_Value_Paid_In__c,\n  Collection_Pending_as_on_date_New__c,\n  Unit__r.Name,\n  (SELECT Organisation_Pincode__c, State__c, City__c, Permanent_Address__c, Aadhar_Number__c, PancardNo__c, Age__c, Name, Applicant_Number__c FROM ApplicantDetails__r),\n  (SELECT Super_Builtup_Area_Sq_Ft__c, Super_Builtup_Area_Sq_Mtr__c FROM Units__r),\n  (SELECT Corpus_Fund__c, Maintenance_Charges_In_Rs__c, Agreement_Value__c, GST_on_Other_Charges__c, GST_on_Basic_Sale_Value_After_Discounts__c, Agreement_Value_Excluding_GST__c, Total_Other_Charges__c, Site_Infra_Charges_In_Rs__c, Site_Infra_Charges_In_Rs_Sq_Ft__c, Legal_Incidental_Charges__c, Clubhouse_Membership_Charges__c, BWSSB_Deposits_Development_In_Rs__c, BWSSB_Deposits_Development_In_Rs_Sq_Ft__c, BESCOM_Deposits_Development_In_Rs__c, BESCOM_Deposits_Development_In_Rs_Sq_Ft__c, Basic_Sale_Value_After_Discounts__c, Total_Car_Park_Charges__c, Total_No_of_Car_Parks__c FROM Financial_Info_s__r)\nFROM Booking__c"
+}

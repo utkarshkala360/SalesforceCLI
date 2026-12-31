@@ -60,3 +60,6 @@ retrieve-tmp/
 # Product KB material that holds client data and must stay internal (ask the KB author for copies)
 products/instantdocs/kb/case-studies/session-log/
 products/instantdocs/kb/reference-implementation/goaupair/templates_live/
+
+# KB Bot generated index (rebuild with node tools/kb-bot/build-index.mjs)
+tools/kb-bot/kb-data.js

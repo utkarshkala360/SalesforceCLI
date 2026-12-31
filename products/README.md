@@ -6,7 +6,7 @@ This folder holds the knowledge base (KB) for each 360 product we install and cu
 | --- | --- | --- | --- | --- |
 | 360 InstantDocs | [`instantdocs/`](instantdocs/README.md) | `x360dc` | Document generation (Word templates → PDF/Word); often replaces Conga | `/instantdocs-onboarding` |
 | Call Anchor | [`callanchor/`](callanchor/README.md) | none yet (custom webhook per customer); planned package `x360_callanchor` | Mobile call logging: the app posts each call to a Salesforce webhook | — |
-| SMS App (TextSMS / WhatsApp) | [`sms-app/`](sms-app/README.md) | `tdc_tsw` | SMS and WhatsApp messaging, message history, reports | — |
+| SMS App (TextSMS / WhatsApp) | [`sms-app/`](sms-app/README.md) | `tdc_tsw` (+ add-on `x360I`) | SMS, WhatsApp and other channels: sending, history, templates, opt-out, drips, iText surveys, reports | — |
 | 360 CTI | [`cti/`](cti/README.md) | `tdc_360CTI` | Native Salesforce telephony: softphone, routing, IVR, voicemail, recordings, AI transcripts, call monitoring | — |
 
 ## Where things go

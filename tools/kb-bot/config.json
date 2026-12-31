@@ -1,0 +1,222 @@
+{
+  "include": [
+    "products"
+  ],
+  "exclude": [
+    "products/_template",
+    "products/instantdocs/kb/case-studies/session-log"
+  ],
+  "products": [
+    {
+      "id": "instantdocs",
+      "name": "InstantDocs",
+      "aliases": [
+        "instantdocs",
+        "instant docs",
+        "x360dc",
+        "conga",
+        "document generation",
+        "docgen"
+      ]
+    },
+    {
+      "id": "callanchor",
+      "name": "Call Anchor",
+      "aliases": [
+        "call anchor",
+        "callanchor",
+        "x360_callanchor",
+        "call logging"
+      ]
+    },
+    {
+      "id": "sms-app",
+      "name": "SMS App",
+      "aliases": [
+        "sms app",
+        "sms",
+        "whatsapp",
+        "textsms",
+        "tdc_tsw",
+        "x360i",
+        "drip",
+        "itext"
+      ]
+    },
+    {
+      "id": "cti",
+      "name": "360 CTI",
+      "aliases": [
+        "cti",
+        "360 cti",
+        "softphone",
+        "tdc_360cti",
+        "ivr",
+        "telephony"
+      ]
+    }
+  ],
+  "synonyms": [
+    [
+      "permission set",
+      "permset",
+      "psa",
+      "permission set assignment"
+    ],
+    [
+      "error",
+      "exception",
+      "fail",
+      "failure",
+      "issue",
+      "problem",
+      "not working",
+      "broken",
+      "unable",
+      "cannot",
+      "missing"
+    ],
+    [
+      "access",
+      "visibility",
+      "visible",
+      "see",
+      "hidden",
+      "permission"
+    ],
+    [
+      "deploy",
+      "deployment",
+      "push",
+      "release"
+    ],
+    [
+      "retrieve",
+      "pull",
+      "fetch"
+    ],
+    [
+      "record type",
+      "recordtype",
+      "rt"
+    ],
+    [
+      "recording",
+      "audio",
+      "call recording"
+    ],
+    [
+      "template",
+      "word template",
+      "docx"
+    ],
+    [
+      "pdf",
+      "document",
+      "output"
+    ],
+    [
+      "esign",
+      "e-sign",
+      "e signature",
+      "esignature",
+      "signature",
+      "docusign",
+      "adobe sign"
+    ],
+    [
+      "sharepoint",
+      "file sync",
+      "onedrive"
+    ],
+    [
+      "webhook",
+      "rest resource",
+      "endpoint",
+      "callout"
+    ],
+    [
+      "licence",
+      "license",
+      "seat",
+      "package license"
+    ],
+    [
+      "opt out",
+      "optout",
+      "unsubscribe",
+      "stop"
+    ],
+    [
+      "schedule",
+      "scheduled",
+      "send later",
+      "send timing"
+    ],
+    [
+      "retry",
+      "fallback",
+      "smart retry",
+      "resend"
+    ],
+    [
+      "report",
+      "dashboard",
+      "report type"
+    ],
+    [
+      "flow",
+      "automation",
+      "process builder"
+    ],
+    [
+      "trigger",
+      "apex trigger",
+      "handler"
+    ],
+    [
+      "field",
+      "column",
+      "custom field"
+    ],
+    [
+      "user",
+      "agent",
+      "owner"
+    ],
+    [
+      "phone",
+      "mobile",
+      "number"
+    ],
+    [
+      "voicemail",
+      "voice message"
+    ],
+    [
+      "routing",
+      "call routing",
+      "assignment"
+    ],
+    [
+      "transcript",
+      "transcription",
+      "ai insight"
+    ],
+    [
+      "install",
+      "installation",
+      "setup",
+      "set up",
+      "configure",
+      "configuration",
+      "onboarding"
+    ],
+    [
+      "test",
+      "test class",
+      "coverage",
+      "unit test"
+    ]
+  ]
+}

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>360 Support KB Bot</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --text: #1d2430; --muted: #5d6675; --line: #dde1e7;
+    --accent: #1f5fbf; --accent-soft: #e8f0fc; --mark: #fff1a8; --code: #f1f3f6; --warn: #8a5a00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171c; --panel: #1c2027; --text: #e4e7ec; --muted: #9aa3b2; --line: #2e343e;
+      --accent: #7fb0ff; --accent-soft: #1f2b3d; --mark: #5a4b00; --code: #252a33; --warn: #e0b35a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); display: flex; flex-direction: column;
+  }
+  header {
+    display: flex; align-items: center; gap: 12px; padding: 12px 20px;
+    border-bottom: 1px solid var(--line); background: var(--panel);
+  }
+  header h1 { font-size: 16px; margin: 0; font-weight: 600; }
+  header .meta { color: var(--muted); font-size: 12px; margin-left: auto; }
+  select, input, button { font: inherit; color: inherit; }
+  select { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+  main { flex: 1; overflow-y: auto; padding: 20px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .msg { margin: 0 0 18px; }
+  .user { text-align: right; }
+  .user span {
+    display: inline-block; background: var(--accent); color: #fff; padding: 8px 14px;
+    border-radius: 14px 14px 2px 14px; max-width: 80%; text-align: left;
+  }
+  @media (prefers-color-scheme: dark) { .user span { color: #0d1420; } }
+  .bot { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .answer { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; margin: 6px 0 10px; }
+  .answer p { margin: 4px 0; }
+  .src { font-size: 13px; color: var(--muted); }
+  .src a { color: var(--accent); text-decoration: none; }
+  .src a:hover { text-decoration: underline; }
+  .tag {
+    display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 9px;
+    background: var(--accent-soft); color: var(--accent); margin-right: 6px; font-weight: 600;
+  }
+  .note { color: var(--warn); font-size: 13px; margin: 0 0 8px; }
+  details { border-top: 1px solid var(--line); padding: 8px 0 2px; }
+  details:first-of-type { margin-top: 8px; }
+  summary { cursor: pointer; font-size: 14px; }
+  summary .trail { font-weight: 600; }
+  .section { margin: 8px 0 4px; font-size: 14px; overflow-x: auto; }
+  .section h4 { margin: 10px 0 4px; font-size: 14px; }
+  .section ul { margin: 4px 0; padding-left: 22px; }
+  .section table { border-collapse: collapse; font-size: 13px; margin: 6px 0; }
+  .section td, .section th { border: 1px solid var(--line); padding: 4px 8px; vertical-align: top; text-align: left; }
+  pre { background: var(--code); padding: 10px; border-radius: 6px; overflow-x: auto; font-size: 12.5px; }
+  code { background: var(--code); padding: 1px 4px; border-radius: 4px; font-size: 0.92em; }
+  pre code { background: none; padding: 0; }
+  mark { background: var(--mark); color: inherit; border-radius: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip {
+    border: 1px solid var(--line); background: var(--panel); border-radius: 16px;
+    padding: 5px 12px; cursor: pointer; font-size: 13px;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .copy { border: none; background: none; color: var(--accent); cursor: pointer; font-size: 12px; padding: 0 4px; }
+  footer { border-top: 1px solid var(--line); background: var(--panel); padding: 12px 20px; }
+  form { max-width: 860px; margin: 0 auto; display: flex; gap: 8px; }
+  form input {
+    flex: 1; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg);
+  }
+  form input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  form button {
+    padding: 10px 18px; border: none; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer;
+  }
+  @media (prefers-color-scheme: dark) { form button { color: #0d1420; } }
+  .hint { max-width: 860px; margin: 6px auto 0; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>360 Support KB Bot</h1>
+  <select id="product" aria-label="Product">
+    <option value="">All products</option>
+  </select>
+  <span class="meta" id="meta"></span>
+</header>
+<main id="log"><div class="wrap" id="wrap"></div></main>
+<footer>
+  <form id="ask">
+    <input id="q" autocomplete="off" placeholder="Ask about InstantDocs, Call Anchor, SMS App, 360 CTI…" autofocus>
+    <button type="submit">Ask</button>
+  </form>
+  <div class="hint">Answers are passages quoted from the product KB in this repo. Nothing is generated, and nothing leaves your browser.</div>
+</footer>
+
+<script src="engine.js"></script>
+<script src="kb-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const wrap = $("wrap");
+  const log = $("log");
+
+  if (!window.KB_DATA) {
+    wrap.innerHTML = '<div class="bot">No index found. Run <code>node tools/kb-bot/build-index.mjs</code>, then reload.</div>';
+    return;
+  }
+
+  const data = window.KB_DATA;
+  const index = KBEngine.createIndex(data);
+  const productSel = $("product");
+  for (const p of data.products) {
+    const o = document.createElement("option");
+    o.value = p.id;
+    o.textContent = p.name;
+    productSel.appendChild(o);
+  }
+  $("meta").textContent =
+    `${data.files} docs · ${index.stats.chunks} sections · built ${new Date(data.builtAt).toLocaleDateString()}`;
+
+  const SUGGESTIONS = [
+    "User can't see the WhatsApp report",
+    "Call recording shows on only one Task",
+    "How do I transfer a call in CTI?",
+    "InstantDocs e-sign recipients and signing order",
+    "What does error 131049 mean?",
+    "Permission set wiped Task field access"
+  ];
+
+  // ---------- rendering ----------
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+  function highlighter(terms) {
+    const stems = Array.from(terms.keys()).filter((t) => t.length > 2);
+    if (!stems.length) return (html) => html;
+    const re = new RegExp("\\b(" + stems.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")\\w*", "gi");
+    // Highlight only in text, never inside tags.
+    return (html) => html.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, text) => tag || text.replace(re, "<mark>$&</mark>"));
+  }
+
+  function inline(s) {
+    let h = esc(s);
+    h = h.replace(/`([^`]+)`/g, "<code>$1</code>");
+    h = h.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    h = h.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    h = h.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
+    return h;
+  }
+
+  function renderMd(md) {
+    const lines = md.split("\n");
+    let out = "";
+    let i = 0;
+    while (i < lines.length) {
+      const line = lines[i];
+      if (/^\s*```/.test(line)) {
+        const buf = [];
+        i++;
+        while (i < lines.length && !/^\s*```/.test(lines[i])) buf.push(lines[i++]);
+        i++;
+        out += "<pre><code>" + esc(buf.join("\n")) + "</code></pre>";
+        continue;
+      }
+      if (/^\s*\|/.test(line)) {
+        const rows = [];
+        while (i < lines.length && /^\s*\|/.test(lines[i])) rows.push(lines[i++]);
+        out += "<table>";
+        rows.forEach((r, ri) => {
+          if (/^\s*\|?[\s:|-]+\|?\s*$/.test(r)) return;
+          const cells = r.trim().replace(/^\||\|$/g, "").split("|");
+          const tagName = ri === 0 ? "th" : "td";
+          out += "<tr>" + cells.map((c) => `<${tagName}>${inline(c.trim())}</${tagName}>`).join("") + "</tr>";
+        });
+        out += "</table>";
+        continue;
+      }
+      if (/^\s*([-*]|\d+\.)\s+/.test(line)) {
+        out += "<ul>";
+        while (i < lines.length && /^\s*([-*]|\d+\.)\s+/.test(lines[i])) {
+          out += "<li>" + inline(lines[i].replace(/^\s*([-*]|\d+\.)\s+/, "")) + "</li>";
+          i++;
+        }
+        out += "</ul>";
+        continue;
+      }
+      const h = line.match(/^#{1,6}\s+(.*)/);
+      if (h) out += "<h4>" + inline(h[1]) + "</h4>";
+      else if (line.trim()) out += "<p>" + inline(line.replace(/^>\s?/, "")) + "</p>";
+      i++;
+    }
+    return out;
+  }
+
+  function sourceLine(c) {
+    const href = "../../" + c.path;
+    return `<span class="tag">${esc(c.productName)}</span>` +
+      `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(c.path)}</a>` +
+      `<button class="copy" type="button" data-copy="${esc(c.path)}" title="Copy path">copy</button>`;
+  }
+
+  function trailOf(c) {
+    return esc((c.trail.length ? c.trail : [c.docTitle]).join(" › "));
+  }
+
+  function addUser(text) {
+    const d = document.createElement("div");
+    d.className = "msg user";
+    d.innerHTML = "<span>" + esc(text) + "</span>";
+    wrap.appendChild(d);
+  }
+
+  function addBot(html) {
+    const d = document.createElement("div");
+    d.className = "msg bot";
+    d.innerHTML = html;
+    wrap.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  }
+
+  // A result counts as an answer only when it matches at least half the question's words.
+  const CONFIDENT = 0.5;
+
+  function answer(question) {
+    const product = productSel.value || undefined;
+    const { results, query } = index.search(question, { product, limit: 6 });
+    const mark = highlighter(query.terms);
+    let html = "";
+
+    if (query.typoFixes.length) {
+      html += `<p class="note">Also searched for ${query.typoFixes.map(([a, b]) => b.map((t) => `“${esc(t)}”`).join(" / ") + ` for “${esc(a)}”`).join("; ")}.</p>`;
+    }
+
+    const confident = results.length && results[0].coverage >= CONFIDENT;
+    if (!results.length) {
+      addBot(html + "<p>I couldn't find anything in the KB about that. Try other words, a field or error name, or pick a product above.</p>");
+      return;
+    }
+
+    if (confident) {
+      const top = results[0];
+      html += `<div class="src"><strong>${trailOf(top.chunk)}</strong></div>`;
+      html += `<div class="answer">${mark(top.snippet.map((s) => "<p>" + inline(s.replace(/^\s*([-*]|\d+\.)\s+/, "")) + "</p>").join(""))}</div>`;
+      html += `<div class="src">${sourceLine(top.chunk)}</div>`;
+    } else {
+      html += "<p>I didn't find a clear answer. These sections are the closest matches:</p>";
+    }
+
+    results.forEach((r, i) => {
+      const c = r.chunk;
+      html += `<details><summary><span class="trail">${i === 0 && confident ? "Full section: " : ""}${trailOf(c)}</span> ` +
+        `<span class="src">· ${esc(c.productName)} · ${Math.round(r.coverage * 100)}% of your words</span></summary>` +
+        `<div class="section">${mark(renderMd(c.text))}</div><div class="src">${sourceLine(c)}</div></details>`;
+    });
+    addBot(html);
+  }
+
+  function welcome() {
+    const chips = SUGGESTIONS.map((s) => `<button class="chip" type="button" data-q="${esc(s)}">${esc(s)}</button>`).join("");
+    addBot("<p>Hi. Ask a support question and I'll find the matching sections in the 360 product KB, with links to the source docs.</p>" +
+      `<div class="chips">${chips}</div>`);
+  }
+
+  function ask(text) {
+    text = text.trim();
+    if (!text) return;
+    addUser(text);
+    answer(text);
+  }
+
+  $("ask").addEventListener("submit", (e) => {
+    e.preventDefault();
+    ask($("q").value);
+    $("q").value = "";
+  });
+
+  wrap.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-q]");
+    if (chip) ask(chip.dataset.q);
+    const copy = e.target.closest("[data-copy]");
+    if (copy && navigator.clipboard) {
+      navigator.clipboard.writeText(copy.dataset.copy);
+      copy.textContent = "copied";
+      setTimeout(() => (copy.textContent = "copy"), 1200);
+    }
+  });
+
+  welcome();
+  // ?q=... opens the page with a question already asked, so answers can be shared as links.
+  const initial = new URLSearchParams(location.search).get("q");
+  if (initial) ask(initial);
+})();
+</script>
+</body>
+</html>

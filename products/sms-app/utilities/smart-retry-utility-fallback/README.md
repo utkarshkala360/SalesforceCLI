@@ -10,7 +10,7 @@ It is built only from SMS App objects plus 7 custom fields and 2 record-triggere
 
 | | |
 | --- | --- |
-| Status | **v2** (config-driven, async) is **active** in `--dev-utkarsh--` (org alias "Utkarsh - Dev") since 2026-12-18; the "UK Experiments" prototype flows are deactivated. Cut to 8 settings, plus a final-state formula, reports and a permission set, on 2026-12-21. See [06](06-v2-config-driven-flows.md). Not installed in any customer org. |
+| Status | **v2** (config-driven, async) is **active** in `--dev-utkarsh--` (org alias "Utkarsh - Dev") since 2026-12-18; the "UK Experiments" prototype flows are deactivated. Cut to 8 settings, plus a final-state formula, reports and a permission set, on 2026-12-21. See [06](06-v2-config-driven-flows.md). **Alerts** on utility fallback problems (email to help@360degreeapps.com + bell to SMS App users) since 2026-12-30. Not installed in any customer org. |
 | Reads/writes | `tdc_tsw__Message__c` (SMS History), `tdc_tsw__Scheduled_Sms__c` (Scheduled SMS), `tdc_tsw__Message_Template__c` |
 | Channel | WhatsApp (the trigger is a Meta error code) |
 | Last reviewed | 2026-12-18, from the live dev org (both flows: active version = latest version) |

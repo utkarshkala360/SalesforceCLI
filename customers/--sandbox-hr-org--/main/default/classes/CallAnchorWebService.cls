@@ -19,7 +19,7 @@ global with sharing class CallAnchorWebService {
   @TestVisible
   private static Map<String, Object> PROSPECT_DEFAULTS = new Map<String, Object>{
     'Status__c' => 'Open',
-    'LeadSource__c' => 'CTI',
+    'LeadSource__c' => 'CallAnchor',
     'Company__c' => 'Unknown',
     'DonotRunClearbitOrChatter__c' => true
   };

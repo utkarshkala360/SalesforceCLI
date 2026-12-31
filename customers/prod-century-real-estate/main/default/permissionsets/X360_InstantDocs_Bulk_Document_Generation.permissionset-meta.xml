@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <classAccesses>
         <apexClass>InstantDocsBookingGenerationController</apexClass>
@@ -8,8 +8,7 @@
         <apexClass>InstantDocsBulkGenerationController</apexClass>
         <enabled>true</enabled>
     </classAccesses>
-    <description
-  >Shows the 360 InstantDocs Bulk Document Generation tab and allows its Apex controller.</description>
+    <description>Shows the 360 InstantDocs Bulk Document Generation tab and allows its Apex controller.</description>
     <fieldPermissions>
         <editable>true</editable>
         <field>X360_InstantDocs_Document_Template__c.Annexure__c</field>

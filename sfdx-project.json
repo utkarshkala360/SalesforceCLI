@@ -90,6 +90,27 @@
     },
     {
       "path": "customers/prod-century-real-estate"
+    },
+    {
+      "path": "customers/sandbox-organo"
+    },
+    {
+      "path": "customers/sandbox-hero-fin"
+    },
+    {
+      "path": "customers/prod-hero-fin"
+    },
+    {
+      "path": "customers/sandbox-vaishnavi-group"
+    },
+    {
+      "path": "customers/sandbox-salasar"
+    },
+    {
+      "path": "customers/--sandbox-hr-org-2--"
+    },
+    {
+      "path": "customers/dev-gaurav"
     }
   ],
   "name": "DevBox",

@@ -27,5 +27,12 @@
   "prod-trainsmart": "TrainSmart - Prod",
   "sandbox-naiknavare": "NaikNavare - Sandbox",
   "sandbox-century-real-estate": "Century Real Estate - Sandbox",
-  "prod-century-real-estate": "Century Real Estate - Production"
+  "prod-century-real-estate": "Century Real Estate - Production",
+  "sandbox-organo": "Organo - Sandbox",
+  "sandbox-hero-fin": "Hero Fin - Sandbox",
+  "prod-hero-fin": "Hero Fin - Prod",
+  "sandbox-vaishnavi-group": "Vaishnavi Group - Sandbox",
+  "sandbox-salasar": "Salasar - Sandbox",
+  "--sandbox-hr-org-2--": "HR Org - Sandbox 2",
+  "dev-gaurav": "Gaurav - Dev"
 }

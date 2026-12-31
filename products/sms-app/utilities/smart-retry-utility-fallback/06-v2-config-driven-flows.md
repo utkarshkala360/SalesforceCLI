@@ -5,7 +5,7 @@ v2 rebuilds the two "UK Experiments" prototype flows. Their settings are read fr
 | | |
 | --- | --- |
 | Org | `--dev-utkarsh--` ("Utkarsh - Dev") |
-| Metadata | `customers/--dev-utkarsh--/main/default/` (flows, `objects/WA_Smart_Retry_Setting__mdt`, `customMetadata/`, `objects/tdc_tsw__Message__c/fields/WA_Message_State__c`, `reports/WA_Smart_Retry`, `permissionsets/WA_Smart_Retry_Reports`) |
+| Metadata | `customers/--dev-utkarsh--/main/default/` (flows, `objects/WA_Smart_Retry_Setting__mdt`, `customMetadata/`, `objects/tdc_tsw__Message__c/fields/WA_Message_State__c` and `WA_Fallback_Alert__c`, `notificationtypes/WA_Smart_Retry_Alert`, `reports/WA_Smart_Retry`, `permissionsets/WA_Smart_Retry_Reports`) |
 | State (2026-12-23) | Both WA flows **Active** (retry v4, reply v5; fixes from the 2026-12-22 review, see [below](#fixes-from-the-2026-12-22-review)). The prototype flows (`auto_retry_test` v33, `Handle_Utility_Fallback_Responses` v22) are deactivated. `Test_Sender_Numbers__c` is blank, so the test keyword is off. |
 | Validated | Each change dry-run deployed, deployed, and the result checked in the org. Real 131049 failures on 2026-12-21 retried as designed: 5 of 6 chains were delivered after 2–13 hourly retries. **End to end on 2026-12-22** (006dN00000FaR4HQAV): 24 retries → utility fallback 14:53 UTC, delivered → "Approve!" tap 25 s later → original re-sent at once → it failed **131049 again** and the chain stopped (no loop). A reply does **not** lift the 131049 cap. |
 | Switch off | Deactivate the two flows. There is no master switch. |
@@ -16,7 +16,8 @@ v2 rebuilds the two "UK Experiments" prototype flows. Their settings are read fr
 | --- | --- |
 | Flow `WA_Smart_Retry_On_Failure` ("WA Smart Retry - On Failed Message"): after-save **update** on SMS History, async path | `auto_retry_test` |
 | Flow `WA_Utility_Fallback_On_Reply` ("WA Smart Retry - Utility Fallback Reply"): after-save **create** on SMS History, async path | `Handle_Utility_Fallback_Responses` |
-| CMDT `WA_Smart_Retry_Setting__mdt`, record **`Default`** (8 fields) | hardcoded numbers, error code, template Id |
+| CMDT `WA_Smart_Retry_Setting__mdt`, record **`Default`** (9 fields) | hardcoded numbers, error code, template Id |
+| Field `tdc_tsw__Message__c.WA_Fallback_Alert__c`, notification type `WA_Smart_Retry_Alert` | fallback alerts (2026-12-30), see [Alerts](#alerts-utility-fallback-problems-2026-12-30) |
 | Formula `tdc_tsw__Message__c.WA_Message_State__c`, report folder **WA Smart Retry**, permission set `WA_Smart_Retry_Reports` | see [Reports](#reports) |
 
 ## Settings (`WA_Smart_Retry_Setting.Default`)
@@ -33,6 +34,7 @@ Edit in Setup → Custom Metadata Types → **WA Smart Retry Setting** → Manag
 | `Utility_Template_Id__c` | `a0EdN000003YjU1UAK` (`status_update_v1 • English`) | 18-character Id of the **one** approved utility template used as the fallback for any failed template, and by the test keyword. Record Ids differ per org: set it in each org. Not found = no fallback. |
 | `Unlock_Reply_Values__c` | blank | Optional filter on the reply text, comma-separated, case-insensitive, whole reply. **Blank = any reply (typed or button) re-sends the original**, so no button label is hard-wired. |
 | `Test_Sender_Numbers__c` | blank | Comma-separated WhatsApp numbers (country code, `+` optional) allowed to send the test keyword. Blank = testing off. Matching is "contains", so enter full numbers. |
+| `Alert_Emails__c` | `help@360degreeapps.com` | Comma-separated addresses for utility fallback alerts (added 2026-12-30, user decision). Blank = no email; the bell notification is sent either way. Set it in every org. |
 
 ## Fixed in the flows (not settings)
 
@@ -147,6 +149,32 @@ Links are for Utkarsh - Dev; report Ids differ per org.
 Check on 2026-12-21: 2 real `sample_whatsapp` failures (131049), each retried once and failed again = 4 failed rows, shown as **2 Failed**.
 
 Check on 2026-12-22 (last 30 days), reports and dashboard equal a SOQL tally: primary 53 messages / 32 sent / 30 delivered / 22 read / 4 engaged / 21 failed; fallback 2 / 2 / 2 / 2 / 2 engaged / 0 re-sent.
+
+## Alerts: utility fallback problems (2026-12-30)
+
+Salesforce can't see Meta re-categorising a template ([03 §5](03-gaps-and-risks.md#5-compliance-and-customer-experience)), so the retry flow (v5) alerts on every problem it can see:
+
+| Issue (`WA_Fallback_Alert__c`) | When | Fallback sent? |
+| --- | --- | --- |
+| `Fallback failed <code>` | The fallback message itself failed with **any** error code. Checked before the retryable-code test. **131049, 131050 and 130472 are titled "treated as MARKETING by Meta"**: these apply only to marketing, so Meta now charges the template as marketing. 1320xx = template paused, disabled, missing or wrong parameters; 131042/131031/368/131045/133010/131048 = account or number problem; 131026 = that customer only. | Yes (it failed) |
+| `Fallback blocked: <reason>` | Retries ran out but the utility template's stored **Meta category isn't UTILITY**, its **Meta status is REJECTED, PAUSED, DISABLED, DELETED, PENDING_DELETION or LIMIT_EXCEEDED**, or it's **Inactive** in the SMS App. Blank category and PENDING pass (often not synced). | **No**, so it's never sent as marketing |
+| `Fallback template not found` | `Utility_Template_Id__c` blank, invalid or not in the org (also a fault on the lookup) | No |
+| `Fallback not created` | Creating the fallback Scheduled SMS failed (fault path, error text included) | No |
+
+Each alert sends:
+
+- **Email** to `Alert_Emails__c` (Send Email action): issue, meaning, what to do, org name, Org Id, org URL, template name and Id, stored Meta category and status, SMS App status, SMS History link, error code and message, business number, last 4 digits of the customer number, related record Id, current settings.
+- **Bell + mobile notification** (type `WA_Smart_Retry_Alert`, opens the SMS History record) to active users with an **SMS App seat** (`UserPackageLicense`). Orgs with a site-wide licence have no seats; then it goes to active users with the package permission set `SMS_App_Permission_Set`. Maximum 500 recipients (Salesforce limit); above that the bell fails and the row reads `… (bell failed: …)`.
+
+**Grouping:** the first message with an issue is stamped with the key and alerts. Another message with the same key **created** in the last 6 hours gets `<key> (in earlier alert)` and no alert. Fixed in the flow, not a setting. Two failures in the same second can both alert. Email and bell have fault paths, so neither failure rolls back the stamp or stops the other.
+
+**Who sends:** the async path runs as the user whose save started it, i.e. the package's status-update user (in dev the user who connected the app). In dev that user was also the only recipient and no bell appeared, although the action succeeded: check the bell with a second user.
+
+**Package dependency:** the flow now reads `x360I__Meta_Category__c` and `x360I__Meta_Status__c`, so it deploys only to orgs with **SMS Add-On I** (`x360I`).
+
+Tested 2026-12-30 in dev on a 2026-09-02 fallback row (131026, cleared and set again): stamped `Fallback failed 131026`, email to help@360degreeapps.com sent (`WF_EMAIL_SENT` in the debug log; 3 test emails went out), bell action succeeded, nothing scheduled. The blocked, not-found and create-error paths passed the deploy validation only; they haven't run.
+
+Not covered: a fallback **delivered but billed as marketing** (Meta doesn't report the billed category to Salesforce; it shows up later as 131049 on fallbacks), and a fallback Scheduled SMS that **never sends** (stuck, see [03](03-gaps-and-risks.md#3-logic-bugs-and-dead-code)): that needs a scheduled check.
 
 ## Fixes from the 2026-12-22 review
 

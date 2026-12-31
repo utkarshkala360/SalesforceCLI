@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
     <flexiPageRegions>
         <itemInstances>
@@ -10,8 +10,7 @@
                             <value>CustomButton.Booking__c.Send_SMS</value>
                         </valueListItems>
                         <valueListItems>
-                            <value
-              >CustomButton.Booking__c.Send_Email_booking</value>
+                            <value>CustomButton.Booking__c.Send_Email_booking</value>
                         </valueListItems>
                         <valueListItems>
                             <value>Edit</value>
@@ -32,47 +31,37 @@
                             <value>CustomButton.Booking__c.New_Receipt</value>
                         </valueListItems>
                         <valueListItems>
-                            <value
-              >CustomButton.Booking__c.Cheque_Receiving</value>
+                            <value>CustomButton.Booking__c.Cheque_Receiving</value>
                         </valueListItems>
                         <valueListItems>
-                            <value
-              >CustomButton.Booking__c.Receipt_Apportion</value>
+                            <value>CustomButton.Booking__c.Receipt_Apportion</value>
                         </valueListItems>
                         <valueListItems>
-                            <value
-              >CustomButton.Booking__c.New_Debit_Note</value>
+                            <value>CustomButton.Booking__c.New_Debit_Note</value>
                         </valueListItems>
                         <valueListItems>
                             <value>CustomButton.Booking__c.Print_Ledger</value>
                         </valueListItems>
                         <valueListItems>
-                            <value
-              >CustomButton.Booking__c.Cancel_Booking</value>
+                            <value>CustomButton.Booking__c.Cancel_Booking</value>
                         </valueListItems>
                         <valueListItems>
-                            <value
-              >CustomButton.Booking__c.CancellationPDF</value>
+                            <value>CustomButton.Booking__c.CancellationPDF</value>
                         </valueListItems>
                         <valueListItems>
-                            <value
-              >CustomButton.Booking__c.Payment_Milestones</value>
+                            <value>CustomButton.Booking__c.Payment_Milestones</value>
                         </valueListItems>
                         <valueListItems>
-                            <value
-              >CustomButton.Booking__c.CalculateInterest</value>
+                            <value>CustomButton.Booking__c.CalculateInterest</value>
                         </valueListItems>
                         <valueListItems>
-                            <value
-              >CustomButton.Booking__c.Interest_Letter</value>
+                            <value>CustomButton.Booking__c.Interest_Letter</value>
                         </valueListItems>
                         <valueListItems>
-                            <value
-              >CustomButton.Booking__c.Interest_Notice</value>
+                            <value>CustomButton.Booking__c.Interest_Notice</value>
                         </valueListItems>
                         <valueListItems>
-                            <value
-              >CustomButton.Booking__c.Conga_Composer_AFS_Document</value>
+                            <value>CustomButton.Booking__c.Conga_Composer_AFS_Document</value>
                         </valueListItems>
                         <valueListItems>
                             <value>CustomButton.Booking__c.Conga_Batch</value>
@@ -81,15 +70,10 @@
                             <value>CustomButton.Booking__c.PDLformat</value>
                         </valueListItems>
                         <valueListItems>
-                            <value
-              >CustomButton.Booking__c.Smart_Gain_Calculation_PDF</value>
+                            <value>CustomButton.Booking__c.Smart_Gain_Calculation_PDF</value>
                         </valueListItems>
                         <valueListItems>
                             <value>Booking__c.Generate_Document</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value
-              >CustomButton.Booking__c.Generate_Customer_Document</value>
                         </valueListItems>
                         <valueListItems>
                             <value>CustomButton.Booking__c.Conga_Email</value>
@@ -137,10 +121,8 @@
                     <name>variant</name>
                     <value>linear</value>
                 </componentInstanceProperties>
-                <componentName
-        >runtime_sales_pathassistant:pathAssistant</componentName>
-                <identifier
-        >runtime_sales_pathassistant_pathAssistant</identifier>
+                <componentName>runtime_sales_pathassistant:pathAssistant</componentName>
+                <identifier>runtime_sales_pathassistant_pathAssistant</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -149,8 +131,7 @@
                     <name>hideHeader</name>
                     <value>true</value>
                 </componentInstanceProperties>
-                <componentName
-        >force:relatedListQuickLinksContainer</componentName>
+                <componentName>force:relatedListQuickLinksContainer</componentName>
                 <identifier>force_relatedListQuickLinksContainer1</identifier>
             </componentInstance>
         </itemInstances>
@@ -245,10 +226,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem
-        >Record.Do_not_send_Demand_Communication__c</fieldItem>
-                <identifier
-        >RecordDo_not_send_Demand_Communication_cField</identifier>
+                <fieldItem>Record.Do_not_send_Demand_Communication__c</fieldItem>
+                <identifier>RecordDo_not_send_Demand_Communication_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -398,8 +377,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Booking_Verification_Status__c</fieldItem>
-                <identifier
-        >RecordBooking_Verification_Status_cField</identifier>
+                <identifier>RecordBooking_Verification_Status_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -429,8 +407,7 @@
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Total_Paid_1Against_Invoice__c</fieldItem>
-                <identifier
-        >RecordTotal_Paid_1Against_Invoice_cField</identifier>
+                <identifier>RecordTotal_Paid_1Against_Invoice_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -480,8 +457,7 @@
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Total_Accrued_Interest_in_Rs__c</fieldItem>
-                <identifier
-        >RecordTotal_Accrued_Interest_in_Rs_cField</identifier>
+                <identifier>RecordTotal_Accrued_Interest_in_Rs_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -550,10 +526,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem
-        >Record.Assignment_Charges_as_per_Agreement__c</fieldItem>
-                <identifier
-        >RecordAssignment_Charges_as_per_Agreement_cField</identifier>
+                <fieldItem>Record.Assignment_Charges_as_per_Agreement__c</fieldItem>
+                <identifier>RecordAssignment_Charges_as_per_Agreement_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -578,8 +552,18 @@
         </itemInstances>
         <itemInstances>
             <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Future_Commitment__c</fieldItem>
                 <identifier>RecordFuture_Commitment__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.Team_Lead__c</fieldItem>
+                <identifier>RecordTeam_Lead__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-b102b7b3-20b5-4fdf-b375-09cffdc6c35c</name>
@@ -732,10 +716,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem
-        >Record.Future_Correspondence_Contact_Name__c</fieldItem>
-                <identifier
-        >RecordFuture_Correspondence_Contact_Name_cField</identifier>
+                <fieldItem>Record.Future_Correspondence_Contact_Name__c</fieldItem>
+                <identifier>RecordFuture_Correspondence_Contact_Name_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -745,8 +727,17 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Future_Correspondence_Contact__c</fieldItem>
-                <identifier
-        >RecordFuture_Correspondence_Contact_cField</identifier>
+                <identifier>RecordFuture_Correspondence_Contact_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Future_Correspondence_Contact_Email__c</fieldItem>
+                <identifier>RecordFuture_Correspondence_Contact_Email_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -766,8 +757,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Collection_Disposition_Remarks__c</fieldItem>
-                <identifier
-        >RecordCollection_Disposition_Remarks_cField</identifier>
+                <identifier>RecordCollection_Disposition_Remarks_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -787,8 +777,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Create_Sales_Sourcing_Incentive__c</fieldItem>
-                <identifier
-        >RecordCreate_Sales_Sourcing_Incentive_cField</identifier>
+                <identifier>RecordCreate_Sales_Sourcing_Incentive_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-007eaede-51e3-46d2-b3ec-0af068e880f7</name>
@@ -1186,8 +1175,7 @@
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Document_Checklist_Link_del__c</fieldItem>
-                <identifier
-        >RecordDocument_Checklist_Link_del_cField</identifier>
+                <identifier>RecordDocument_Checklist_Link_del_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1197,8 +1185,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Is_Document_Verification_Done__c</fieldItem>
-                <identifier
-        >RecordIs_Document_Verification_Done_cField</identifier>
+                <identifier>RecordIs_Document_Verification_Done_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1498,8 +1485,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.GTN_Call_Communication_Type__c</fieldItem>
-                <identifier
-        >RecordGTN_Call_Communication_Type_cField</identifier>
+                <identifier>RecordGTN_Call_Communication_Type_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1650,10 +1636,8 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem
-        >Record.Collection_Amount_as_on_date_New__c</fieldItem>
-                <identifier
-        >RecordCollection_Amount_as_on_date_New_cField</identifier>
+                <fieldItem>Record.Collection_Amount_as_on_date_New__c</fieldItem>
+                <identifier>RecordCollection_Amount_as_on_date_New_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1723,8 +1707,7 @@
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Amount_Received_Exc_Debit_in_Cr__c</fieldItem>
-                <identifier
-        >RecordAmount_Received_Exc_Debit_in_Cr_cField</identifier>
+                <identifier>RecordAmount_Received_Exc_Debit_in_Cr_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1733,10 +1716,8 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem
-        >Record.Agreement_Value_WithoutClubhouse_Charge__c</fieldItem>
-                <identifier
-        >RecordAgreement_Value_WithoutClubhouse_Charge_cField</identifier>
+                <fieldItem>Record.Agreement_Value_WithoutClubhouse_Charge__c</fieldItem>
+                <identifier>RecordAgreement_Value_WithoutClubhouse_Charge_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1770,8 +1751,7 @@
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Collection_Pending_as_on_Date__c</fieldItem>
-                <identifier
-        >RecordCollection_Pending_as_on_Date_cField</identifier>
+                <identifier>RecordCollection_Pending_as_on_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1780,10 +1760,8 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem
-        >Record.Collection_Pending_as_on_date_New__c</fieldItem>
-                <identifier
-        >RecordCollection_Pending_as_on_date_New_cField</identifier>
+                <fieldItem>Record.Collection_Pending_as_on_date_New__c</fieldItem>
+                <identifier>RecordCollection_Pending_as_on_date_New_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1792,10 +1770,8 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem
-        >Record.Collection_Peding_as_on_Date_in_Cr__c</fieldItem>
-                <identifier
-        >RecordCollection_Peding_as_on_Date_in_Cr_cField</identifier>
+                <fieldItem>Record.Collection_Peding_as_on_Date_in_Cr__c</fieldItem>
+                <identifier>RecordCollection_Peding_as_on_Date_in_Cr_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1845,8 +1821,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Registration_Follow_Up_Created__c</fieldItem>
-                <identifier
-        >RecordRegistration_Follow_Up_Created_cField</identifier>
+                <identifier>RecordRegistration_Follow_Up_Created_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1914,8 +1889,7 @@
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Booking_Source_from_Blocking__c</fieldItem>
-                <identifier
-        >RecordBooking_Source_from_Blocking_cField</identifier>
+                <identifier>RecordBooking_Source_from_Blocking_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -1938,10 +1912,8 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem
-        >Record.Booking_Sub_source_From_blocking__c</fieldItem>
-                <identifier
-        >RecordBooking_Sub_source_From_blocking_cField</identifier>
+                <fieldItem>Record.Booking_Sub_source_From_blocking__c</fieldItem>
+                <identifier>RecordBooking_Sub_source_From_blocking_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-8ca7e73c-8a7b-437e-807f-ef2a60ec0a4e</name>
@@ -1989,8 +1961,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Agreement_Call_Disposition_L1__c</fieldItem>
-                <identifier
-        >RecordAgreement_Call_Disposition_L1_cField</identifier>
+                <identifier>RecordAgreement_Call_Disposition_L1_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2020,8 +1991,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Agreement_Last_Call_Description__c</fieldItem>
-                <identifier
-        >RecordAgreement_Last_Call_Description_cField</identifier>
+                <identifier>RecordAgreement_Last_Call_Description_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2051,8 +2021,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Total_No_of_Agreement_Calls__c</fieldItem>
-                <identifier
-        >RecordTotal_No_of_Agreement_Calls_cField</identifier>
+                <identifier>RecordTotal_No_of_Agreement_Calls_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2061,10 +2030,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem
-        >Record.Possession_date_mentioned_in_Agreement__c</fieldItem>
-                <identifier
-        >RecordPossession_date_mentioned_in_Agreement_cField</identifier>
+                <fieldItem>Record.Possession_date_mentioned_in_Agreement__c</fieldItem>
+                <identifier>RecordPossession_date_mentioned_in_Agreement_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2094,8 +2061,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Agreement_Scan_updated_date__c</fieldItem>
-                <identifier
-        >RecordAgreement_Scan_updated_date_cField</identifier>
+                <identifier>RecordAgreement_Scan_updated_date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2105,8 +2071,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.SA_Registration_reminder_date__c</fieldItem>
-                <identifier
-        >RecordSA_Registration_reminder_date_cField</identifier>
+                <identifier>RecordSA_Registration_reminder_date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2180,8 +2145,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.AFS_Received_Date_from_Customer__c</fieldItem>
-                <identifier
-        >RecordAFS_Received_Date_from_Customer_cField</identifier>
+                <identifier>RecordAFS_Received_Date_from_Customer_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2190,10 +2154,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem
-        >Record.AFS_signed_by_Approving_Authority__c</fieldItem>
-                <identifier
-        >RecordAFS_signed_by_Approving_Authority_cField</identifier>
+                <fieldItem>Record.AFS_signed_by_Approving_Authority__c</fieldItem>
+                <identifier>RecordAFS_signed_by_Approving_Authority_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2202,10 +2164,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem
-        >Record.AFS_signed_Date_by_Approving_Authority__c</fieldItem>
-                <identifier
-        >RecordAFS_signed_Date_by_Approving_Authority_cField</identifier>
+                <fieldItem>Record.AFS_signed_Date_by_Approving_Authority__c</fieldItem>
+                <identifier>RecordAFS_signed_Date_by_Approving_Authority_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2285,8 +2245,7 @@
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.AFS_Received_from_Customer_TAT__c</fieldItem>
-                <identifier
-        >RecordAFS_Received_from_Customer_TAT_cField</identifier>
+                <identifier>RecordAFS_Received_from_Customer_TAT_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2364,8 +2323,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Collection_Communication_Type__c</fieldItem>
-                <identifier
-        >RecordCollection_Communication_Type_cField</identifier>
+                <identifier>RecordCollection_Communication_Type_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2374,10 +2332,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem
-        >Record.Collection_Call_Next_Action_Date__c</fieldItem>
-                <identifier
-        >RecordCollection_Call_Next_Action_Date_cField</identifier>
+                <fieldItem>Record.Collection_Call_Next_Action_Date__c</fieldItem>
+                <identifier>RecordCollection_Call_Next_Action_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-58946631-a2f8-45ca-9430-eb543731aae0</name>
@@ -2391,8 +2347,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Collection_Call_Description__c</fieldItem>
-                <identifier
-        >RecordCollection_Call_Description_cField</identifier>
+                <identifier>RecordCollection_Call_Description_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2402,8 +2357,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Collection_Call_All_Comments__c</fieldItem>
-                <identifier
-        >RecordCollection_Call_All_Comments_cField</identifier>
+                <identifier>RecordCollection_Call_All_Comments_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2412,10 +2366,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem
-        >Record.Total_Number_of_Collection_Calls__c</fieldItem>
-                <identifier
-        >RecordTotal_Number_of_Collection_Calls_cField</identifier>
+                <fieldItem>Record.Total_Number_of_Collection_Calls__c</fieldItem>
+                <identifier>RecordTotal_Number_of_Collection_Calls_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-05eb5beb-054b-4b42-ae68-82e76f1a80a3</name>
@@ -2453,8 +2405,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Service_Call_Communication_Type__c</fieldItem>
-                <identifier
-        >RecordService_Call_Communication_Type_cField</identifier>
+                <identifier>RecordService_Call_Communication_Type_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2498,8 +2449,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Service_call_Next_Action_Date__c</fieldItem>
-                <identifier
-        >RecordService_call_Next_Action_Date_cField</identifier>
+                <identifier>RecordService_call_Next_Action_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2567,8 +2517,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Banking_Call_Communication_Type__c</fieldItem>
-                <identifier
-        >RecordBanking_Call_Communication_Type_cField</identifier>
+                <identifier>RecordBanking_Call_Communication_Type_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2598,8 +2547,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Banking_call_Next_Action_Date__c</fieldItem>
-                <identifier
-        >RecordBanking_call_Next_Action_Date_cField</identifier>
+                <identifier>RecordBanking_call_Next_Action_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-66ea4f65-7c8e-47b1-9e69-bafd29408623</name>
@@ -2613,8 +2561,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Banking_Last_Call_Description__c</fieldItem>
-                <identifier
-        >RecordBanking_Last_Call_Description_cField</identifier>
+                <identifier>RecordBanking_Last_Call_Description_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2681,10 +2628,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem
-        >Record.Legal_Verification_Communication_Type__c</fieldItem>
-                <identifier
-        >RecordLegal_Verification_Communication_Type_cField</identifier>
+                <fieldItem>Record.Legal_Verification_Communication_Type__c</fieldItem>
+                <identifier>RecordLegal_Verification_Communication_Type_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2805,10 +2750,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem
-        >Record.Modification_Call_Communication_Type__c</fieldItem>
-                <identifier
-        >RecordModification_Call_Communication_Type_cField</identifier>
+                <fieldItem>Record.Modification_Call_Communication_Type__c</fieldItem>
+                <identifier>RecordModification_Call_Communication_Type_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2818,8 +2761,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Modification_call_sub_status__c</fieldItem>
-                <identifier
-        >RecordModification_call_sub_status_cField</identifier>
+                <identifier>RecordModification_call_sub_status_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2828,10 +2770,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem
-        >Record.Modification_Call_Next_Action_Date__c</fieldItem>
-                <identifier
-        >RecordModification_Call_Next_Action_Date_cField</identifier>
+                <fieldItem>Record.Modification_Call_Next_Action_Date__c</fieldItem>
+                <identifier>RecordModification_Call_Next_Action_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-5986644a-33b8-4e82-bee3-936b108c609b</name>
@@ -2844,10 +2784,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem
-        >Record.Modification_Last_Call_Description__c</fieldItem>
-                <identifier
-        >RecordModification_Last_Call_Description_cField</identifier>
+                <fieldItem>Record.Modification_Last_Call_Description__c</fieldItem>
+                <identifier>RecordModification_Last_Call_Description_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2857,8 +2795,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Modification_All_Call_Comments__c</fieldItem>
-                <identifier
-        >RecordModification_All_Call_Comments_cField</identifier>
+                <identifier>RecordModification_All_Call_Comments_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -2868,8 +2805,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Total_No_of_Modification_Calls__c</fieldItem>
-                <identifier
-        >RecordTotal_No_of_Modification_Calls_cField</identifier>
+                <identifier>RecordTotal_No_of_Modification_Calls_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-281d4929-44ce-416f-962c-9fa9495e2b97</name>
@@ -2999,8 +2935,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Cancellation_Swap_Reason_L2__c</fieldItem>
-                <identifier
-        >RecordCancellation_Swap_Reason_L2_cField</identifier>
+                <identifier>RecordCancellation_Swap_Reason_L2_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -3060,8 +2995,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Cancellation_Approval_1_Date__c</fieldItem>
-                <identifier
-        >RecordCancellation_Approval_1_Date_cField</identifier>
+                <identifier>RecordCancellation_Approval_1_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -3071,8 +3005,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Cancellation_Approval_2_Date__c</fieldItem>
-                <identifier
-        >RecordCancellation_Approval_2_Date_cField</identifier>
+                <identifier>RecordCancellation_Approval_2_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -3082,8 +3015,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Cancellation_Approval_3_Date__c</fieldItem>
-                <identifier
-        >RecordCancellation_Approval_3_Date_cField</identifier>
+                <identifier>RecordCancellation_Approval_3_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -3093,8 +3025,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Cancellation_Approval_4_Date__c</fieldItem>
-                <identifier
-        >RecordCancellation_Approval_4_Date_cField</identifier>
+                <identifier>RecordCancellation_Approval_4_Date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -3164,8 +3095,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Fund_transfer_new_unit_remarks__c</fieldItem>
-                <identifier
-        >RecordFund_transfer_new_unit_remarks_cField</identifier>
+                <identifier>RecordFund_transfer_new_unit_remarks_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -3175,8 +3105,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Cheque_to_be_drawn_in_favor_of__c</fieldItem>
-                <identifier
-        >RecordCheque_to_be_drawn_in_favor_of_cField</identifier>
+                <identifier>RecordCheque_to_be_drawn_in_favor_of_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -3210,8 +3139,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Cancellation_execution_date__c</fieldItem>
-                <identifier
-        >RecordCancellation_execution_date_cField</identifier>
+                <identifier>RecordCancellation_execution_date_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -3241,8 +3169,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Cancellation_approval_status__c</fieldItem>
-                <identifier
-        >RecordCancellation_approval_status_cField</identifier>
+                <identifier>RecordCancellation_approval_status_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -3252,8 +3179,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Cancellation_Approver_1_Status__c</fieldItem>
-                <identifier
-        >RecordCancellation_Approver_1_Status_cField</identifier>
+                <identifier>RecordCancellation_Approver_1_Status_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -3263,8 +3189,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Cancellation_Approver_2_Status__c</fieldItem>
-                <identifier
-        >RecordCancellation_Approver_2_Status_cField</identifier>
+                <identifier>RecordCancellation_Approver_2_Status_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -3274,8 +3199,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Cancellation_Approver_3_Status__c</fieldItem>
-                <identifier
-        >RecordCancellation_Approver_3_Status_cField</identifier>
+                <identifier>RecordCancellation_Approver_3_Status_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -3285,8 +3209,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Cancellation_Approver_4_Status__c</fieldItem>
-                <identifier
-        >RecordCancellation_Approver_4_Status_cField</identifier>
+                <identifier>RecordCancellation_Approver_4_Status_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -3326,8 +3249,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Balance_amount_to_be_refund__c</fieldItem>
-                <identifier
-        >RecordBalance_amount_to_be_refund_cField</identifier>
+                <identifier>RecordBalance_amount_to_be_refund_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -3336,10 +3258,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem
-        >Record.Total_amount_refund_to_customer_B__c</fieldItem>
-                <identifier
-        >RecordTotal_amount_refund_to_customer_B_cField</identifier>
+                <fieldItem>Record.Total_amount_refund_to_customer_B__c</fieldItem>
+                <identifier>RecordTotal_amount_refund_to_customer_B_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -3389,8 +3309,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Fund_transfer_to_current_unit__c</fieldItem>
-                <identifier
-        >RecordFund_transfer_to_current_unit_cField</identifier>
+                <identifier>RecordFund_transfer_to_current_unit_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -3410,8 +3329,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Account_No_For_Online_Transfer__c</fieldItem>
-                <identifier
-        >RecordAccount_No_For_Online_Transfer_cField</identifier>
+                <identifier>RecordAccount_No_For_Online_Transfer_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -3421,8 +3339,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Approved_Assignment_Charges__c</fieldItem>
-                <identifier
-        >RecordApproved_Assignment_Charges_cField</identifier>
+                <identifier>RecordApproved_Assignment_Charges_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -4077,8 +3994,7 @@
                     <name>adminFilters</name>
                     <valueList>
                         <valueListItems>
-                            <value
-              >CASES.RECORDTYPE|EQUALS|[&quot;Parent&quot;]</value>
+                            <value>CASES.RECORDTYPE|EQUALS|[&quot;Parent&quot;]</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -4153,8 +4069,7 @@
                     <name>adminFilters</name>
                     <valueList>
                         <valueListItems>
-                            <value
-              >CASES.RECORDTYPE|EQUALS|[&quot;Child&quot;]</value>
+                            <value>CASES.RECORDTYPE|EQUALS|[&quot;Child&quot;]</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -4230,8 +4145,7 @@
                     <name>showLegacyActivityComposer</name>
                     <value>true</value>
                 </componentInstanceProperties>
-                <componentName
-        >runtime_sales_activities:activityPanel</componentName>
+                <componentName>runtime_sales_activities:activityPanel</componentName>
                 <identifier>runtime_sales_activities_activityPanel</identifier>
             </componentInstance>
         </itemInstances>
@@ -4401,13 +4315,6 @@
             <componentInstance>
                 <componentName>callcustomer_crmbooking</componentName>
                 <identifier>c_callcustomer_crmbooking</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!$User.Profile.Name}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>System Administrator</rightValue>
-                    </criteria>
-                </visibilityRule>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -4416,8 +4323,7 @@
                     <name>showLegacyActivityComposer</name>
                     <value>true</value>
                 </componentInstanceProperties>
-                <componentName
-        >runtime_sales_activities:activityPanel</componentName>
+                <componentName>runtime_sales_activities:activityPanel</componentName>
                 <identifier>runtime_sales_activities_activityPanel1</identifier>
             </componentInstance>
         </itemInstances>

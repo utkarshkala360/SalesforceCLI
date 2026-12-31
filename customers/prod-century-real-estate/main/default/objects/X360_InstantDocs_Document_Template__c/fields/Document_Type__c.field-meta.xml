@@ -1,10 +1,8 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Document_Type__c</fullName>
-    <description
-  >Category of the document. The bulk document generation component groups the templates of a tower by this value.</description>
-    <inlineHelpText
-  >Templates with the same Document Type are listed together in bulk document generation.</inlineHelpText>
+    <description>Category of the document. The bulk document generation component groups the templates of a tower by this value.</description>
+    <inlineHelpText>Templates with the same Document Type are listed together in bulk document generation.</inlineHelpText>
     <label>Document Type</label>
     <required>false</required>
     <trackTrending>false</trackTrending>
@@ -14,9 +12,24 @@
         <valueSetDefinition>
             <sorted>false</sorted>
             <value>
-                <fullName>AFS</fullName>
+                <fullName>Agreement for Sale</fullName>
                 <default>false</default>
-                <label>AFS</label>
+                <label>Agreement for Sale</label>
+            </value>
+            <value>
+                <fullName>AFS Checklist</fullName>
+                <default>false</default>
+                <label>AFS Checklist</label>
+            </value>
+            <value>
+                <fullName>Sales Deed Checklist</fullName>
+                <default>false</default>
+                <label>Sales Deed Checklist</label>
+            </value>
+            <value>
+                <fullName>Consent Letter</fullName>
+                <default>false</default>
+                <label>Consent Letter</label>
             </value>
             <value>
                 <fullName>NOC</fullName>
@@ -27,6 +40,12 @@
                 <fullName>Sale Deed</fullName>
                 <default>false</default>
                 <label>Sale Deed</label>
+            </value>
+            <value>
+                <fullName>AFS</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>AFS</label>
             </value>
             <value>
                 <fullName>SalesDeed</fullName>

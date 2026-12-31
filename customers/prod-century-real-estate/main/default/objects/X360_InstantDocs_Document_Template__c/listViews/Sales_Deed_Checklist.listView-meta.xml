@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sales_Deed_Checklist</fullName>
+    <columns>NAME</columns>
+    <columns>Document_Type__c</columns>
+    <columns>Project__c</columns>
+    <columns>Tower__c</columns>
+    <columns>Template__c</columns>
+    <columns>Annexure__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Document_Type__c</field>
+        <operation>equals</operation>
+        <value>Sales Deed Checklist</value>
+    </filters>
+    <label>Sales Deed Checklist</label>
+</ListView>
