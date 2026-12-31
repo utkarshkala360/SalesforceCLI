@@ -156,6 +156,8 @@ Managers asked for "what did each person do each day". These are matrix reports 
 
 ### Segment pack: `CA_Presales_*`
 
+> Replaced and deleted on Wunderbar prod (2026-12-31) by the `CA_PS_Lead_*` / `CA_PS_Opp_*` packs behind `Call_Anchor_Presales`; see §7. Kept here as the pattern for a role-segmented copy.
+
 These are copies of the three matrix reports with two changes:
 - An extra filter, `OWNER_ROLE contains Presales`.
 - An extra first `groupingsAcross`, `CDF2` "Linked To" (Lead / Opportunity / Not linked).
