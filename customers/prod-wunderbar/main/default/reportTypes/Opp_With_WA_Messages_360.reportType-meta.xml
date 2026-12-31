@@ -94,6 +94,11 @@
             <field>tdc_tsw__Read_Status__c</field>
             <table>Opportunity.tdc_tsw__Messages__r</table>
         </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Owner</field>
+            <table>Opportunity.tdc_tsw__Messages__r</table>
+        </columns>
         <masterLabel>SMS History</masterLabel>
     </sections>
 </ReportType>

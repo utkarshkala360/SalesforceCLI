@@ -54,6 +54,13 @@
                 <operator>equals</operator>
                 <value>WhatsApp,WhatsApp: Personal</value>
             </criteriaItems>
+            <criteriaItems>
+                <column>Opportunity.tdc_tsw__Messages__r$Owner</column>
+                <columnToColumn>false</columnToColumn>
+                <isUnlocked>true</isUnlocked>
+                <operator>notEqual</operator>
+                <value />
+            </criteriaItems>
         </filter>
         <format>Summary</format>
         <name>Triggered</name>
@@ -130,6 +137,13 @@
                 <operator>equals</operator>
                 <value>Read</value>
             </criteriaItems>
+            <criteriaItems>
+                <column>Opportunity.tdc_tsw__Messages__r$Owner</column>
+                <columnToColumn>false</columnToColumn>
+                <isUnlocked>true</isUnlocked>
+                <operator>notEqual</operator>
+                <value />
+            </criteriaItems>
         </filter>
         <format>Summary</format>
         <name>Read</name>
@@ -197,6 +211,13 @@
                 <isUnlocked>true</isUnlocked>
                 <operator>equals</operator>
                 <value>WhatsApp,WhatsApp: Personal</value>
+            </criteriaItems>
+            <criteriaItems>
+                <column>Opportunity.tdc_tsw__Messages__r$Owner</column>
+                <columnToColumn>false</columnToColumn>
+                <isUnlocked>true</isUnlocked>
+                <operator>notEqual</operator>
+                <value />
             </criteriaItems>
         </filter>
         <format>Summary</format>
@@ -285,6 +306,14 @@
         <format>Summary</format>
         <name>Opportunities block 1</name>
         <params>
+            <name>open</name>
+            <value>all</value>
+        </params>
+        <params>
+            <name>probability</name>
+            <value>&gt;0</value>
+        </params>
+        <params>
             <name>co</name>
             <value>1</value>
         </params>
@@ -338,9 +367,30 @@
                 <operator>notEqual</operator>
                 <value />
             </criteriaItems>
+            <criteriaItems>
+                <column>Opportunity.Activities$TaskSubtype</column>
+                <columnToColumn>false</columnToColumn>
+                <isUnlocked>true</isUnlocked>
+                <operator>equals</operator>
+                <value>Call</value>
+            </criteriaItems>
+            <criteriaItems>
+                <column>Opportunity.Activities$IsClosed</column>
+                <columnToColumn>false</columnToColumn>
+                <isUnlocked>true</isUnlocked>
+                <operator>equals</operator>
+                <value>1</value>
+            </criteriaItems>
+            <criteriaItems>
+                <column>Opportunity.Activities$Owner</column>
+                <columnToColumn>false</columnToColumn>
+                <isUnlocked>true</isUnlocked>
+                <operator>notEqual</operator>
+                <value />
+            </criteriaItems>
         </filter>
         <format>Summary</format>
-        <name>Call Anchor Calls</name>
+        <name>Call Anchor Calls (Done)</name>
         <params>
             <name>co</name>
             <value>1</value>
@@ -359,7 +409,7 @@
         <joinTable>o</joinTable>
     </blockInfo>
     <description
-  >Copy of Whats App triggered against School visit, Opp-wise: WhatsApp triggered/read/responses and Call Anchor calls per Opp by First School Visit Date. Change SV date in every block.</description>
+  >WhatsApp and Call Anchor activity per Opp by School Visit Date. WhatSync = WhatsApp: Personal; WhatsApp API = WhatsApp (Channel filter). Owner filter = message / Task owner. Change SV date and Owner in every block.</description>
     <format>MultiBlock</format>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>

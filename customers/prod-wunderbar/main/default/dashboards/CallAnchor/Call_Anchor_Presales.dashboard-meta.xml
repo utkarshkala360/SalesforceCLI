@@ -54,7 +54,779 @@
         </dashboardFilterOptions>
         <name>Date (Call Start Time)</name>
     </dashboardFilters>
+    <dashboardFilters>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Monica</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Ritika</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Sanika</values>
+        </dashboardFilterOptions>
+        <name>Caller (Assigned To)</name>
+    </dashboardFilters>
+    <dashboardFilters>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>New</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Not Connected</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Connected</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Follow up</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Interested</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Future Lead</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Future Prospect</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>BTL Interested</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>BTL Lost</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Lost</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Invalid</values>
+        </dashboardFilterOptions>
+        <name>Lead Stage</name>
+    </dashboardFilters>
+    <dashboardFilters>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>School Visit Scheduled</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>School Visit Follow Up</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>School Visit not Done</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>School Visit Done</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Future Lead Before SV</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Future lead post SV</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Lost Before School Visit</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Lost After SV</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Admission Done</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Invalid</values>
+        </dashboardFilterOptions>
+        <name>Opportunity Stage</name>
+    </dashboardFilters>
+    <dashboardFilters>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>TODAY</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>YESTERDAY</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>THIS_WEEK</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>LAST_WEEK</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>LAST_N_DAYS:7</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>THIS_MONTH</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>LAST_MONTH</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>LAST_N_DAYS:30</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>THIS_QUARTER</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>LAST_QUARTER</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>THIS_YEAR</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>LAST_YEAR</values>
+        </dashboardFilterOptions>
+        <name>Created Date (Mindseed)</name>
+    </dashboardFilters>
     <dashboardGridLayout>
+        <dashboardGridComponents>
+            <colSpan>3</colSpan>
+            <columnIndex>0</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartSummary>
+                    <column>RowCount</column>
+                </chartSummary>
+                <componentChartTheme>dark</componentChartTheme>
+                <componentType>Metric</componentType>
+                <dashboardFilterColumns>
+                    <column>Activity.Task_Time__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>ASSIGNED</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Stages__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Activity.Opportunity_Stage__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Created_date_by_Mind_Seed__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>0</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <groupingSortProperties />
+                <header>Lead: Outgoing Calls</header>
+                <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
+                <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
+                <indicatorHighColor>#00716B</indicatorHighColor>
+                <indicatorLowColor>#C23934</indicatorLowColor>
+                <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
+                <metricLabel>Period: Date filter</metricLabel>
+                <report>CallAnchor/CA_PS_Lead_Outgoing_Calls_By_Date</report>
+                <showRange>false</showRange>
+            </dashboardComponent>
+            <rowIndex>0</rowIndex>
+            <rowSpan>6</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>3</colSpan>
+            <columnIndex>3</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartSummary>
+                    <column>FORMULA1</column>
+                </chartSummary>
+                <componentChartTheme>dark</componentChartTheme>
+                <componentType>Metric</componentType>
+                <dashboardFilterColumns>
+                    <column>Activity.Task_Time__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>ASSIGNED</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Stages__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Activity.Opportunity_Stage__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Created_date_by_Mind_Seed__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>2</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <groupingSortProperties />
+                <header>Lead: Total Talk Time (Minutes)</header>
+                <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
+                <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
+                <indicatorHighColor>#65E6E0</indicatorHighColor>
+                <indicatorLowColor>#65E6E0</indicatorLowColor>
+                <indicatorMiddleColor>#65E6E0</indicatorMiddleColor>
+                <metricLabel>Period: Date filter</metricLabel>
+                <report
+        >CallAnchor/CA_PS_Lead_Talk_Time_By_User_And_Date</report>
+                <showRange>false</showRange>
+            </dashboardComponent>
+            <rowIndex>0</rowIndex>
+            <rowSpan>6</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>3</colSpan>
+            <columnIndex>6</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartSummary>
+                    <column>RowCount</column>
+                </chartSummary>
+                <componentChartTheme>dark</componentChartTheme>
+                <componentType>Metric</componentType>
+                <dashboardFilterColumns>
+                    <column>Activity.Task_Time__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>ASSIGNED</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Stages__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Activity.Opportunity_Stage__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Created_date_by_Mind_Seed__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>-1</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <groupingSortProperties />
+                <header>Lead: Incoming Calls</header>
+                <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
+                <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
+                <indicatorHighColor>#FF4733</indicatorHighColor>
+                <indicatorLowColor>#EEFF00</indicatorLowColor>
+                <indicatorMiddleColor>#07F285</indicatorMiddleColor>
+                <metricLabel>Period: Date filter</metricLabel>
+                <report>CallAnchor/CA_PS_Lead_Incoming_Calls_By_Date</report>
+                <showRange>false</showRange>
+            </dashboardComponent>
+            <rowIndex>0</rowIndex>
+            <rowSpan>6</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>3</colSpan>
+            <columnIndex>9</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartSummary>
+                    <column>RowCount</column>
+                </chartSummary>
+                <componentChartTheme>dark</componentChartTheme>
+                <componentType>Metric</componentType>
+                <dashboardFilterColumns>
+                    <column>Activity.Task_Time__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>ASSIGNED</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Stages__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Activity.Opportunity_Stage__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Created_date_by_Mind_Seed__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>-1</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <groupingSortProperties />
+                <header>Lead: Follow-ups</header>
+                <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
+                <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
+                <indicatorHighColor>#FF4733</indicatorHighColor>
+                <indicatorLowColor>#EEFF00</indicatorLowColor>
+                <indicatorMiddleColor>#07F285</indicatorMiddleColor>
+                <metricLabel>Period: Date filter (open + closed)</metricLabel>
+                <report>CallAnchor/CA_PS_Lead_Followups_By_Agent</report>
+                <showRange>false</showRange>
+            </dashboardComponent>
+            <rowIndex>0</rowIndex>
+            <rowSpan>6</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>6</colSpan>
+            <columnIndex>0</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartAxisRange>Auto</chartAxisRange>
+                <chartSummary>
+                    <axisBinding>y</axisBinding>
+                    <column>RowCount</column>
+                </chartSummary>
+                <componentChartTheme>dark</componentChartTheme>
+                <componentType>Line</componentType>
+                <dashboardFilterColumns>
+                    <column>Activity.Task_Time__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>ASSIGNED</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Stages__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Activity.Opportunity_Stage__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Created_date_by_Mind_Seed__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>-1</decimalPrecision>
+                <displayUnits>Auto</displayUnits>
+                <drillEnabled>false</drillEnabled>
+                <drillToDetailEnabled>false</drillToDetailEnabled>
+                <enableHover>false</enableHover>
+                <expandOthers>false</expandOthers>
+                <groupingColumn>Activity.Task_Time__c</groupingColumn>
+                <groupingSortProperties>
+                    <groupingSorts>
+                        <groupingLevel>g1</groupingLevel>
+                        <sortOrder>a</sortOrder>
+                    </groupingSorts>
+                </groupingSortProperties>
+                <header>Lead: Outgoing Calls By Date</header>
+                <legendPosition>Bottom</legendPosition>
+                <report>CallAnchor/CA_PS_Lead_Outgoing_Calls_By_Date</report>
+                <showPercentage>false</showPercentage>
+                <showValues>true</showValues>
+                <sortBy>RowLabelAscending</sortBy>
+                <sortLegendValues>true</sortLegendValues>
+                <title>Period: Date filter</title>
+                <useReportChart>false</useReportChart>
+            </dashboardComponent>
+            <rowIndex>6</rowIndex>
+            <rowSpan>7</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>6</colSpan>
+            <columnIndex>6</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartAxisRange>Auto</chartAxisRange>
+                <chartSummary>
+                    <axisBinding>y</axisBinding>
+                    <column>RowCount</column>
+                </chartSummary>
+                <componentChartTheme>dark</componentChartTheme>
+                <componentType>Line</componentType>
+                <dashboardFilterColumns>
+                    <column>Activity.Task_Time__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>ASSIGNED</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Stages__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Activity.Opportunity_Stage__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Created_date_by_Mind_Seed__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>-1</decimalPrecision>
+                <displayUnits>Auto</displayUnits>
+                <drillEnabled>false</drillEnabled>
+                <drillToDetailEnabled>false</drillToDetailEnabled>
+                <enableHover>false</enableHover>
+                <expandOthers>false</expandOthers>
+                <groupingColumn>Activity.Task_Time__c</groupingColumn>
+                <groupingSortProperties>
+                    <groupingSorts>
+                        <groupingLevel>g1</groupingLevel>
+                        <sortOrder>a</sortOrder>
+                    </groupingSorts>
+                </groupingSortProperties>
+                <header>Lead: Incoming Calls By Date</header>
+                <legendPosition>Bottom</legendPosition>
+                <report>CallAnchor/CA_PS_Lead_Incoming_Calls_By_Date</report>
+                <showPercentage>false</showPercentage>
+                <showValues>true</showValues>
+                <sortBy>RowLabelAscending</sortBy>
+                <sortLegendValues>true</sortLegendValues>
+                <title>Period: Date filter</title>
+                <useReportChart>false</useReportChart>
+            </dashboardComponent>
+            <rowIndex>6</rowIndex>
+            <rowSpan>7</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>6</colSpan>
+            <columnIndex>0</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartAxisRange>Auto</chartAxisRange>
+                <chartSummary>
+                    <aggregate>Unique</aggregate>
+                    <axisBinding>y</axisBinding>
+                    <column>Activity.Call_Anchor_Call_Id__c</column>
+                </chartSummary>
+                <componentChartTheme>dark</componentChartTheme>
+                <componentType>Bar</componentType>
+                <dashboardFilterColumns>
+                    <column>Activity.Task_Time__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>ASSIGNED</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Stages__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Activity.Opportunity_Stage__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Created_date_by_Mind_Seed__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>0</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <drillEnabled>false</drillEnabled>
+                <drillToDetailEnabled>false</drillToDetailEnabled>
+                <enableHover>false</enableHover>
+                <expandOthers>false</expandOthers>
+                <footer>Distinct call IDs</footer>
+                <groupingColumn>ASSIGNED</groupingColumn>
+                <groupingSortProperties>
+                    <groupingSorts>
+                        <groupingLevel>g1</groupingLevel>
+                        <sortOrder>a</sortOrder>
+                    </groupingSorts>
+                </groupingSortProperties>
+                <header>Lead: Missed Calls by Owner</header>
+                <legendPosition>Bottom</legendPosition>
+                <report>CallAnchor/CA_PS_Lead_Missed_Calls</report>
+                <showPercentage>false</showPercentage>
+                <showPicturesOnCharts>false</showPicturesOnCharts>
+                <showValues>true</showValues>
+                <sortBy>RowLabelAscending</sortBy>
+                <sortLegendValues>true</sortLegendValues>
+                <title>Period: Date filter</title>
+                <useReportChart>false</useReportChart>
+            </dashboardComponent>
+            <rowIndex>13</rowIndex>
+            <rowSpan>6</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>6</colSpan>
+            <columnIndex>6</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartAxisRange>Auto</chartAxisRange>
+                <chartSummary>
+                    <aggregate>Unique</aggregate>
+                    <axisBinding>y</axisBinding>
+                    <column>Activity.Call_Anchor_Call_Id__c</column>
+                </chartSummary>
+                <componentChartTheme>dark</componentChartTheme>
+                <componentType>Bar</componentType>
+                <dashboardFilterColumns>
+                    <column>Activity.Task_Time__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>ASSIGNED</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Stages__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Activity.Opportunity_Stage__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Created_date_by_Mind_Seed__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>0</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <drillEnabled>false</drillEnabled>
+                <drillToDetailEnabled>false</drillToDetailEnabled>
+                <enableHover>false</enableHover>
+                <expandOthers>false</expandOthers>
+                <footer>Distinct call IDs</footer>
+                <groupingColumn>ASSIGNED</groupingColumn>
+                <groupingSortProperties>
+                    <groupingSorts>
+                        <groupingLevel>g1</groupingLevel>
+                        <sortOrder>a</sortOrder>
+                    </groupingSorts>
+                </groupingSortProperties>
+                <header>Lead: Rejected Calls by Owner</header>
+                <legendPosition>Bottom</legendPosition>
+                <report>CallAnchor/CA_PS_Lead_Rejected_Calls</report>
+                <showPercentage>false</showPercentage>
+                <showPicturesOnCharts>false</showPicturesOnCharts>
+                <showValues>true</showValues>
+                <sortBy>RowLabelAscending</sortBy>
+                <sortLegendValues>true</sortLegendValues>
+                <title>Period: Date filter</title>
+                <useReportChart>false</useReportChart>
+            </dashboardComponent>
+            <rowIndex>13</rowIndex>
+            <rowSpan>6</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>6</colSpan>
+            <columnIndex>0</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartAxisRange>Auto</chartAxisRange>
+                <chartSummary>
+                    <axisBinding>y</axisBinding>
+                    <column>FORMULA1</column>
+                </chartSummary>
+                <componentChartTheme>dark</componentChartTheme>
+                <componentType>Bar</componentType>
+                <dashboardFilterColumns>
+                    <column>Activity.Task_Time__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>ASSIGNED</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Stages__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Activity.Opportunity_Stage__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Created_date_by_Mind_Seed__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>2</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <drillEnabled>false</drillEnabled>
+                <drillToDetailEnabled>false</drillToDetailEnabled>
+                <enableHover>true</enableHover>
+                <expandOthers>false</expandOthers>
+                <groupingColumn>ASSIGNED</groupingColumn>
+                <groupingSortProperties>
+                    <groupingSorts>
+                        <groupingLevel>g1</groupingLevel>
+                        <inheritedReportGroupingSort
+            >r</inheritedReportGroupingSort>
+                    </groupingSorts>
+                </groupingSortProperties>
+                <header>Lead: Talk Time by Owner (Minutes)</header>
+                <legendPosition>Bottom</legendPosition>
+                <maxValuesDisplayed>20</maxValuesDisplayed>
+                <report
+        >CallAnchor/CA_PS_Lead_Talk_Time_By_User_And_Date</report>
+                <showPercentage>false</showPercentage>
+                <showPicturesOnCharts>false</showPicturesOnCharts>
+                <showValues>true</showValues>
+                <sortBy>RowLabelAscending</sortBy>
+                <sortLegendValues>false</sortLegendValues>
+                <title>Period: Date filter</title>
+                <useReportChart>false</useReportChart>
+            </dashboardComponent>
+            <rowIndex>19</rowIndex>
+            <rowSpan>8</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>6</colSpan>
+            <columnIndex>6</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartAxisRange>Auto</chartAxisRange>
+                <chartSummary>
+                    <axisBinding>y</axisBinding>
+                    <column>FORMULA1</column>
+                </chartSummary>
+                <componentChartTheme>dark</componentChartTheme>
+                <componentType>Bar</componentType>
+                <dashboardFilterColumns>
+                    <column>Activity.Task_Time__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>ASSIGNED</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Stages__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Activity.Opportunity_Stage__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Created_date_by_Mind_Seed__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>2</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <drillEnabled>false</drillEnabled>
+                <drillToDetailEnabled>false</drillToDetailEnabled>
+                <enableHover>true</enableHover>
+                <expandOthers>false</expandOthers>
+                <footer
+        >Per call with duration above zero; excludes missed/rejected</footer>
+                <groupingColumn>ASSIGNED</groupingColumn>
+                <groupingSortProperties>
+                    <groupingSorts>
+                        <groupingLevel>g1</groupingLevel>
+                        <inheritedReportGroupingSort
+            >r</inheritedReportGroupingSort>
+                    </groupingSorts>
+                </groupingSortProperties>
+                <header>Lead: Average Talk Time by Owner (Minutes)</header>
+                <legendPosition>Bottom</legendPosition>
+                <maxValuesDisplayed>20</maxValuesDisplayed>
+                <report>CallAnchor/CA_PS_Lead_Avg_Talk_Time_By_Agent</report>
+                <showPercentage>false</showPercentage>
+                <showPicturesOnCharts>false</showPicturesOnCharts>
+                <showValues>true</showValues>
+                <sortBy>RowLabelAscending</sortBy>
+                <sortLegendValues>false</sortLegendValues>
+                <title>Period: Date filter</title>
+                <useReportChart>false</useReportChart>
+            </dashboardComponent>
+            <rowIndex>19</rowIndex>
+            <rowSpan>8</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>12</colSpan>
+            <columnIndex>0</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartAxisRange>Auto</chartAxisRange>
+                <chartSummary>
+                    <aggregate>Unique</aggregate>
+                    <axisBinding>y</axisBinding>
+                    <column>Activity.Call_Anchor_Call_Id__c</column>
+                </chartSummary>
+                <componentChartTheme>dark</componentChartTheme>
+                <componentType>Bar</componentType>
+                <dashboardFilterColumns>
+                    <column>Activity.Task_Time__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>ASSIGNED</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Stages__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Activity.Opportunity_Stage__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Created_date_by_Mind_Seed__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>0</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <drillEnabled>false</drillEnabled>
+                <drillToDetailEnabled>false</drillToDetailEnabled>
+                <enableHover>true</enableHover>
+                <expandOthers>false</expandOthers>
+                <footer>Unique calls per Call Result. Top 20 shown.</footer>
+                <groupingColumn>CALLDISPOSITION</groupingColumn>
+                <groupingSortProperties>
+                    <groupingSorts>
+                        <groupingLevel>g1</groupingLevel>
+                        <inheritedReportGroupingSort
+            >r</inheritedReportGroupingSort>
+                    </groupingSorts>
+                </groupingSortProperties>
+                <header>Lead: Calls by Call Result</header>
+                <legendPosition>Bottom</legendPosition>
+                <maxValuesDisplayed>20</maxValuesDisplayed>
+                <report
+        >CallAnchor/CA_PS_Lead_Call_Result_By_User_And_Date</report>
+                <showPercentage>false</showPercentage>
+                <showPicturesOnCharts>false</showPicturesOnCharts>
+                <showValues>true</showValues>
+                <sortBy>RowLabelAscending</sortBy>
+                <sortLegendValues>false</sortLegendValues>
+                <title>Period: Date filter</title>
+                <useReportChart>false</useReportChart>
+            </dashboardComponent>
+            <rowIndex>27</rowIndex>
+            <rowSpan>9</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>12</colSpan>
+            <columnIndex>0</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartAxisRange>Auto</chartAxisRange>
+                <chartSummary>
+                    <axisBinding>y</axisBinding>
+                    <column>RowCount</column>
+                </chartSummary>
+                <componentChartTheme>dark</componentChartTheme>
+                <componentType>BarGrouped</componentType>
+                <dashboardFilterColumns>
+                    <column>Activity.Task_Time__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>ASSIGNED</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Stages__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Activity.Opportunity_Stage__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Created_date_by_Mind_Seed__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>-1</decimalPrecision>
+                <displayUnits>Auto</displayUnits>
+                <drillEnabled>false</drillEnabled>
+                <drillToDetailEnabled>false</drillToDetailEnabled>
+                <enableHover>false</enableHover>
+                <expandOthers>false</expandOthers>
+                <groupingColumn
+        >Activity.Call_Anchor_Callback_Scheduled_At__c</groupingColumn>
+                <groupingColumn>ASSIGNED</groupingColumn>
+                <groupingSortProperties>
+                    <groupingSorts>
+                        <groupingLevel>g1</groupingLevel>
+                        <sortOrder>a</sortOrder>
+                    </groupingSorts>
+                    <groupingSorts>
+                        <groupingLevel>g2</groupingLevel>
+                        <sortOrder>a</sortOrder>
+                    </groupingSorts>
+                </groupingSortProperties>
+                <header>Lead: Open Follow-ups by Owner</header>
+                <legendPosition>Right</legendPosition>
+                <report>CallAnchor/CA_PS_Lead_Followups_By_Date</report>
+                <showPercentage>false</showPercentage>
+                <showValues>true</showValues>
+                <sortBy>RowLabelAscending</sortBy>
+                <sortLegendValues>true</sortLegendValues>
+                <title>Period: Date filter</title>
+                <useReportChart>false</useReportChart>
+            </dashboardComponent>
+            <rowIndex>36</rowIndex>
+            <rowSpan>8</rowSpan>
+        </dashboardGridComponents>
         <dashboardGridComponents>
             <colSpan>12</colSpan>
             <columnIndex>0</columnIndex>
@@ -70,6 +842,18 @@
                 <dashboardFilterColumns>
                     <column>Activity.Task_Time__c</column>
                 </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>ASSIGNED</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Stages__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Activity.Opportunity_Stage__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Created_date_by_Mind_Seed__c</column>
+                </dashboardFilterColumns>
                 <decimalPrecision>0</decimalPrecision>
                 <displayUnits>Integer</displayUnits>
                 <drillEnabled>false</drillEnabled>
@@ -77,9 +861,9 @@
                 <enableHover>true</enableHover>
                 <expandOthers>false</expandOthers>
                 <footer
-        >Split by Lead / Opportunity. Open the report for the day-by-day breakdown.</footer>
+        >Made, received, missed, rejected and follow-ups created. Open the report for the day-by-day breakdown.</footer>
                 <groupingColumn>ASSIGNED</groupingColumn>
-                <groupingColumn>CDF2</groupingColumn>
+                <groupingColumn>CDF1</groupingColumn>
                 <groupingSortProperties>
                     <groupingSorts>
                         <groupingLevel>g1</groupingLevel>
@@ -90,9 +874,9 @@
                         <sortOrder>a</sortOrder>
                     </groupingSorts>
                 </groupingSortProperties>
-                <header>Presales Calls by User (Lead / Opp)</header>
+                <header>Lead: Calls and Follow-ups by User</header>
                 <legendPosition>Right</legendPosition>
-                <report>CallAnchor/CA_Presales_Calls_By_User_And_Date</report>
+                <report>CallAnchor/CA_PS_Lead_Calls_By_User_And_Date</report>
                 <showPercentage>false</showPercentage>
                 <showValues>false</showValues>
                 <sortBy>RowLabelAscending</sortBy>
@@ -100,7 +884,7 @@
                 <title>Period: Date filter</title>
                 <useReportChart>false</useReportChart>
             </dashboardComponent>
-            <rowIndex>0</rowIndex>
+            <rowIndex>44</rowIndex>
             <rowSpan>9</rowSpan>
         </dashboardGridComponents>
         <dashboardGridComponents>
@@ -118,6 +902,18 @@
                 <dashboardFilterColumns>
                     <column>Activity.Task_Time__c</column>
                 </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>ASSIGNED</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Stages__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Activity.Opportunity_Stage__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Created_date_by_Mind_Seed__c</column>
+                </dashboardFilterColumns>
                 <decimalPrecision>2</decimalPrecision>
                 <displayUnits>Integer</displayUnits>
                 <drillEnabled>false</drillEnabled>
@@ -125,9 +921,10 @@
                 <enableHover>true</enableHover>
                 <expandOthers>false</expandOthers>
                 <footer
-        >OG + IG talk time. Split by Lead / Opportunity. Open the report for the day-by-day breakdown.</footer>
+        >Outgoing and Incoming talk time. Open the report for the day-by-day breakdown.</footer>
                 <groupingColumn>ASSIGNED</groupingColumn>
-                <groupingColumn>CDF2</groupingColumn>
+                <groupingColumn
+        >Activity.Call_Anchor_Call_Type__c</groupingColumn>
                 <groupingSortProperties>
                     <groupingSorts>
                         <groupingLevel>g1</groupingLevel>
@@ -138,11 +935,10 @@
                         <sortOrder>a</sortOrder>
                     </groupingSorts>
                 </groupingSortProperties>
-                <header
-        >Presales Talk Time by User (Minutes, Lead / Opp)</header>
+                <header>Lead: OG / IG Talk Time by User (Minutes)</header>
                 <legendPosition>Right</legendPosition>
                 <report
-        >CallAnchor/CA_Presales_Talk_Time_By_User_And_Date</report>
+        >CallAnchor/CA_PS_Lead_Talk_Time_By_User_And_Date</report>
                 <showPercentage>false</showPercentage>
                 <showValues>false</showValues>
                 <sortBy>RowLabelAscending</sortBy>
@@ -150,7 +946,7 @@
                 <title>Period: Date filter</title>
                 <useReportChart>false</useReportChart>
             </dashboardComponent>
-            <rowIndex>9</rowIndex>
+            <rowIndex>53</rowIndex>
             <rowSpan>9</rowSpan>
         </dashboardGridComponents>
         <dashboardGridComponents>
@@ -168,6 +964,18 @@
                 <dashboardFilterColumns>
                     <column>Activity.Task_Time__c</column>
                 </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>ASSIGNED</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Stages__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Activity.Opportunity_Stage__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Created_date_by_Mind_Seed__c</column>
+                </dashboardFilterColumns>
                 <decimalPrecision>0</decimalPrecision>
                 <displayUnits>Integer</displayUnits>
                 <drillEnabled>false</drillEnabled>
@@ -175,9 +983,9 @@
                 <enableHover>true</enableHover>
                 <expandOthers>false</expandOthers>
                 <footer
-        >Split by Lead / Opportunity. Open the report for the day-by-day breakdown.</footer>
+        >Calls per disposition. Open the report for the day-by-day breakdown.</footer>
                 <groupingColumn>ASSIGNED</groupingColumn>
-                <groupingColumn>CDF2</groupingColumn>
+                <groupingColumn>CALLDISPOSITION</groupingColumn>
                 <groupingSortProperties>
                     <groupingSorts>
                         <groupingLevel>g1</groupingLevel>
@@ -188,10 +996,10 @@
                         <sortOrder>a</sortOrder>
                     </groupingSorts>
                 </groupingSortProperties>
-                <header>Presales Call Result by User (Lead / Opp)</header>
+                <header>Lead: Call Result by User</header>
                 <legendPosition>Right</legendPosition>
                 <report
-        >CallAnchor/CA_Presales_Call_Result_By_User_And_Date</report>
+        >CallAnchor/CA_PS_Lead_Call_Result_By_User_And_Date</report>
                 <showPercentage>false</showPercentage>
                 <showValues>false</showValues>
                 <sortBy>RowLabelAscending</sortBy>
@@ -199,7 +1007,313 @@
                 <title>Period: Date filter</title>
                 <useReportChart>false</useReportChart>
             </dashboardComponent>
-            <rowIndex>18</rowIndex>
+            <rowIndex>62</rowIndex>
+            <rowSpan>9</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>12</colSpan>
+            <columnIndex>0</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartAxisRange>Auto</chartAxisRange>
+                <chartSummary>
+                    <axisBinding>y</axisBinding>
+                    <column>RowCount</column>
+                </chartSummary>
+                <componentChartTheme>dark</componentChartTheme>
+                <componentType>BarStacked</componentType>
+                <dashboardFilterColumns>
+                    <column>Activity.Task_Time__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>ASSIGNED</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Stages__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Activity.Opportunity_Stage__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Lead.Created_date_by_Mind_Seed__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>0</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <drillEnabled>false</drillEnabled>
+                <drillToDetailEnabled>false</drillToDetailEnabled>
+                <enableHover>true</enableHover>
+                <expandOthers>false</expandOthers>
+                <footer
+        >Follow-up Tasks created by Call Anchor. Open = Not Started, In Progress, Waiting, Deferred; Closed = Completed.</footer>
+                <groupingColumn
+        >Activity.Call_Anchor_Agent_Name__c</groupingColumn>
+                <groupingColumn>BucketField_FollowUpState</groupingColumn>
+                <groupingSortProperties>
+                    <groupingSorts>
+                        <groupingLevel>g1</groupingLevel>
+                        <sortOrder>a</sortOrder>
+                    </groupingSorts>
+                    <groupingSorts>
+                        <groupingLevel>g2</groupingLevel>
+                        <sortOrder>d</sortOrder>
+                    </groupingSorts>
+                </groupingSortProperties>
+                <header>Lead: Follow-up Tasks: Open vs Closed by Agent</header>
+                <legendPosition>Right</legendPosition>
+                <report>CallAnchor/CA_PS_Lead_Followups_By_Agent</report>
+                <showPercentage>false</showPercentage>
+                <showValues>false</showValues>
+                <sortBy>RowLabelAscending</sortBy>
+                <sortLegendValues>true</sortLegendValues>
+                <title>Period: Date filter</title>
+                <useReportChart>false</useReportChart>
+            </dashboardComponent>
+            <rowIndex>71</rowIndex>
+            <rowSpan>9</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>12</colSpan>
+            <columnIndex>0</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartAxisRange>Auto</chartAxisRange>
+                <chartSummary>
+                    <axisBinding>y</axisBinding>
+                    <column>RowCount</column>
+                </chartSummary>
+                <componentChartTheme>dark</componentChartTheme>
+                <componentType>BarStacked</componentType>
+                <dashboardFilterColumns>
+                    <column>Activity.Task_Time__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>ASSIGNED</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Activity.Lead_Stage__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>STAGE_NAME</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Opportunity.Created_date_by_Mind_Seed__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>0</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <drillEnabled>false</drillEnabled>
+                <drillToDetailEnabled>false</drillToDetailEnabled>
+                <enableHover>true</enableHover>
+                <expandOthers>false</expandOthers>
+                <footer
+        >PreSales calls on Opportunities. Opportunity Stage applies here; a Lead Stage selection shows nothing.</footer>
+                <groupingColumn>ASSIGNED</groupingColumn>
+                <groupingColumn>CDF1</groupingColumn>
+                <groupingSortProperties>
+                    <groupingSorts>
+                        <groupingLevel>g1</groupingLevel>
+                        <sortOrder>a</sortOrder>
+                    </groupingSorts>
+                    <groupingSorts>
+                        <groupingLevel>g2</groupingLevel>
+                        <sortOrder>a</sortOrder>
+                    </groupingSorts>
+                </groupingSortProperties>
+                <header>Opportunity: Calls and Follow-ups by User</header>
+                <legendPosition>Right</legendPosition>
+                <report>CallAnchor/CA_PS_Opp_Calls_By_User_And_Date</report>
+                <showPercentage>false</showPercentage>
+                <showValues>false</showValues>
+                <sortBy>RowLabelAscending</sortBy>
+                <sortLegendValues>true</sortLegendValues>
+                <title>Period: Date filter</title>
+                <useReportChart>false</useReportChart>
+            </dashboardComponent>
+            <rowIndex>80</rowIndex>
+            <rowSpan>9</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>12</colSpan>
+            <columnIndex>0</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartAxisRange>Auto</chartAxisRange>
+                <chartSummary>
+                    <axisBinding>y</axisBinding>
+                    <column>FORMULA1</column>
+                </chartSummary>
+                <componentChartTheme>dark</componentChartTheme>
+                <componentType>BarStacked</componentType>
+                <dashboardFilterColumns>
+                    <column>Activity.Task_Time__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>ASSIGNED</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Activity.Lead_Stage__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>STAGE_NAME</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Opportunity.Created_date_by_Mind_Seed__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>2</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <drillEnabled>false</drillEnabled>
+                <drillToDetailEnabled>false</drillToDetailEnabled>
+                <enableHover>true</enableHover>
+                <expandOthers>false</expandOthers>
+                <footer
+        >PreSales calls on Opportunities. Opportunity Stage applies here; a Lead Stage selection shows nothing.</footer>
+                <groupingColumn>ASSIGNED</groupingColumn>
+                <groupingColumn
+        >Activity.Call_Anchor_Call_Type__c</groupingColumn>
+                <groupingSortProperties>
+                    <groupingSorts>
+                        <groupingLevel>g1</groupingLevel>
+                        <sortOrder>a</sortOrder>
+                    </groupingSorts>
+                    <groupingSorts>
+                        <groupingLevel>g2</groupingLevel>
+                        <sortOrder>a</sortOrder>
+                    </groupingSorts>
+                </groupingSortProperties>
+                <header
+        >Opportunity: OG / IG Talk Time by User (Minutes)</header>
+                <legendPosition>Right</legendPosition>
+                <report>CallAnchor/CA_PS_Opp_Talk_Time_By_User_And_Date</report>
+                <showPercentage>false</showPercentage>
+                <showValues>false</showValues>
+                <sortBy>RowLabelAscending</sortBy>
+                <sortLegendValues>true</sortLegendValues>
+                <title>Period: Date filter</title>
+                <useReportChart>false</useReportChart>
+            </dashboardComponent>
+            <rowIndex>89</rowIndex>
+            <rowSpan>9</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>12</colSpan>
+            <columnIndex>0</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartAxisRange>Auto</chartAxisRange>
+                <chartSummary>
+                    <axisBinding>y</axisBinding>
+                    <column>RowCount</column>
+                </chartSummary>
+                <componentChartTheme>dark</componentChartTheme>
+                <componentType>BarStacked</componentType>
+                <dashboardFilterColumns>
+                    <column>Activity.Task_Time__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>ASSIGNED</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Activity.Lead_Stage__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>STAGE_NAME</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Opportunity.Created_date_by_Mind_Seed__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>0</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <drillEnabled>false</drillEnabled>
+                <drillToDetailEnabled>false</drillToDetailEnabled>
+                <enableHover>true</enableHover>
+                <expandOthers>false</expandOthers>
+                <footer
+        >PreSales calls on Opportunities. Opportunity Stage applies here; a Lead Stage selection shows nothing.</footer>
+                <groupingColumn>ASSIGNED</groupingColumn>
+                <groupingColumn>CALLDISPOSITION</groupingColumn>
+                <groupingSortProperties>
+                    <groupingSorts>
+                        <groupingLevel>g1</groupingLevel>
+                        <sortOrder>a</sortOrder>
+                    </groupingSorts>
+                    <groupingSorts>
+                        <groupingLevel>g2</groupingLevel>
+                        <sortOrder>a</sortOrder>
+                    </groupingSorts>
+                </groupingSortProperties>
+                <header>Opportunity: Call Result by User</header>
+                <legendPosition>Right</legendPosition>
+                <report
+        >CallAnchor/CA_PS_Opp_Call_Result_By_User_And_Date</report>
+                <showPercentage>false</showPercentage>
+                <showValues>false</showValues>
+                <sortBy>RowLabelAscending</sortBy>
+                <sortLegendValues>true</sortLegendValues>
+                <title>Period: Date filter</title>
+                <useReportChart>false</useReportChart>
+            </dashboardComponent>
+            <rowIndex>98</rowIndex>
+            <rowSpan>9</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>12</colSpan>
+            <columnIndex>0</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
+                <chartAxisRange>Auto</chartAxisRange>
+                <chartSummary>
+                    <axisBinding>y</axisBinding>
+                    <column>RowCount</column>
+                </chartSummary>
+                <componentChartTheme>dark</componentChartTheme>
+                <componentType>BarStacked</componentType>
+                <dashboardFilterColumns>
+                    <column>Activity.Task_Time__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>ASSIGNED</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Activity.Lead_Stage__c</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>STAGE_NAME</column>
+                </dashboardFilterColumns>
+                <dashboardFilterColumns>
+                    <column>Opportunity.Created_date_by_Mind_Seed__c</column>
+                </dashboardFilterColumns>
+                <decimalPrecision>0</decimalPrecision>
+                <displayUnits>Integer</displayUnits>
+                <drillEnabled>false</drillEnabled>
+                <drillToDetailEnabled>false</drillToDetailEnabled>
+                <enableHover>true</enableHover>
+                <expandOthers>false</expandOthers>
+                <footer
+        >PreSales calls on Opportunities. Opportunity Stage applies here; a Lead Stage selection shows nothing.</footer>
+                <groupingColumn
+        >Activity.Call_Anchor_Agent_Name__c</groupingColumn>
+                <groupingColumn>BucketField_FollowUpState</groupingColumn>
+                <groupingSortProperties>
+                    <groupingSorts>
+                        <groupingLevel>g1</groupingLevel>
+                        <sortOrder>a</sortOrder>
+                    </groupingSorts>
+                    <groupingSorts>
+                        <groupingLevel>g2</groupingLevel>
+                        <sortOrder>d</sortOrder>
+                    </groupingSorts>
+                </groupingSortProperties>
+                <header
+        >Opportunity: Follow-up Tasks: Open vs Closed by Agent</header>
+                <legendPosition>Right</legendPosition>
+                <report>CallAnchor/CA_PS_Opp_Followups_By_Agent</report>
+                <showPercentage>false</showPercentage>
+                <showValues>false</showValues>
+                <sortBy>RowLabelAscending</sortBy>
+                <sortLegendValues>true</sortLegendValues>
+                <title>Period: Date filter</title>
+                <useReportChart>false</useReportChart>
+            </dashboardComponent>
+            <rowIndex>107</rowIndex>
             <rowSpan>9</rowSpan>
         </dashboardGridComponents>
         <numberOfColumns>12</numberOfColumns>
@@ -207,12 +1321,12 @@
     </dashboardGridLayout>
     <dashboardType>SpecifiedUser</dashboardType>
     <description
-  >Call Anchor calls, follow-ups, talk time and call results for Presales users (Task owner role contains Presales), split by Lead and Opportunity.</description>
+  >PreSales team calls (role contains Presales). Lead: cards = calls on Leads, Opportunity: cards = calls on Opportunities. Each Stage filter applies to its own cards; Created Date reads the Lead or Opp.</description>
     <isGridLayout>true</isGridLayout>
     <owner>rashmi@vishwajyot.com</owner>
     <runningUser>rashmi@vishwajyot.com</runningUser>
     <textColor>#000000</textColor>
-    <title>Call Anchor - Presales</title>
+    <title>Call Anchor - PreSales (Leads + Opps)</title>
     <titleColor>#000000</titleColor>
     <titleSize>12</titleSize>
 </Dashboard>
