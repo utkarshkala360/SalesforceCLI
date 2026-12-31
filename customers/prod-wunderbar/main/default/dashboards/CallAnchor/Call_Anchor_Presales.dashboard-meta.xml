@@ -219,7 +219,7 @@
                 <chartSummary>
                     <column>RowCount</column>
                 </chartSummary>
-                <componentChartTheme>dark</componentChartTheme>
+                <componentChartTheme>light</componentChartTheme>
                 <componentType>Metric</componentType>
                 <dashboardFilterColumns>
                     <column>Activity.Task_Time__c</column>
@@ -242,9 +242,9 @@
                 <header>Lead: Outgoing Calls</header>
                 <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
                 <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
-                <indicatorHighColor>#00716B</indicatorHighColor>
-                <indicatorLowColor>#C23934</indicatorLowColor>
-                <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
+                <indicatorHighColor>#0B5CAB</indicatorHighColor>
+                <indicatorLowColor>#0B5CAB</indicatorLowColor>
+                <indicatorMiddleColor>#0B5CAB</indicatorMiddleColor>
                 <metricLabel>Period: Date filter</metricLabel>
                 <report>CallAnchor/CA_PS_Lead_Outgoing_Calls_By_Date</report>
                 <showRange>false</showRange>
@@ -283,9 +283,9 @@
                 <header>Opportunity: Outgoing Calls</header>
                 <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
                 <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
-                <indicatorHighColor>#00716B</indicatorHighColor>
-                <indicatorLowColor>#C23934</indicatorLowColor>
-                <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
+                <indicatorHighColor>#65E6E0</indicatorHighColor>
+                <indicatorLowColor>#65E6E0</indicatorLowColor>
+                <indicatorMiddleColor>#65E6E0</indicatorMiddleColor>
                 <metricLabel>Period: Date filter</metricLabel>
                 <report>CallAnchor/CA_PS_Opp_Outgoing_Calls_By_Date</report>
                 <showRange>false</showRange>
@@ -301,7 +301,7 @@
                 <chartSummary>
                     <column>RowCount</column>
                 </chartSummary>
-                <componentChartTheme>dark</componentChartTheme>
+                <componentChartTheme>light</componentChartTheme>
                 <componentType>Metric</componentType>
                 <dashboardFilterColumns>
                     <column>Activity.Task_Time__c</column>
@@ -324,9 +324,9 @@
                 <header>Lead: Incoming Calls</header>
                 <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
                 <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
-                <indicatorHighColor>#FF4733</indicatorHighColor>
-                <indicatorLowColor>#EEFF00</indicatorLowColor>
-                <indicatorMiddleColor>#07F285</indicatorMiddleColor>
+                <indicatorHighColor>#0B5CAB</indicatorHighColor>
+                <indicatorLowColor>#0B5CAB</indicatorLowColor>
+                <indicatorMiddleColor>#0B5CAB</indicatorMiddleColor>
                 <metricLabel>Period: Date filter</metricLabel>
                 <report>CallAnchor/CA_PS_Lead_Incoming_Calls_By_Date</report>
                 <showRange>false</showRange>
@@ -365,9 +365,9 @@
                 <header>Opportunity: Incoming Calls</header>
                 <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
                 <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
-                <indicatorHighColor>#FF4733</indicatorHighColor>
-                <indicatorLowColor>#EEFF00</indicatorLowColor>
-                <indicatorMiddleColor>#07F285</indicatorMiddleColor>
+                <indicatorHighColor>#65E6E0</indicatorHighColor>
+                <indicatorLowColor>#65E6E0</indicatorLowColor>
+                <indicatorMiddleColor>#65E6E0</indicatorMiddleColor>
                 <metricLabel>Period: Date filter</metricLabel>
                 <report>CallAnchor/CA_PS_Opp_Incoming_Calls_By_Date</report>
                 <showRange>false</showRange>
@@ -383,7 +383,7 @@
                 <chartSummary>
                     <column>FORMULA1</column>
                 </chartSummary>
-                <componentChartTheme>dark</componentChartTheme>
+                <componentChartTheme>light</componentChartTheme>
                 <componentType>Metric</componentType>
                 <dashboardFilterColumns>
                     <column>Activity.Task_Time__c</column>
@@ -406,9 +406,9 @@
                 <header>Lead: Total Talk Time (Minutes)</header>
                 <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
                 <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
-                <indicatorHighColor>#65E6E0</indicatorHighColor>
-                <indicatorLowColor>#65E6E0</indicatorLowColor>
-                <indicatorMiddleColor>#65E6E0</indicatorMiddleColor>
+                <indicatorHighColor>#0B5CAB</indicatorHighColor>
+                <indicatorLowColor>#0B5CAB</indicatorLowColor>
+                <indicatorMiddleColor>#0B5CAB</indicatorMiddleColor>
                 <metricLabel>Period: Date filter</metricLabel>
                 <report
         >CallAnchor/CA_PS_Lead_Talk_Time_By_User_And_Date</report>
@@ -466,7 +466,7 @@
                 <chartSummary>
                     <column>RowCount</column>
                 </chartSummary>
-                <componentChartTheme>dark</componentChartTheme>
+                <componentChartTheme>light</componentChartTheme>
                 <componentType>Metric</componentType>
                 <dashboardFilterColumns>
                     <column>Activity.Task_Time__c</column>
@@ -489,9 +489,9 @@
                 <header>Lead: Follow-ups</header>
                 <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
                 <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
-                <indicatorHighColor>#FF4733</indicatorHighColor>
-                <indicatorLowColor>#EEFF00</indicatorLowColor>
-                <indicatorMiddleColor>#07F285</indicatorMiddleColor>
+                <indicatorHighColor>#0B5CAB</indicatorHighColor>
+                <indicatorLowColor>#0B5CAB</indicatorLowColor>
+                <indicatorMiddleColor>#0B5CAB</indicatorMiddleColor>
                 <metricLabel>Period: Date filter (open + closed)</metricLabel>
                 <report>CallAnchor/CA_PS_Lead_Followups_By_Agent</report>
                 <showRange>false</showRange>
@@ -530,9 +530,9 @@
                 <header>Opportunity: Follow-ups</header>
                 <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
                 <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
-                <indicatorHighColor>#FF4733</indicatorHighColor>
-                <indicatorLowColor>#EEFF00</indicatorLowColor>
-                <indicatorMiddleColor>#07F285</indicatorMiddleColor>
+                <indicatorHighColor>#65E6E0</indicatorHighColor>
+                <indicatorLowColor>#65E6E0</indicatorLowColor>
+                <indicatorMiddleColor>#65E6E0</indicatorMiddleColor>
                 <metricLabel>Period: Date filter (open + closed)</metricLabel>
                 <report>CallAnchor/CA_PS_Opp_Followups_By_Agent</report>
                 <showRange>false</showRange>
@@ -550,7 +550,7 @@
                     <axisBinding>y</axisBinding>
                     <column>RowCount</column>
                 </chartSummary>
-                <componentChartTheme>dark</componentChartTheme>
+                <componentChartTheme>light</componentChartTheme>
                 <componentType>Line</componentType>
                 <dashboardFilterColumns>
                     <column>Activity.Task_Time__c</column>
@@ -656,7 +656,7 @@
                     <axisBinding>y</axisBinding>
                     <column>RowCount</column>
                 </chartSummary>
-                <componentChartTheme>dark</componentChartTheme>
+                <componentChartTheme>light</componentChartTheme>
                 <componentType>BarGrouped</componentType>
                 <dashboardFilterColumns>
                     <column>Activity.Task_Time__c</column>
@@ -774,7 +774,7 @@
                     <axisBinding>y</axisBinding>
                     <column>RowCount</column>
                 </chartSummary>
-                <componentChartTheme>dark</componentChartTheme>
+                <componentChartTheme>light</componentChartTheme>
                 <componentType>BarStacked</componentType>
                 <dashboardFilterColumns>
                     <column>Activity.Task_Time__c</column>
@@ -894,7 +894,7 @@
                     <axisBinding>y</axisBinding>
                     <column>FORMULA1</column>
                 </chartSummary>
-                <componentChartTheme>dark</componentChartTheme>
+                <componentChartTheme>light</componentChartTheme>
                 <componentType>BarStacked</componentType>
                 <dashboardFilterColumns>
                     <column>Activity.Task_Time__c</column>
@@ -1018,7 +1018,7 @@
                     <axisBinding>y</axisBinding>
                     <column>RowCount</column>
                 </chartSummary>
-                <componentChartTheme>dark</componentChartTheme>
+                <componentChartTheme>light</componentChartTheme>
                 <componentType>BarStacked</componentType>
                 <dashboardFilterColumns>
                     <column>Activity.Task_Time__c</column>
@@ -1140,7 +1140,7 @@
                     <axisBinding>y</axisBinding>
                     <column>RowCount</column>
                 </chartSummary>
-                <componentChartTheme>dark</componentChartTheme>
+                <componentChartTheme>light</componentChartTheme>
                 <componentType>BarStacked</componentType>
                 <dashboardFilterColumns>
                     <column>Activity.Task_Time__c</column>
