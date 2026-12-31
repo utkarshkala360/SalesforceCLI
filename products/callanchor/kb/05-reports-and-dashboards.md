@@ -195,7 +195,7 @@ One dashboard per customer, `CallAnchor/Call_Anchor`, titled "Call Anchor". It's
 - `dashboardType`: `SpecifiedUser`. The running user is a customer admin who can see every agent's Tasks. A Manager-level running user hides other teams' calls. Pick an admin who isn't going to leave, because the dashboard breaks if that user is deactivated.
 - Description: what's on the dashboard and what each filter matches.
 
-### Filters (max 3)
+### Filters (up to 5)
 
 | Filter | Field on every component | Options |
 | --- | --- | --- |
@@ -246,6 +246,11 @@ Chart widgets that show talk time use `chartSummary` `FORMULA1`. Call counts use
 - Orgs that also run 360 CTI (`tdc_cti`) may log Call Anchor calls into the CTI fields instead of `Call_Anchor_*` fields (HR Org: `tdc_cti__Source__c = 'Call Anchor'`, `tdc_cti__Call_Type__c`, date on `DUE_DATE`). Filter on the source, never on call type alone, because CTI calls share the field. See `customers/--prod-hr-org--/docs/callanchor/reports.md`.
 - Hidden report/dashboard folders shared to named users: a deploy by a user outside the share list validates the reports but fails the dashboard with `INSUFFICIENT_ACCESS: insufficient access rights on cross-reference id`. Deploy as a user with Manage on the folder.
 - Some orgs (HR Org) give a new report an API name generated from its label, ignoring the file name. After the first deploy, list the org names (`sf org list metadata -m Report --folder <folder>`) and rename the local files to match. Otherwise each redeploy creates duplicates.
+- **Filter by Lead or Opp fields (stage, created date):** the generic `Activity` report type exposes only the Opp's `STAGE_NAME` (through Related To). It has no Lead fields through Name, no custom Lead/Opp fields, and no custom fields of the assigned user (so `User.CallAnchor_Department__c` can't be a filter; use `OWNER_ROLE`). A Task formula can't read Lead or Opp fields through WhoId / WhatId. Build those reports on the standard `OpportunityActivity` / `LeadActivity` report types instead (tokens `STAGE_NAME`, `Opportunity.<field>`, `Lead.<field>`; name columns `OPPORTUNITY_NAME` / `LAST_NAME` instead of `WHAT_NAME` / `WHO_NAME`). Calls with no Lead or Opp then drop out, so keep an `Activity`-based overview dashboard too. Wunderbar (Dec 2026): `Call_Anchor_School` (Opps) and `Call_Anchor_Presales` (Leads + Opps), reports `CA_School_*`, `CA_PS_Lead_*`, `CA_PS_Opp_*`, team locked by `OWNER_ROLE` contains / notContain Presales.
+- Lightning dashboard limits seen in prod: **5 filters**, 20 components, title 40 characters, report name 40 characters. Each component's `dashboardFilterColumns` can map a filter to a different field, e.g. one "Created Date" filter on `Lead.Created_date_by_Mind_Seed__c` for Lead cards and `Opportunity.Created_date_by_Mind_Seed__c` for Opp cards.
+- One report can feed several cards when their filters are identical: a Metric card shows the grouped report's grand total (Outgoing tile + Outgoing by Date; Total Talk Time + Talk Time by Owner + OG / IG by User).
+- When generating dashboards, replace only the dashboard-level `<title>` / `<description>` after `</dashboardGridLayout>`. Each card has its own `<title>` ("Period: Date filter").
+- Joined reports have at most 5 blocks, and filters on block-specific fields (message channel, owner) must be set in each block.
 - Managed package (`04-managed-package.md`): reports and dashboards are mandatory there and stay Task-based. If the package moves calls to a custom object, this pack must be rebuilt on that object.
 
 ## Legacy prototype (dev-utkarsh)
